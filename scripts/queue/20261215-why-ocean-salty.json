@@ -1,0 +1,488 @@
+{
+  "id": "20261215-why-ocean-salty",
+  "title": "Why Is the Ocean Salty When Rivers Aren't?",
+  "description": "Rivers pour fresh water into the ocean every second, so why is seawater so salty? The salt comes from an unexpected place: the rocks under your feet. Here's how rain, rivers, evaporation and the seafloor built the salty sea, how scientists measure it, why you can't drink it, how saltiness drives ocean currents, and why the ocean probably isn't getting any saltier.\n\nSources:\n- USGS Water Science School, Why is the ocean salty?: https://www.usgs.gov/water-science-school/science/why-ocean-salty\n- Herbert Swenson, Why is the Ocean Salty? (US Geological Survey publication): https://pubs.usgs.gov/unnumbered/70159082/report.pdf\n- NOAA Ocean Service, Why is the ocean salty?: https://oceanservice.noaa.gov/facts/whysalty.html\n- NOAA Ocean Service, Can humans drink seawater?: https://oceanservice.noaa.gov/facts/drinksw.html\n- NOAA Ocean Service, Thermohaline circulation: https://oceanservice.noaa.gov/education/tutorial_currents/05conveyor2.html\n- NASA Scientific Visualization Studio, Ocean salinity and Argo coverage: https://svs.gsfc.nasa.gov/30499/\n- ESA, SMOS has a better look at salinity: https://www.esa.int/Applications/Observing_the_Earth/FutureEO/SMOS/SMOS_has_a_better_look_at_salinity\n- NASA Earth Observatory, Getting saltier (Dead Sea): https://science.nasa.gov/earth/earth-observatory/getting-saltier-145373/\n- KQED Science, What are those weird pink ponds in San Francisco Bay?: https://kqed.org/science/1918301/what-are-those-weird-pink-ponds-in-san-francisco-bay\n- Comptes Rendus Geoscience, study of Archaean ocean salinity from fluid inclusions: https://comptes-rendus.academie-sciences.fr/geoscience/articles/en/10.1016/j.crte.2017.12.002/\n- University of Southampton (FutureLearn), Exploring our ocean, where chloride in seawater comes from: https://www.futurelearn.com/courses/exploring-our-ocean/0/steps/730\n- Nature Reviews Earth & Environment, review of the Messinian salinity crisis: https://www.nature.com/articles/s43017-024-00533-1\n\n{ai_disclosure}",
+  "tags": [
+    "explained",
+    "ocean",
+    "why is the ocean salty",
+    "earth science",
+    "geology",
+    "how things work",
+    "science explained",
+    "nature"
+  ],
+  "thumbnail_text": "Salt From Rocks?",
+  "thumbnail_query": "ocean waves rocks",
+  "scenes": [
+    {
+      "narration": "Every second, rivers around the world pour enormous amounts of fresh water into the sea.",
+      "visual_query": "river flowing waterfall",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "The Amazon, the Nile, the Mississippi, the Rhine. Fresh water, all of it, day and night, for millions of years.",
+      "visual_query": "river aerial view",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "So why is the ocean still salty? Shouldn't all that fresh water have washed the salt away by now?",
+      "visual_query": "ocean waves beach",
+      "on_screen_text": "Still salty?"
+    },
+    {
+      "narration": "Here's the twist. Those rivers aren't diluting the salt. They're the ones delivering it.",
+      "visual_query": "river delta sea",
+      "on_screen_text": "Rivers bring it"
+    },
+    {
+      "narration": "Stick around, because the real source of the ocean's salt is not what most people guess. And it also explains why rivers taste fresh.",
+      "visual_query": "coastline aerial drone",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "You'll also see how scientists measure saltiness from space, why you can't drink seawater, and how salt quietly moves water around the entire planet.",
+      "visual_query": "satellite orbit earth",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "First, how salty is the ocean, really?",
+      "visual_query": "sea water glass",
+      "on_screen_text": "Step 1"
+    },
+    {
+      "narration": "On average, seawater is about three and a half percent salt by weight. That's roughly thirty-five grams of salt in every liter of water.",
+      "visual_query": "salt spoon",
+      "on_screen_text": "3.5% salt"
+    },
+    {
+      "narration": "Stir about one and a half teaspoons of salt into a regular glass of water, and you get something close to seawater.",
+      "visual_query": "teaspoon salt glass water",
+      "on_screen_text": "1.5 teaspoons per glass"
+    },
+    {
+      "narration": "That doesn't sound like much. But the ocean is unimaginably big.",
+      "visual_query": "ocean horizon",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "According to estimates from NOAA, the American ocean agency, if you took all the salt out of the ocean and spread it evenly over the land, it would form a layer more than five hundred feet thick.",
+      "visual_query": "skyscraper aerial view",
+      "on_screen_text": "Over 500 feet"
+    },
+    {
+      "narration": "That's about the height of a forty-story building, covering every continent.",
+      "visual_query": "tall building",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "So how do scientists actually know how salty the sea is? They can't exactly taste it.",
+      "visual_query": "research ship ocean",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "For a long time, they did it with chemistry. Sailors hauled up bottles of seawater, and chemists measured how much chloride was inside.",
+      "visual_query": "science laboratory glassware",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Today, the trick is electricity. Salty water conducts electricity much better than fresh water.",
+      "visual_query": "laboratory water test",
+      "on_screen_text": "Conductivity"
+    },
+    {
+      "narration": "So instruments lowered on cables measure conductivity, temperature and depth, and turn that into a precise saltiness number.",
+      "visual_query": "ocean research instrument deployed",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "More than three thousand robotic floats called Argo drift through the oceans, diving and rising again, sending their measurements home by satellite.",
+      "visual_query": "ocean buoy float",
+      "on_screen_text": "Argo floats"
+    },
+    {
+      "narration": "And satellites like NASA's Aquarius and Europe's SMOS have even measured the saltiness of the sea surface from orbit, using radio sensors.",
+      "visual_query": "satellite space earth",
+      "on_screen_text": "Salinity from space"
+    },
+    {
+      "narration": "So where does all that salt come from?",
+      "visual_query": "beach sand waves",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "The answer starts with rain.",
+      "visual_query": "rain falling",
+      "on_screen_text": "Step 2"
+    },
+    {
+      "narration": "When rain falls through the air, it picks up a little carbon dioxide. That makes rainwater very slightly acidic.",
+      "visual_query": "raindrops close up",
+      "on_screen_text": "Slightly acidic rain"
+    },
+    {
+      "narration": "Not dangerous. Far weaker than lemon juice or soda. But it's just acidic enough to slowly eat away at rock.",
+      "visual_query": "lemon juice",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Over years and centuries, that rain breaks down rocks and soil, and dissolves tiny amounts of minerals out of them.",
+      "visual_query": "rock erosion",
+      "on_screen_text": "Rocks dissolve"
+    },
+    {
+      "narration": "Those minerals break apart into charged particles called ions. Things like sodium, calcium, magnesium and potassium.",
+      "visual_query": "minerals crystals",
+      "on_screen_text": "Ions"
+    },
+    {
+      "narration": "The rainwater carries those ions into streams, and the streams flow into rivers.",
+      "visual_query": "stream forest",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "So yes, rivers contain salt too. Just very, very little of it.",
+      "visual_query": "river water clear",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Step three. Why rivers taste fresh.",
+      "visual_query": "mountain river",
+      "on_screen_text": "Step 3"
+    },
+    {
+      "narration": "A river is like a conveyor belt. Water comes in from the mountains and goes out to the sea, constantly.",
+      "visual_query": "conveyor belt",
+      "on_screen_text": "A conveyor belt"
+    },
+    {
+      "narration": "Because the water keeps moving, the salt never has time to build up. It's always being carried away.",
+      "visual_query": "fast flowing river",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "But the ocean is the end of the line. Water arrives, and the only way out is up.",
+      "visual_query": "ocean sunset",
+      "on_screen_text": "The end of the line"
+    },
+    {
+      "narration": "The sun heats the surface of the sea, and water evaporates into the sky.",
+      "visual_query": "sun over ocean",
+      "on_screen_text": "Evaporation"
+    },
+    {
+      "narration": "But the salt doesn't evaporate with it. When the water rises into the air, the salt stays behind.",
+      "visual_query": "steam evaporation",
+      "on_screen_text": "Salt stays behind"
+    },
+    {
+      "narration": "That evaporated water forms clouds, falls as rain on land, dissolves a bit more rock, and flows back to the sea through the rivers.",
+      "visual_query": "clouds moving",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Around and around. Each trip brings a little more dissolved mineral to the ocean, and takes away only water.",
+      "visual_query": "water cycle clouds rain",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Think of the ocean as a giant pot of soup that has been simmering for billions of years. Every time water boils off, the soup gets a bit more concentrated.",
+      "visual_query": "soup pot boiling",
+      "on_screen_text": "A simmering pot"
+    },
+    {
+      "narration": "People have used this exact trick for thousands of years to make sea salt.",
+      "visual_query": "sea salt harvest",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "In places like San Francisco Bay, seawater is let into wide, shallow ponds.",
+      "visual_query": "salt evaporation ponds aerial",
+      "on_screen_text": "Evaporation ponds"
+    },
+    {
+      "narration": "The sun and wind slowly evaporate the water. It flows from pond to pond, getting saltier each time.",
+      "visual_query": "salt pans sunshine",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "The saltiest ponds even turn pink or red, because tiny salt-loving microbes and algae thrive in the super salty water.",
+      "visual_query": "pink salt lake",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Finally, a crust of salt crystals forms on the bottom, and machines scoop it into huge white piles.",
+      "visual_query": "salt harvest machine",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "It's the ocean's own recipe, sped up from millions of years to just a few years.",
+      "visual_query": "salt piles",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Step four. Salt also comes from below.",
+      "visual_query": "underwater ocean deep",
+      "on_screen_text": "Step 4"
+    },
+    {
+      "narration": "On the ocean floor, there are cracks where seawater seeps down into the hot rock beneath.",
+      "visual_query": "underwater rocks",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "It comes back up through hydrothermal vents, scalding hot and loaded with dissolved minerals.",
+      "visual_query": "hydrothermal vent deep sea",
+      "on_screen_text": "Hydrothermal vents"
+    },
+    {
+      "narration": "Underwater volcanoes do something similar. When hot lava meets seawater, it reacts and releases more minerals into the ocean.",
+      "visual_query": "lava ocean",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "And here's a detail most people miss. Chloride, the other half of table salt, is actually scarce in ordinary rocks.",
+      "visual_query": "rock texture close up",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "But volcanic gases contain lots of it. Scientists think much of the ocean's chloride came from volcanoes, over Earth's long history.",
+      "visual_query": "volcano smoke",
+      "on_screen_text": "Chloride from volcanoes"
+    },
+    {
+      "narration": "Put it together, and you get the familiar taste. Sodium and chloride, the two parts of table salt, make up around eighty-five percent of all the dissolved salt in the sea.",
+      "visual_query": "sea salt crystals",
+      "on_screen_text": "Sodium + chloride"
+    },
+    {
+      "narration": "But here's where it gets weird. If rivers keep adding salt, shouldn't the ocean be getting saltier every single year?",
+      "visual_query": "ocean waves",
+      "on_screen_text": "Saltier every year?"
+    },
+    {
+      "narration": "The US Geological Survey estimates that rivers carry about four billion tons of dissolved salts to the ocean every year.",
+      "visual_query": "river delta aerial",
+      "on_screen_text": "4 billion tons a year"
+    },
+    {
+      "narration": "That's a staggering amount. So the ocean should be turning into brine, right?",
+      "visual_query": "salt brine close up",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Not quite. The same survey estimates that roughly the same amount of salt leaves the water, settling on the seafloor as sediment.",
+      "visual_query": "sea floor sand",
+      "on_screen_text": "In balance"
+    },
+    {
+      "narration": "Some is locked into new minerals, some is used by sea life to build shells and skeletons, and some is buried in thick salt layers.",
+      "visual_query": "seashells beach",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "About six million years ago, the Mediterranean was largely cut off from the Atlantic. So much water evaporated that it left salt layers hundreds of meters thick beneath its floor.",
+      "visual_query": "mediterranean sea aerial",
+      "on_screen_text": "Buried salt"
+    },
+    {
+      "narration": "So the ocean is probably not getting much saltier. It's in balance, like a bathtub with the tap on and the drain open.",
+      "visual_query": "bathtub water",
+      "on_screen_text": "A balanced bathtub"
+    },
+    {
+      "narration": "Was the ocean always this salty? You might expect the first seas to be almost fresh, getting saltier as the rain dissolved more and more rock.",
+      "visual_query": "ancient rocks cliff",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "But tiny drops of ancient seawater, trapped inside crystals around three billion years old, suggest the sea was already roughly as salty as today, or a bit less, surprisingly early.",
+      "visual_query": "quartz crystal close up",
+      "on_screen_text": "3 billion years old"
+    },
+    {
+      "narration": "Scientists are still debating the details. But for a very long time, the sea seems to have stayed remarkably steady.",
+      "visual_query": "deep blue ocean",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Which brings us to a very practical question. If you're stranded at sea, why can't you just drink the water around you?",
+      "visual_query": "lifeboat ocean",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "The problem is your kidneys. Their job is to get rid of extra salt by flushing it out in urine.",
+      "visual_query": "glass of water drinking",
+      "on_screen_text": "Your kidneys"
+    },
+    {
+      "narration": "But human kidneys can only make urine that is less salty than seawater.",
+      "visual_query": "water filter",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "So to get rid of the salt from one glass of seawater, your body has to give up more water than that glass contained.",
+      "visual_query": "empty glass table",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Every sip leaves you a little more dried out than before. You'd be getting thirstier with each drink.",
+      "visual_query": "desert sun heat",
+      "on_screen_text": "Thirstier each sip"
+    },
+    {
+      "narration": "That's why ships and dry coastal cities remove the salt first, in desalination plants.",
+      "visual_query": "desalination plant",
+      "on_screen_text": "Desalination"
+    },
+    {
+      "narration": "And salt does something even bigger. It helps move the ocean itself.",
+      "visual_query": "ocean currents aerial",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Salty water is heavier, or denser, than fresh water. And cold water is denser than warm water.",
+      "visual_query": "water drops slow motion",
+      "on_screen_text": "Salty water sinks"
+    },
+    {
+      "narration": "Near Greenland and around Antarctica, surface water gets very cold. When sea ice forms, it leaves much of its salt behind in the water below.",
+      "visual_query": "sea ice arctic",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "That cold, extra salty water becomes so dense that it sinks, all the way to the deep ocean.",
+      "visual_query": "deep sea dark water",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "As it sinks, warmer surface water flows in to replace it. That sets off a slow, planet-wide loop of currents.",
+      "visual_query": "ocean waves aerial",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Scientists call it the global conveyor belt. One full lap can take around a thousand years.",
+      "visual_query": "world map globe",
+      "on_screen_text": "The global conveyor belt"
+    },
+    {
+      "narration": "Along the way, these currents carry heat, nutrients and oxygen around the planet.",
+      "visual_query": "european coast cliffs",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Not every part of the ocean is equally salty, though.",
+      "visual_query": "sea coast cliffs",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "In hot, dry places with lots of evaporation and few rivers, the water gets saltier. The Red Sea is one of the saltiest seas on Earth, at around four percent salt.",
+      "visual_query": "red sea coral reef",
+      "on_screen_text": "Red Sea: about 4%"
+    },
+    {
+      "narration": "Where big rivers pour in or ice melts, it gets fresher. Parts of the Baltic Sea are only a fraction as salty as the open ocean.",
+      "visual_query": "baltic sea coast",
+      "on_screen_text": "Baltic: much fresher"
+    },
+    {
+      "narration": "And this same idea explains some of the strangest lakes on Earth.",
+      "visual_query": "salt lake",
+      "on_screen_text": "Salty lakes"
+    },
+    {
+      "narration": "Most lakes have a river flowing out of them, so they stay fresh, just like rivers.",
+      "visual_query": "lake mountains",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "But some lakes have no exit. Water flows in, but the only way out is evaporation.",
+      "visual_query": "dry lake desert",
+      "on_screen_text": "No exit"
+    },
+    {
+      "narration": "They become little oceans of their own, collecting salt year after year.",
+      "visual_query": "salt flats",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "The Great Salt Lake in Utah works this way. And the Dead Sea is so salty that people float on it like corks.",
+      "visual_query": "dead sea floating",
+      "on_screen_text": "Like corks"
+    },
+    {
+      "narration": "According to NASA, its water is more than thirty percent salt. That's nearly ten times saltier than the ocean.",
+      "visual_query": "dead sea salt formations",
+      "on_screen_text": "Nearly 10x saltier"
+    },
+    {
+      "narration": "So, the hidden why. The ocean is salty because rain slowly dissolves rocks, rivers carry those minerals to the sea, and evaporation removes the water but leaves the salt behind.",
+      "visual_query": "ocean waves sunset",
+      "on_screen_text": "The hidden why"
+    },
+    {
+      "narration": "Add minerals from hydrothermal vents and chloride from ancient volcanoes, run the process for billions of years, and you get a salty sea.",
+      "visual_query": "underwater light rays",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Rivers taste fresh because they're always moving. The ocean is salty because it's where the journey ends.",
+      "visual_query": "river meets sea",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "And it stays roughly in balance, because about as much salt ends up in the seafloor as the rivers bring in.",
+      "visual_query": "calm sea horizon",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Next time you get a mouthful of seawater, remember. You're tasting mountains that were dissolved a long time ago.",
+      "visual_query": "mountains clouds",
+      "on_screen_text": "Tasting mountains"
+    },
+    {
+      "narration": "If you enjoyed this, subscribe to Hidden Why for a new everyday mystery every weekday. And tell me in the comments, what should we explain next?",
+      "visual_query": "person beach walking",
+      "on_screen_text": "Subscribe"
+    }
+  ],
+  "short": {
+    "title": "Why Is the Ocean Salty But Rivers Aren't? #Shorts",
+    "description": "The ocean's salt comes from rocks on land. Here's how it gets there.\n\n{ai_disclosure}",
+    "tags": [
+      "shorts",
+      "explained",
+      "ocean",
+      "earth science",
+      "nature"
+    ],
+    "scenes": [
+      {
+        "narration": "Why is the ocean salty, when rivers pour fresh water into it all day?",
+        "visual_query": "river meets sea",
+        "on_screen_text": "Why salty?"
+      },
+      {
+        "narration": "Rain is slightly acidic. It slowly dissolves rocks, and rivers carry those minerals to the sea.",
+        "visual_query": "rain falling",
+        "on_screen_text": "Salt from rocks"
+      },
+      {
+        "narration": "Rivers stay fresh because they keep flowing. The ocean is the end of the line.",
+        "visual_query": "fast flowing river",
+        "on_screen_text": "End of line"
+      },
+      {
+        "narration": "The sun evaporates the water, but the salt stays behind. Every trip adds a little more.",
+        "visual_query": "sun over ocean",
+        "on_screen_text": "Salt stays"
+      },
+      {
+        "narration": "Billions of years later, you get a salty sea. Full breakdown on the channel.",
+        "visual_query": "ocean waves",
+        "on_screen_text": ""
+      }
+    ]
+  },
+  "sources": []
+}

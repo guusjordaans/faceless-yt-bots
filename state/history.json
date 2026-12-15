@@ -40,6 +40,15 @@
       "pillar": "Everyday mysteries",
       "created": "2026-12-16",
       "has_short": true
+    },
+    {
+      "id": "20261215-why-ocean-salty",
+      "title": "Why Is the Ocean Salty When Rivers Aren't?",
+      "status": "queued",
+      "scheduled_for": "2026-12-18",
+      "pillar": "Everyday mysteries",
+      "created": "2026-12-16",
+      "has_short": true
     }
   ],
   "_format": "Elke video: {id, title, topic, status: queued|rendered|uploaded|failed, created, uploaded_at, youtube_url, notes}"
