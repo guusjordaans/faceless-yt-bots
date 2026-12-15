@@ -42,6 +42,8 @@ const pick=n=>{const r=dlg.querySelector(`tp-yt-paper-radio-button[name="${n}"]`
 // voorbeelden: pick('VIDEO_MADE_FOR_KIDS_NOT_MFK'); pick('VIDEO_HAS_ALTERED_CONTENT_NO'); pick('PUBLIC');
 // knoppen: dlg.querySelector('#next-button').click(); dlg.querySelector('#done-button').click();
 ```
+**Tekstvelden leegmaken** (titel en beschrijving zijn contenteditable): cmd+a selecteert niet altijd alles. Maak het veld daarom leeg met JavaScript (selecteer de inhoud via `document.createRange().selectNodeContents(el)` en voer `document.execCommand('delete')` uit), typ daarna de tekst, en controleer `el.innerText` voordat je op Volgende of Publiceren klikt.
+
 Werkt een stap anders dan hier beschreven, lees dan de pagina en volg de bedoeling. Lukt het niet, sla de video op als Privé en meld waar het vastliep.
 
 ## Deel B — Kanaalbeheer (elke maandag, na de upload)
