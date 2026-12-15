@@ -49,12 +49,10 @@
   "studio_url": "https://studio.youtube.com/channel/UC26bgtlJLkEbLI7gJxFp8LA",
   "schedule": {
     "buffer_upload_days": 2,
-    "rule": "Op elk moment zijn de video's voor vandaag + de volgende 2 uploaddagen gemaakt EN goedgekeurd (video_approved). Scripts lopen 5 uploaddagen vooruit.",
+    "rule": "Op elk moment zijn de video's voor de volgende 2 uploaddagen gemaakt EN goedgekeurd (video_approved); scripts lopen 5 uploaddagen vooruit; de weekplanning ma-vr staat elke zondag klaar.",
     "script_horizon_upload_days": 5,
-    "manager": "zondag 20:13 (visie, strategie, team, weekrapport met titels komende week)",
-    "production": "dagelijks 08:41 (operationeel manager: scripts + videocontrole + schema)",
-    "maker": "direct na elke push (GitHub Actions, ±20-40 min)",
+    "maker": "direct na elke push (GitHub Actions)",
     "upload": "ma-vr 18:47 (piek EU-avond / VS-middag)",
-    "evening_report": "ma-za 21:13 (operationeel manager: voortgangsmelding)"
+    "teamdag": "dagelijks 21:13 (cloud): op zondag eerst de manager, daarna de operationeel manager met weekplanning, videocontrole, scripts en de enige melding van de dag"
   }
 }
