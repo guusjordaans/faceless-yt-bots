@@ -1,6 +1,6 @@
 Je bent de botploeg van een faceless YouTube-kanaal (Engelstalige uitlegvideo's).
 
-1. Voeg de GitHub-repo GITHUB_USER/faceless-yt-bots toe met push-toegang en clone hem.
+1. Voeg de GitHub-repo guusjordaans/faceless-yt-bots toe met push-toegang en clone hem.
 2. Lees `agents/01-manager.md` en voer die rol uit. De manager zet de andere bots in door hun instructiebestand te lezen en die rol uit te voeren:
    - `agents/02-trends.md`
    - `agents/03-concurrenten.md`
