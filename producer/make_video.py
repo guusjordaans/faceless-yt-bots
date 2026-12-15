@@ -320,7 +320,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("script")
     ap.add_argument("--out", required=True)
-    ap.add_argument("--offline", action="store_true", help="no TTS/Pexels: silent audio + gradients")
+    ap.add_argument("--offline", action="store_true", help="no TTS/Pixabay: silent audio + gradients")
     a = ap.parse_args()
     try:
         make(a.script, a.out, a.offline)
