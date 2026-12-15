@@ -3,6 +3,11 @@
 ## Visie (12 maanden)
 **Hidden Why**: een herkenbaar Engelstalig uitlegkanaal voor nieuwsgierige 16–35-jarigen: "korte vraag, verrassend antwoord, helder uitgelegd".
 
+## Launch (besloten door de manager, 15-12-2026)
+- Lancering zodra de eerste video de videocontrole doorstaat: doel woensdag 16 december om 18:47, uiterlijk vrijdag 18 december. Kwaliteit gaat voor de datum.
+- Launchweek: alleen pijler "Everyday mysteries" (de breedste doelgroep). De eerste 3 video's moeten sterke evergreen-vragen zijn met aantoonbare zoekvraag.
+- Na de launch wordt de voorsprong van 2 uploaddagen binnen een week opgebouwd: maximaal 3 scripts per teamdag tot alle 5 dagen gevuld zijn.
+
 ## Doelen
 - Over 1 maand: 20 lange video's + 20 Shorts online; vaststellen welke pijler het beste loopt.
 - Over 3 maanden: een vast format of serie die terugkerende kijkers trekt.
