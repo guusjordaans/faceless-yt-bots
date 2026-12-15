@@ -1,6 +1,6 @@
 # Faceless YouTube-bots
 
-Zeven bots die samen een Engelstalig uitlegkanaal runnen. Alles is gratis.
+Zeven bots die samen een Engelstalig uitlegkanaal runnen: **5× per week een video van ±10 minuten + een Short van 30 seconden**. Alles is gratis.
 
 ```
             ┌──────────────── Claude-cloud (elke dag) ────────────────┐

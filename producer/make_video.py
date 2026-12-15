@@ -196,6 +196,15 @@ def esc(s):
     return s.replace("\\", "").replace("{", "(").replace("}", ")").replace("\n", " ")
 
 
+STYLES_LONG = (
+    "Style: Caption,Inter,66,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,5,2,2,160,160,95,1\n"
+    "        Style: Title,Inter,78,&H0000D7FF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,1,0,3,18,0,8,160,160,80,1")
+# Shorts: big centred captions (TikTok style), title higher up, clear of YouTube's own UI
+STYLES_SHORT = (
+    "Style: Caption,Inter,92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,7,3,5,90,90,0,1\n"
+    "        Style: Title,Inter,82,&H0000D7FF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,1,0,3,20,0,8,90,90,300,1")
+
+
 def build_ass(timeline, path):
     head = textwrap.dedent(f"""\
         [Script Info]
@@ -206,15 +215,14 @@ def build_ass(timeline, path):
 
         [V4+ Styles]
         Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-        Style: Caption,Inter,66,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,5,2,2,160,160,95,1
-        Style: Title,Inter,78,&H0000D7FF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,1,0,3,18,0,8,160,160,80,1
+        {STYLES_SHORT if H > W else STYLES_LONG}
 
         [Events]
         Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         """)
     lines = []
     for start, speech, scene in timeline:
-        chunks = chunk_words(scene["narration"])
+        chunks = chunk_words(scene["narration"], 4 if H > W else 7)
         total_chars = sum(len(c) for c in chunks) or 1
         t = start
         for c in chunks:
@@ -270,11 +278,17 @@ def make_thumbnail(text, photo, out):
 
 
 # ---------------------------------------------------------------- main
-def make(script_path, out_dir, offline=False):
+def make(script, out_dir, offline=False):
+    """script: path to a script JSON or a dict. Long videos -> video.mp4 + thumbnail.jpg +
+    metadata.json; scripts with "format": "short" -> short.mp4 + short_metadata.json."""
+    global W, H
     cfg = json.loads((ROOT / "config" / "channel.json").read_text())
-    s = json.loads(Path(script_path).read_text())
+    s = script if isinstance(script, dict) else json.loads(Path(script).read_text())
+    is_short = s.get("format") == "short"
+    W, H = (1080, 1920) if is_short else (1920, 1080)
     out = Path(out_dir)
-    work = out / "work"
+    name = "short" if is_short else "video"
+    work = out / f"work_{name}"
     if work.exists():
         shutil.rmtree(work)
     work.mkdir(parents=True)
@@ -302,17 +316,23 @@ def make(script_path, out_dir, offline=False):
     fonts_dir = Path(font_path() or "/usr/share/fonts").parent
     run(["ffmpeg", "-y", "-i", str(joined), "-vf", f"ass={ass}:fontsdir={fonts_dir}",
          "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
-         "-c:a", "copy", "-movflags", "+faststart", str(out / "video.mp4")])
-    make_thumbnail(s.get("thumbnail_text", s["title"]),
-                   find_photo(s.get("thumbnail_query", s["title"]), offline), out / "thumbnail.jpg")
+         "-c:a", "copy", "-movflags", "+faststart", str(out / f"{name}.mp4")])
+    if not is_short:
+        make_thumbnail(s.get("thumbnail_text", s["title"]),
+                       find_photo(s.get("thumbnail_query", s["title"]), offline), out / "thumbnail.jpg")
     desc = s["description"].replace("{ai_disclosure}", cfg.get("ai_disclosure", ""))
     if "pixabay" not in desc.lower():
         desc += "\n\nStock footage and images: Pixabay (pixabay.com)"
-    meta = {"id": s["id"], "title": s["title"][:100], "description": desc[:4900],
-            "tags": s.get("tags", [])[:15], "duration_seconds": round(t, 1)}
-    (out / "metadata.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False))
+    if is_short and "#shorts" not in desc.lower():
+        desc = "#Shorts\n" + desc
+    meta = {"id": s["id"], "format": "short" if is_short else "long", "title": s["title"][:100],
+            "description": desc[:4900], "tags": s.get("tags", [])[:15], "duration_seconds": round(t, 1)}
+    if is_short and t > 60:
+        print(f"WARNING: short is {t:.0f}s (target 30s)")
+    meta_name = "short_metadata.json" if is_short else "metadata.json"
+    (out / meta_name).write_text(json.dumps(meta, indent=2, ensure_ascii=False))
     shutil.rmtree(work)
-    print(f"Done: {out / 'video.mp4'} ({t / 60:.1f} min)")
+    print(f"Done: {out / (name + '.mp4')} ({t / 60:.1f} min)")
     return meta
 
 

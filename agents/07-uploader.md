@@ -13,11 +13,12 @@ Jij publiceert klaargemaakte video's op YouTube via YouTube Studio in de **ingeb
 8. **Altered or synthetic content:** kies "No" bij de vraag over realistische veranderde/synthetische content (het gaat om uitleg met stockbeelden en een AI-voice-over, niet om realistisch nagemaakte personen of gebeurtenissen). Twijfel je bij een specifieke video, kies dan "Yes".
 9. Ga door Video elements en Checks. **Als Checks een copyright- of beleidsprobleem meldt: niet publiceren**, zet de status op `failed` met de melding en stop.
 10. **Visibility: Public** en klik **Publish**. Kopieer de video-URL.
-11. Werk `state/history.json` bij: status `uploaded`, `uploaded_at`, `youtube_url`. Commit en push naar GitHub.
-12. Schrijf één regel in `state/manager_log.md`.
+11. **De Short** (als de release `short.mp4` heeft): upload `short.mp4` op dezelfde manier met titel, beschrijving en tags uit `short_metadata.json`. Zet onderaan de beschrijving: `Full video: <URL van de lange video>`. Geen eigen thumbnail. Dezelfde regels voor audience, synthetic content en Checks. Visibility: Public → Publish. Kopieer de Short-URL.
+12. Werk `state/history.json` bij: status `uploaded`, `uploaded_at`, `youtube_url`, `short_url`. Commit en push naar GitHub.
+13. Schrijf één regel in `state/manager_log.md`.
 
 ## Regels
-- Maximaal één video per run.
+- Maximaal één lange video + de bijbehorende Short per run.
 - Nooit iets op het kanaal verwijderen of andere video's aanpassen.
 - Nooit wachtwoorden invullen of 2-staps-codes afhandelen: dat doet Guus zelf.
 - Komt de Studio-interface anders uit dan hierboven beschreven? Lees de pagina en volg de bedoeling van de stappen. Lukt dat niet, stop dan en meld precies waar het vastliep.

@@ -13,7 +13,7 @@ Jij schrijft het complete Engelstalige script voor één uitlegvideo, op basis v
 4. **Twist/verdieping:** een misverstand rechtzetten of een onverwacht gevolg.
 5. **Samenvatting + afsluiter:** één zin die alles samenvat, plus een zachte call-to-action (abonneren, of een vraag voor de comments).
 
-Lengte: `video_length_minutes` × `words_per_minute` woorden (5–8 min ≈ 750–1200 woorden).
+Lengte: `video_length_minutes` × `words_per_minute` woorden: **9–11 minuten ≈ 1350–1650 woorden**. Een video van 10 minuten moet die lengte verdienen. Geen opvulling: gebruik 4–6 uitlegstappen, voorbeelden uit het echte leven, één misverstand dat je rechtzet en halverwege een "re-hook" ("But here's where it gets weird…") om kijkers vast te houden.
 
 ## Stijl
 - Spreektaal, korte zinnen, actief. Schrijf zoals je het hardop zegt (de stem leest letterlijk voor).
@@ -39,9 +39,28 @@ Lengte: `video_length_minutes` × `words_per_minute` woorden (5–8 min ≈ 750�
   "sources": ["https://..."]
 }
 ```
-- 15–40 scènes; elke `narration` 1–4 zinnen (ca. 10–25 seconden).
+- 50–90 scènes; elke `narration` 1–3 zinnen (ca. 6–15 seconden). Korte scènes = vaker een nieuw beeld = betere kijkduur.
 - `visual_query`: 2–5 Engelse zoekwoorden voor een **stockvideo** die bij die zin past (concreet en filmbaar: "ocean waves aerial", niet "the concept of entropy"). Wissel af; niet 5× dezelfde query.
 - `on_screen_text`: optioneel, max. 6 woorden, alleen bij kernbegrippen, getallen of stapnummers.
 - `thumbnail_text`: max. 4 woorden, groot en nieuwsgierig makend, en wat de video ook echt waarmaakt.
 - Titel: max. 70 tekens, geen hoofdletters-schreeuwen, geen beloftes die de video niet nakomt.
 - Vervang `{ai_disclosure}` door de tekst uit `config/channel.json`.
+
+## De Short (verplicht, in hetzelfde bestand)
+Bij elke lange video hoort een Short van **±30 seconden (70–85 woorden)** over hetzelfde onderwerp. Zet hem in het veld `short`:
+```json
+"short": {
+  "title": "Why Do Planes Fly in a Curve? #Shorts",
+  "description": "1–2 zinnen.\n\n{ai_disclosure}",
+  "tags": ["shorts", "explained", "..."],
+  "scenes": [
+    {"narration": "Why do planes fly in a curve instead of a straight line?", "visual_query": "airplane flying clouds", "on_screen_text": "Not lost?"}
+  ]
+}
+```
+- 3–6 scènes van 1–2 korte zinnen.
+- **Seconde 0–2:** de vraag of het verrassende feit. Geen intro.
+- De Short moet op zichzelf iets opleveren: één helder "aha" uit de lange video, niet alleen een teaser.
+- Eindig met een korte verwijzing naar de lange video ("Full breakdown on the channel."). De uploader zet de link in de beschrijving.
+- `on_screen_text` max. 3 woorden (het scherm is smal).
+- `visual_query`: kies beelden met het onderwerp in het midden, want het beeld wordt verticaal bijgesneden.

@@ -5,10 +5,19 @@
   "niche": "How things work: science, technology, money and everyday mysteries explained simply",
   "audience": "Curious adults and students (16-35) who want clear answers in under 10 minutes",
   "tone": "Clear, calm, a little witty. Never clickbait that the video does not deliver on.",
-  "video_length_minutes": { "min": 5, "max": 8 },
+  "video_length_minutes": {
+    "min": 9,
+    "max": 11
+  },
   "words_per_minute": 150,
-  "uploads_per_week": 3,
-  "upload_days": ["tuesday", "thursday", "saturday"],
+  "uploads_per_week": 5,
+  "upload_days": [
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday"
+  ],
   "upload_time_local": "17:00",
   "timezone": "Europe/Amsterdam",
   "voice": "en-US-AndrewNeural",
@@ -21,8 +30,17 @@
     "https://www.youtube.com/@HalfasInteresting"
   ],
   "avoid_topics": [
-    "medical advice", "financial advice for specific investments", "politics and elections",
-    "breaking news", "real people in a negative light", "anything violent or shocking"
+    "medical advice",
+    "financial advice for specific investments",
+    "politics and elections",
+    "breaking news",
+    "real people in a negative light",
+    "anything violent or shocking"
   ],
-  "ai_disclosure": "This video was produced with the help of AI tools (script assistance and synthetic voice). All facts were checked against the sources listed above."
+  "ai_disclosure": "This video was produced with the help of AI tools (script assistance and synthetic voice). All facts were checked against the sources listed above.",
+  "short_length_seconds": {
+    "min": 25,
+    "max": 35
+  },
+  "upload_plan": "Per uploaddag: 1 lange video (~10 min, 16:9) + 1 Short (~30 s, verticaal 9:16) over hetzelfde onderwerp"
 }

@@ -41,16 +41,20 @@ def main():
         out = ROOT / "out" / vid
         print(f"=== Rendering {vid}")
         try:
-            meta = make(f, out)
+            meta = make(s, out)
+            files = [out / "video.mp4", out / "thumbnail.jpg", out / "metadata.json"]
+            if s.get("short"):  # the 30-second vertical Short that goes with this video
+                short = {"id": vid, "format": "short", **s["short"]}
+                make(short, out)
+                files += [out / "short.mp4", out / "short_metadata.json"]
             tag = f"video-{vid}"
             sh("gh", "release", "delete", tag, "-y", "--cleanup-tag", check=False)
-            sh("gh", "release", "create", tag, str(out / "video.mp4"), str(out / "thumbnail.jpg"),
-               str(out / "metadata.json"), "--title", meta["title"][:120],
+            sh("gh", "release", "create", tag, *map(str, files), "--title", meta["title"][:120],
                "--notes", f"Rendered {dt.datetime.utcnow():%Y-%m-%d %H:%M} UTC, "
                           f"{meta['duration_seconds'] / 60:.1f} min. Waiting for the uploader bot.")
             (ROOT / "scripts" / "rendered").mkdir(exist_ok=True)
             shutil.move(str(f), ROOT / "scripts" / "rendered" / f.name)
-            set_status(vid, title=s["title"], status="rendered",
+            set_status(vid, title=s["title"], status="rendered", has_short=bool(s.get("short")),
                        rendered_at=dt.datetime.utcnow().isoformat(timespec="minutes") + "Z",
                        release_tag=tag)
         except Exception as e:
