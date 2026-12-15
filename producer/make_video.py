@@ -21,7 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 W, H, FPS = 1920, 1080, 30
 PAD = 0.35  # seconds of silence after each scene
-PIXABAY_KEY = os.environ.get("PIXABAY_API_KEY", "")
+PIXABAY_KEY = os.environ.get("PIXABAY_API_KEY", "").strip()
 CACHE = ROOT / ".cache"
 
 PALETTES = [("#0f2027", "#2c5364"), ("#1a1a2e", "#16213e"), ("#232526", "#414345"),
