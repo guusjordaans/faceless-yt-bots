@@ -1,7 +1,7 @@
 # Strategie — startversie 2026-12-15 (de manager werkt dit wekelijks bij)
 
 ## Visie (12 maanden)
-Een herkenbaar Engelstalig uitlegkanaal voor nieuwsgierige 16–35-jarigen: "korte vraag, verrassend antwoord, helder uitgelegd".
+**Hidden Why**: een herkenbaar Engelstalig uitlegkanaal voor nieuwsgierige 16–35-jarigen: "korte vraag, verrassend antwoord, helder uitgelegd".
 
 ## Doelen
 - Over 1 maand: 20 lange video's + 20 Shorts online; vaststellen welke pijler het beste loopt.
@@ -21,7 +21,7 @@ Week 1–4: afwisselend de drie pijlers, en vooral evergreen-vragen met aantoonb
 
 ## Titel- en thumbnailregels
 - Titel als vraag of verrassende stelling, max. 60 tekens.
-- Thumbnail: max. 3–4 woorden, die de vraag aanvullen in plaats van herhalen.
+- Thumbnail: max. 3–4 woorden, die de vraag aanvullen in plaats van herhalen. Laatste woord(en) = het "onthulde" deel (komt op het gele blok). Zie `branding/BRAND.md`.
 
 ## Shorts-strategie
 Elke Short beantwoordt één "aha" uit de lange video en verwijst ernaar.

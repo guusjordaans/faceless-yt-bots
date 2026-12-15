@@ -198,11 +198,11 @@ def esc(s):
 
 STYLES_LONG = (
     "Style: Caption,Inter,66,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,5,2,2,160,160,95,1\n"
-    "        Style: Title,Inter,78,&H0000D7FF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,1,0,3,18,0,8,160,160,80,1")
+    "        Style: Title,Inter,78,&H003FD2FF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,1,0,3,18,0,8,160,160,80,1")
 # Shorts: big centred captions (TikTok style), title higher up, clear of YouTube's own UI
 STYLES_SHORT = (
     "Style: Caption,Inter,92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,7,3,5,90,90,0,1\n"
-    "        Style: Title,Inter,82,&H0000D7FF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,1,0,3,20,0,8,90,90,300,1")
+    "        Style: Title,Inter,82,&H003FD2FF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,1,0,3,20,0,8,90,90,300,1")
 
 
 def build_ass(timeline, path):
@@ -239,41 +239,55 @@ def build_ass(timeline, path):
 
 # ---------------------------------------------------------------- thumbnail
 def make_thumbnail(text, photo, out):
-    from PIL import Image, ImageDraw, ImageFilter, ImageFont
+    """Hidden Why thumbnail style: photo on the right, ink-dark fade on the left,
+    line 1 white, last line dark text on a signal-yellow block, logo badge top-left."""
+    from PIL import Image, ImageDraw, ImageEnhance, ImageFont
     TW, TH = 1280, 720
+    INK, YELLOW, WHITE = (11, 15, 23), (255, 210, 63), (245, 247, 250)
     if photo:
         img = Image.open(photo).convert("RGB")
         r = max(TW / img.width, TH / img.height)
         img = img.resize((int(img.width * r) + 1, int(img.height * r) + 1))
         l, t = (img.width - TW) // 2, (img.height - TH) // 2
         img = img.crop((l, t, l + TW, t + TH))
+        img = ImageEnhance.Contrast(ImageEnhance.Color(img).enhance(0.85)).enhance(1.1)
     else:
-        img = Image.new("RGB", (TW, TH), "#1a1a2e")
-    # dark gradient on the left so text pops
+        img = Image.new("RGB", (TW, TH), (22, 29, 43))
     grad = Image.new("L", (TW, 1))
     for x in range(TW):
-        grad.putpixel((x, 0), int(210 * max(0, 1 - x / (TW * 0.75))))
-    shade = Image.new("RGB", (TW, TH), "black")
-    img = Image.composite(shade, img, grad.resize((TW, TH)))
+        grad.putpixel((x, 0), int(245 * max(0.0, min(1.0, 1.25 - x / (TW * 0.62)))))
+    img = Image.composite(Image.new("RGB", (TW, TH), INK), img, grad.resize((TW, TH)))
     draw = ImageDraw.Draw(img)
     fp = font_path(bold=True)
     words = text.upper().split()
     lines = [" ".join(words[: (len(words) + 1) // 2]), " ".join(words[(len(words) + 1) // 2:])] \
-        if len(words) > 2 else [" ".join(words)]
+        if len(words) > 2 else ([words[0], " ".join(words[1:])] if len(words) == 2 else [" ".join(words)])
     lines = [l for l in lines if l]
-    size = 170
+    pad = 22
+    size = 180
     while size > 60:
         font = ImageFont.truetype(fp, size) if fp else ImageFont.load_default()
-        widths = [draw.textlength(l, font=font) for l in lines]
-        if max(widths) < TW * 0.62 and size * 1.05 * len(lines) < TH * 0.7:
+        widths = [draw.textlength(l, font=font) + 2 * pad for l in lines]
+        if max(widths) < TW * 0.6 and size * 1.2 * len(lines) < TH * 0.66:
             break
         size -= 6
-    y = (TH - size * 1.08 * len(lines)) / 2
-    colors = ["#FFFFFF", "#FFD400"]
+    x0 = 64
+    y = (TH - size * 1.2 * len(lines)) / 2 + 20
     for n, l in enumerate(lines):
-        draw.text((70, y), l, font=font, fill=colors[n % 2] if len(lines) > 1 else "#FFD400",
-                  stroke_width=max(6, size // 18), stroke_fill="black")
-        y += size * 1.08
+        asc = font.getbbox(l)
+        last = n == len(lines) - 1
+        if last:  # the "revealed" answer: dark text on a yellow block
+            w = draw.textlength(l, font=font)
+            draw.rectangle((x0, y + asc[1] - pad, x0 + w + 2 * pad, y + asc[3] + pad), fill=YELLOW)
+            draw.text((x0 + pad, y), l, font=font, fill=INK)
+        else:
+            draw.text((x0 + pad, y), l, font=font, fill=WHITE,
+                      stroke_width=max(4, size // 30), stroke_fill=INK)
+        y += size * 1.2
+    badge = ROOT / "branding" / "watermerk_150.png"
+    if badge.exists():
+        b = Image.open(badge).convert("RGBA").resize((92, 92), Image.LANCZOS)
+        img.paste(b, (40, 34), b)
     img.save(out, quality=92)
 
 

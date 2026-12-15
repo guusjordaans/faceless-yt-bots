@@ -1,6 +1,6 @@
 {
-  "channel_name": "PAS AAN: naam van je kanaal",
-  "channel_url": "PAS AAN: https://www.youtube.com/@jouwkanaal",
+  "channel_name": "Hidden Why",
+  "channel_url": "PAS AAN: https://www.youtube.com/@HiddenWhy",
   "language": "en",
   "format": "explainer",
   "niche": "How things work: science, technology, money and everyday mysteries explained simply",
@@ -43,5 +43,6 @@
     "min": 25,
     "max": 35
   },
-  "upload_plan": "Per uploaddag: 1 lange video (~10 min, 16:9) + 1 Short (~30 s, verticaal 9:16) over hetzelfde onderwerp"
+  "upload_plan": "Per uploaddag: 1 lange video (~10 min, 16:9) + 1 Short (~30 s, verticaal 9:16) over hetzelfde onderwerp",
+  "brand": "branding/BRAND.md"
 }
