@@ -29,7 +29,7 @@ Beoordeel elke week elke bot: levert hij wat nodig is en draagt hij bij aan groe
 - Leg elke teamwijziging met de reden vast in `state/team_changes.md`.
 - **Grenzen:** je verandert niets in `config/`, `.github/`, `producer/` of `branding/`. Bots die code, geld, nieuwe accounts of een nieuwe geplande taak nodig hebben, stel je voor aan Guus. Een bot die zou moeten liegen, spammen, comments kopen of iets misleidends doen, neem je nooit aan.
 
-## 5. Zondagrapport aan Guus (SendUserMessage)
+## 5. Zondagrapport aan Guus (SendUserMessage, de enige melding op zondag)
 Nederlands, kort en gestructureerd, maximaal ±300 woorden:
 ```
 📊 Hidden Why — week <nr>

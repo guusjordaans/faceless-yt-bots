@@ -18,7 +18,7 @@ De ingebouwde browser is daar al ingelogd. Zie je een inlogscherm, stop dan en m
    h. Kies `PUBLIC` en klik op `#done-button` (snippet 2). Wacht op de bevestiging en noteer de videolink. Die staat in het dialoogvenster, of zoek hem op via de lijst Kanaalcontent.
 5. **Short uploaden** (als `files` een `short.mp4` heeft): dezelfde stappen met `short.mp4` en `short_metadata`, maar **zonder thumbnail**. Zet onderaan de beschrijving: `Full video: <link van de lange video>`.
 6. Werk `state/history.json` bij in de repo: status `uploaded`, `uploaded_at`, `youtube_url` en `short_url`. Commit en push. De makerbot haalt de video dan automatisch van de branch `upload-files`.
-7. Schrijf één regel in `state/manager_log.md`.
+7. Schrijf één regel in `state/manager_log.md` (met links; bij problemen beginnend met `ALARM:`). Stuur Guus zelf **geen** bericht: de avondmelding van 21:13 meldt het.
 
 ### Snippet 1 — bestand van GitHub in een uploadveld zetten
 ```js

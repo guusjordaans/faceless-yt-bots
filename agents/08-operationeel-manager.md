@@ -35,12 +35,12 @@ Uploaddagen en -tijd staan in `config/channel.json` (ma–vr, 18:47). Weekenden 
 5. **Commit en push.** Nieuwe scripts starten de maker; statuswijzigingen verversen de uploadbranch.
 6. **Rapport in `state/manager_log.md`** (2–4 regels), met de schemastatus:
    `Schema: vandaag ✅ | +1 ✅ | +2 ⚠️ rendered | +3 ✅ queued | +4 ❌ leeg`
-7. **Alarm (direct, niet wachten tot de avond):** heeft een dag binnen de 2-dagenvoorsprong nog geen `video_approved` en lukt dat waarschijnlijk niet voor de upload van vandaag? Stuur Guus dan één bericht met wat er mist en waarom. Is alles op schema, stuur dan niets.
+7. **Problemen:** stuur Guus **nooit** zelf een bericht (maximaal één melding per dag, en dat is de avondmelding). Zet problemen met `ALARM:` vooraan in `state/manager_log.md`; de avondrun zet ze bovenaan de melding.
 
 `id` = `YYYYMMDD-korte-slug`, met de datum waarop het script gemaakt is.
 
 ## Avondrun (ma–za 21:13): voortgangsmelding aan Guus
-Lees `state/history.json`, `state/manager_log.md`, de laatste GitHub Actions-runs (`gh run list -R guusjordaans/faceless-yt-bots --limit 5`) en de openbare kanaalpagina `https://www.youtube.com/@exdailyplained/videos` (WebFetch). Stuur met SendUserMessage maximaal ±120 woorden in het Nederlands:
+Lees `state/history.json`, `state/manager_log.md`, de laatste GitHub Actions-runs (`gh run list -R guusjordaans/faceless-yt-bots --limit 5`) en de openbare kanaalpagina `https://www.youtube.com/@exdailyplained/videos` (WebFetch). Dit is de **enige melding van de dag**: bundel alles erin, ook de `ALARM:`-regels van vandaag (bovenaan), het resultaat van de upload en eventuele berichten van andere bots. Stuur met SendUserMessage maximaal ±150 woorden in het Nederlands:
 ```
 🎬 Hidden Why — <dag datum>
 Vandaag live: "<titel>" + Short (<links>) — <views tot nu toe, als zichtbaar>   (of: geen uploaddag / niet geüpload omdat …)
