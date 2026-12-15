@@ -1,0 +1,470 @@
+{
+  "id": "20261215-mirrors-left-right",
+  "title": "Why Mirrors Seem to Flip Left and Right, But Not Up and Down",
+  "description": "Raise your right hand in front of a mirror and your reflection seems to raise its left. So why doesn't the mirror turn you upside down as well? The surprising answer: a mirror doesn't swap left and right at all. It reverses front and back, and your brain does the rest. With two experiments you can try at home, the strange world of left and right handed molecules, and how to see your face the way other people see it.\n\nSources:\n- Christopher Baird, West Texas A&M University, Why do mirrors flip left to right and not up to down?: http://www.wtamu.edu/~cbaird/sq/2013/01/05/why-do-mirrors-flip-left-to-right-and-not-up-to-down/\n- Philosophy Now, Mirror Mirror: https://philosophynow.org/issues/114/Mirror_Mirror\n- Richard Feynman, Fun to Imagine, BBC 1983: https://cosmolearning.org/documentaries/richard-feynman-fun-to-imagine-1616/6\n- Immanuel Kant on incongruent counterparts, NYU lecture notes: https://research.engineering.nyu.edu/~jbain/spacetime/lectures/12.Kant_and_Handedness.pdf\n- LibreTexts Chemistry, Stereoisomerism and Smell: https://chem.libretexts.org/Ancillary_Materials/Exemplars_and_Case_Studies/Exemplars/Foods/Stereoisomerism_and_Smell\n- Frontiers in Psychology, citing Mita, Dermer and Knight 1977 on reversed facial images: https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2010.00039/full\n- Victoria and Albert Museum, Leonardo da Vinci's notebooks: https://www.vam.ac.uk/articles/leonardo-da-vincis-notebooks\n- University of Minnesota physics demonstrations, True Mirror: https://spademos.umn.edu/6A10.41\n- Non-reversing mirror: https://en.wikipedia.org/wiki/Non-reversing_mirror\n\n{ai_disclosure}",
+  "tags": [
+    "explained",
+    "mirror",
+    "reflection",
+    "physics",
+    "optical illusion",
+    "how things work",
+    "science explained",
+    "everyday science",
+    "chirality",
+    "true mirror"
+  ],
+  "thumbnail_text": "Mirrors Flip Depth",
+  "thumbnail_query": "mirror reflection face",
+  "scenes": [
+    {
+      "narration": "Stand in front of a mirror and raise your right hand.",
+      "visual_query": "mirror reflection person",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Your reflection raises the hand on its left. Left and right seem to have swapped.",
+      "visual_query": "hand waving mirror",
+      "on_screen_text": "Left and right?"
+    },
+    {
+      "narration": "So here's the question. If a mirror swaps left and right, why doesn't it also swap up and down?",
+      "visual_query": "vintage mirror wall",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Your head stays at the top. Your feet stay at the bottom. Nobody in the mirror is doing a handstand.",
+      "visual_query": "standing person full body",
+      "on_screen_text": "Not upside down"
+    },
+    {
+      "narration": "How does a flat sheet of glass know which way is up?",
+      "visual_query": "glass surface reflection",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "The short answer is that it doesn't. And the stranger answer is that a mirror doesn't swap left and right either.",
+      "visual_query": "mirror maze",
+      "on_screen_text": "It swaps neither"
+    },
+    {
+      "narration": "By the end of this video, you'll know what a mirror really flips, with two experiments to try at home. And how to see your face the way everyone else does.",
+      "visual_query": "bathroom mirror morning",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "First, you're in good company if this ever bugged you. People have puzzled over mirrors for a very long time.",
+      "visual_query": "ancient greek statue",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "More than two thousand years ago, the Greek philosopher Plato wrote about mirror images in his dialogue Timaeus. He noticed that in a mirror, what is on the right appears on the left.",
+      "visual_query": "ancient scroll manuscript",
+      "on_screen_text": "Plato, Timaeus"
+    },
+    {
+      "narration": "In the eighteenth century, the German philosopher Immanuel Kant was fascinated by a related puzzle. Why can't a left hand ever fit into the space of a right hand, even though every length and angle matches?",
+      "visual_query": "old library books",
+      "on_screen_text": "Kant's hands"
+    },
+    {
+      "narration": "In the last century, physicists, psychologists and philosophers kept writing papers about the mirror puzzle. They still argue about the details.",
+      "visual_query": "academic journal pages",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Step one. What does a mirror physically do?",
+      "visual_query": "light beam laser",
+      "on_screen_text": "Step 1"
+    },
+    {
+      "narration": "Light from your face travels to the mirror and bounces back toward you.",
+      "visual_query": "light reflection water",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Now let's test which directions actually get reversed. I call it the arrow test. You can do it right now.",
+      "visual_query": "person standing mirror",
+      "on_screen_text": "The arrow test"
+    },
+    {
+      "narration": "Stand facing a mirror and stretch your arm out to the side, toward the window, or the door, or whatever is on your right.",
+      "visual_query": "arm pointing window",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Look at the reflection. The reflected arm points toward the reflected window. Same side of the room. Nothing swapped.",
+      "visual_query": "window bright room",
+      "on_screen_text": "Right stays right"
+    },
+    {
+      "narration": "Now point at the ceiling. The reflection points at the ceiling too. Up stays up.",
+      "visual_query": "ceiling light",
+      "on_screen_text": "Up stays up"
+    },
+    {
+      "narration": "Now point straight at the mirror. Here's the one that changes. Your reflection points straight back out, toward you.",
+      "visual_query": "finger pointing",
+      "on_screen_text": "Front becomes back"
+    },
+    {
+      "narration": "So of the three directions, side to side, up and down, and toward the glass, only one is reversed. The one going into the mirror.",
+      "visual_query": "room interior",
+      "on_screen_text": "Only depth flips"
+    },
+    {
+      "narration": "A mirror doesn't flip left and right, or up and down. It flips front and back.",
+      "visual_query": "mirror reflection lake",
+      "on_screen_text": "Front to back"
+    },
+    {
+      "narration": "Here's a way to picture it. Imagine your face as a rubber mask, pressed into the glass and pushed through until it's inside out.",
+      "visual_query": "rubber mask face",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "The nose now points the other way. But the left ear is still on the left of the room, and the chin is still at the bottom.",
+      "visual_query": "face profile shadow",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "That inside out version is your reflection.",
+      "visual_query": "reflection in still pond",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Step two. So why does everyone say a mirror swaps left and right?",
+      "visual_query": "puzzled man looking in mirror",
+      "on_screen_text": "Step 2"
+    },
+    {
+      "narration": "Because of something your brain does without asking you.",
+      "visual_query": "person thinking",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "All day long, your brain makes quick models of other people facing you.",
+      "visual_query": "people talking street",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "When a friend stands across the table, you automatically know their right hand is on your left. You don't have to work it out.",
+      "visual_query": "two friends table",
+      "on_screen_text": "Their right, your left"
+    },
+    {
+      "narration": "So when you see a person shaped thing in a mirror, your brain does the same trick. It treats the reflection as someone standing there, facing you.",
+      "visual_query": "two people facing each other",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "And then it asks a simple question. If that were a real person, which hand would they be raising?",
+      "visual_query": "hand raised classroom",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "To answer, you mentally walk around behind the glass and turn to face yourself.",
+      "visual_query": "person turning around",
+      "on_screen_text": "A mental U turn"
+    },
+    {
+      "narration": "And how do you picture turning around? Like every human does. You spin around a vertical line, from your head down to your feet.",
+      "visual_query": "dancer spinning",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "That kind of turn keeps your head at the top. But it moves your right hand over to the other side.",
+      "visual_query": "man turning around hallway",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "So the person you imagine behind the glass has their left hand where your reflection's raised hand is. And that's where the left right swap comes from.",
+      "visual_query": "reflection in shop window",
+      "on_screen_text": "It's your brain"
+    },
+    {
+      "narration": "Why that particular turn? Partly because our bodies are almost symmetrical from left to right, but not from top to bottom.",
+      "visual_query": "human body silhouette",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "We have a head on top and feet at the bottom. Imagining yourself turning around by flipping head over heels would feel ridiculous.",
+      "visual_query": "handstand",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "In a BBC series from nineteen eighty three called Fun to Imagine, the physicist Richard Feynman took on this exact puzzle. His answer was the same. A mirror turns you inside out, front to back.",
+      "visual_query": "vintage television set",
+      "on_screen_text": "Richard Feynman"
+    },
+    {
+      "narration": "But here's where it gets weird. If the swap is just a story our brain tells, we should be able to change the story.",
+      "visual_query": "mirror maze lights",
+      "on_screen_text": "Here's where it gets weird"
+    },
+    {
+      "narration": "And we can. With a piece of paper.",
+      "visual_query": "blank paper desk",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Step three. Grab a piece of paper and write a word on it. Any word.",
+      "visual_query": "writing paper pen",
+      "on_screen_text": "Step 3"
+    },
+    {
+      "narration": "Hold it up to the mirror so the mirror can read it. The letters look backwards.",
+      "visual_query": "paper mirror reflection",
+      "on_screen_text": "Backwards text"
+    },
+    {
+      "narration": "But watch what you just did with your hands. To show the paper to the mirror, you turned it around sideways, like a door swinging open.",
+      "visual_query": "door opening",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "That sideways turn reversed the letters before the mirror even got involved.",
+      "visual_query": "paper turning hands",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Now try it differently. Start with the word facing you again, then flip the paper over its top edge, like turning the page of a wall calendar.",
+      "visual_query": "calendar page flip",
+      "on_screen_text": "Flip it the other way"
+    },
+    {
+      "narration": "Now the reflection isn't backwards from left to right. It's upside down.",
+      "visual_query": "upside down text",
+      "on_screen_text": "Now it's upside down"
+    },
+    {
+      "narration": "Same mirror. Same word. A different result, because you turned the paper a different way.",
+      "visual_query": "mirror reflection desk",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Here's an even better version. Write the word on a clear plastic sheet, or on thin paper you can see through.",
+      "visual_query": "transparent plastic sheet",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Hold it between you and the mirror, so the word reads normally to you.",
+      "visual_query": "holding paper face",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Look in the mirror. The reflected word reads normally too.",
+      "visual_query": "reading text mirror",
+      "on_screen_text": "Not backwards"
+    },
+    {
+      "narration": "No turning, no swap. You never turned the sheet around, so the reflection keeps the word exactly as you wrote it.",
+      "visual_query": "glass window reflection",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "That's the whole trick. The reversal comes from how you turned the object, or how you imagine turning yourself.",
+      "visual_query": "magician hands cards",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Step four. Something in the mirror really is different. And it's called handedness.",
+      "visual_query": "hands close up",
+      "on_screen_text": "Step 4: Handedness"
+    },
+    {
+      "narration": "Hold up your right hand. Its reflection has exactly the shape of a left hand.",
+      "visual_query": "palm hand light",
+      "on_screen_text": "Right becomes left"
+    },
+    {
+      "narration": "No matter how you rotate a right glove, it will never become a left glove. You'd have to turn it inside out. Which, remember, is what a mirror does.",
+      "visual_query": "gloves pair",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Scientists call objects like this chiral, from the Greek word for hand.",
+      "visual_query": "molecule model",
+      "on_screen_text": "Chiral"
+    },
+    {
+      "narration": "Screws, shoes and snail shells come in versions that are mirror images of each other.",
+      "visual_query": "snail shell spiral",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Even molecules can be chiral. One form of a molecule called carvone smells like spearmint. Its mirror twin smells like caraway seeds.",
+      "visual_query": "mint leaves macro",
+      "on_screen_text": "Carvone"
+    },
+    {
+      "narration": "Same atoms, just mirrored. And your nose can tell.",
+      "visual_query": "spices bowls kitchen",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "So a mirror turns a right handed thing into a left handed thing. That part is real. It's just not the same as swapping the left and right sides of the room.",
+      "visual_query": "screw thread macro",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Step five. This hidden flip shows up all around you.",
+      "visual_query": "city street traffic",
+      "on_screen_text": "Step 5"
+    },
+    {
+      "narration": "Look at the front of many ambulances. The word ambulance is written backwards.",
+      "visual_query": "ambulance emergency",
+      "on_screen_text": "Written backwards"
+    },
+    {
+      "narration": "That way, drivers ahead can read it the right way round in their rear view mirror.",
+      "visual_query": "car rear view mirror",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Leonardo da Vinci filled many of his notebooks with mirror writing, running from right to left across the page.",
+      "visual_query": "old manuscript handwriting",
+      "on_screen_text": "Mirror writing"
+    },
+    {
+      "narration": "Nobody knows for sure why. One popular idea is that he was left handed and found it easier. Hold one of his pages up to a mirror, and it reads the normal way.",
+      "visual_query": "renaissance drawing sketch",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "And here's one that might sting a little. The face you see in the mirror every morning is not quite the face other people see.",
+      "visual_query": "morning mirror bathroom",
+      "on_screen_text": "The face you know"
+    },
+    {
+      "narration": "Other people see you without the front to back flip. And almost no face is perfectly symmetrical.",
+      "visual_query": "portrait photography",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "A parting in your hair, a crooked smile, a freckle on one cheek. In the mirror, they're all on the other side.",
+      "visual_query": "close up face freckles",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "That may be one reason a photo of yourself can feel slightly off. You're used to your mirror twin.",
+      "visual_query": "woman looking at printed photo",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Psychologists tested this in nineteen seventy seven. People tended to prefer the mirror version of their own face, while their friends preferred the normal photo.",
+      "visual_query": "photo prints table",
+      "on_screen_text": "Mirror twin"
+    },
+    {
+      "narration": "The researchers linked it to familiarity. We tend to like what we've seen more often. It's one study, so take it as a hint, not a law.",
+      "visual_query": "photo album",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "If you want to see your face the way everyone else does, there's a neat trick. It's called a non reversing mirror, or a true mirror.",
+      "visual_query": "two mirrors corner",
+      "on_screen_text": "The true mirror"
+    },
+    {
+      "narration": "Take two flat mirrors and stand them edge to edge at a right angle, like a book opened halfway. Then look straight into the corner.",
+      "visual_query": "open book standing",
+      "on_screen_text": "Ninety degrees"
+    },
+    {
+      "narration": "Light from your face hits one mirror, bounces across to the other, and then comes back to you.",
+      "visual_query": "light rays reflection",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Two reflections. Together, they work out the same as simply turning your image around to face you.",
+      "visual_query": "kaleidoscope reflection",
+      "on_screen_text": "Two flips"
+    },
+    {
+      "narration": "Raise your right hand. Your image raises its right hand, on the opposite side from yours, just like a real person facing you would.",
+      "visual_query": "hand raised",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "There's a thin seam where the mirrors meet. Line it up with your nose.",
+      "visual_query": "mirror edge closeup",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "And here's the final twist. Rotate that corner mirror so the seam runs flat, from side to side, instead of up and down.",
+      "visual_query": "rotating mirror",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Now your reflection is upside down. The same two pieces of glass, just turned, and suddenly the mirror flips up and down.",
+      "visual_query": "upside down person",
+      "on_screen_text": "Now it flips up and down"
+    },
+    {
+      "narration": "So, the hidden why. A mirror doesn't know left from right, or up from down. It only reverses the direction straight into the glass.",
+      "visual_query": "mirror lake mountains",
+      "on_screen_text": "The hidden why"
+    },
+    {
+      "narration": "The left right swap is a story your brain tells, because it imagines the reflection as a person who turned around the way humans always do.",
+      "visual_query": "brain neurons",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Turn the paper differently, or turn the mirror, and the story changes with it.",
+      "visual_query": "spinning paper",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "If that bent your brain a little, subscribe to Hidden Why for a new everyday mystery every weekday.",
+      "visual_query": "person smiling",
+      "on_screen_text": "Subscribe"
+    },
+    {
+      "narration": "And try the clear sheet experiment. Then tell me in the comments if your reflection read it the right way round.",
+      "visual_query": "comment notebook writing",
+      "on_screen_text": ""
+    }
+  ],
+  "short": {
+    "title": "Mirrors Don't Actually Flip Left and Right #Shorts",
+    "description": "A mirror doesn't swap left and right. It flips front and back. Try the arrow test yourself.\n\n{ai_disclosure}",
+    "tags": [
+      "shorts",
+      "explained",
+      "mirror",
+      "physics",
+      "reflection"
+    ],
+    "scenes": [
+      {
+        "narration": "Mirrors don't actually flip left and right.",
+        "visual_query": "mirror reflection face",
+        "on_screen_text": "Wait, what?"
+      },
+      {
+        "narration": "Point at the ceiling. Your reflection points up. Point right. It points to the same side of the room.",
+        "visual_query": "finger pointing up",
+        "on_screen_text": "Up stays up"
+      },
+      {
+        "narration": "Now point at the mirror. Your reflection points back at you. That's the only flip. Front to back.",
+        "visual_query": "finger pointing",
+        "on_screen_text": "Only depth"
+      },
+      {
+        "narration": "The left right swap happens in your head, when you imagine turning around to face yourself.",
+        "visual_query": "person turning around",
+        "on_screen_text": "Your brain"
+      },
+      {
+        "narration": "Flip a page over its top edge, and the mirror shows it upside down instead. Full breakdown on the channel.",
+        "visual_query": "calendar page flip",
+        "on_screen_text": ""
+      }
+    ]
+  },
+  "sources": []
+}

@@ -22,6 +22,24 @@
       "has_short": true,
       "rendered_at": "2026-12-15T22:55Z",
       "release_tag": "video-20261215-winter-static-shocks"
+    },
+    {
+      "id": "20261215-mirrors-left-right",
+      "title": "Why Mirrors Seem to Flip Left and Right, But Not Up and Down",
+      "status": "queued",
+      "scheduled_for": "2026-12-17",
+      "pillar": "Everyday mysteries",
+      "created": "2026-12-16",
+      "has_short": true
+    },
+    {
+      "id": "20261215-phone-battery-cold",
+      "title": "Why Your Phone Dies in the Cold (The Battery Isn't Empty)",
+      "status": "queued",
+      "scheduled_for": "2026-12-21",
+      "pillar": "Everyday mysteries",
+      "created": "2026-12-16",
+      "has_short": true
     }
   ],
   "_format": "Elke video: {id, title, topic, status: queued|rendered|uploaded|failed, created, uploaded_at, youtube_url, notes}"
