@@ -3,7 +3,7 @@ name: Maker bot - render videos
 on:
   push:
     branches: [main]
-    paths: ["scripts/queue/**.json"]
+    paths: ["scripts/queue/**.json", "state/history.json"]
   workflow_dispatch: {}
 
 permissions:
@@ -37,3 +37,10 @@ jobs:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           GH_TOKEN: ${{ github.token }}
         run: python producer/run_queue.py
+
+      - name: Refresh upload-files branch (pending videos for the uploader bot)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git pull --rebase || true
+          python producer/publish_uploads.py
