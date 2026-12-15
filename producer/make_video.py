@@ -108,9 +108,64 @@ def download(url, suffix):
     return dest
 
 
+STOP = {"a", "an", "the", "of", "in", "on", "at", "to", "and", "or", "with", "for", "from", "into", "up", "down",
+        "close", "closeup", "macro", "shot", "view", "slow", "motion", "timelapse", "aerial", "night", "day"}
+
+
+def _words(text):
+    out = set()
+    for w in re.findall(r"[a-z]+", text.lower()):
+        if len(w) > 2 and w not in STOP:
+            out.add(w[:-1] if w.endswith("s") and len(w) > 4 else w)
+    return out
+
+
 def find_clip(query, min_secs, used, offline):
-    """Return a local path to a stock video for this query, or None."""
+    """Return a local path to a stock video that really matches the query, or None.
+
+    A clip only counts when its Pixabay tags share at least one meaningful word with the
+    scene's query (and at least two for queries of three or more words, when available).
+    Better a calm branded fallback card than an unrelated shot (lesson from the first video check)."""
     if offline or not PIXABAY_KEY:
+        return None
+    want = _words(query)
+    if not want:
+        return None
+    words = query.split()
+    tries = list(dict.fromkeys([query, " ".join(words[:3]), " ".join(words[:2])]))
+    best = None
+    for q in tries:
+        try:
+            data = _get("https://pixabay.com/api/videos/",
+                        {"q": q[:100], "video_type": "film", "safesearch": "true",
+                         "min_width": 1280, "per_page": 30})
+        except Exception as e:
+            print(f"  Pixabay error for '{q}': {e}")
+            continue
+        for v in data.get("hits", []):
+            if v["id"] in used:
+                continue
+            f = v.get("videos", {}).get("medium") or {}
+            if not f.get("url") or f.get("width", 0) <= f.get("height", 0):
+                continue
+            overlap = len(want & _words(v.get("tags", "")))
+            if overlap == 0:
+                continue
+            score = (overlap, v.get("duration", 0) >= min_secs)
+            if best is None or score > best[0]:
+                best = (score, v, f)
+        need = 2 if len(want) >= 3 else 1
+        if best and best[0][0] >= need:
+            break
+    if not best:
+        print(f"  no matching clip for '{query}' -> fallback card")
+        return None
+    try:
+        path = download(best[2]["url"], ".mp4")
+        used.add(best[1]["id"])
+        return path
+    except Exception as e:
+        print(f"  download failed: {e}")
         return None
     words = query.split()
     tries = list(dict.fromkeys([query, " ".join(words[:2]), words[0]]))
