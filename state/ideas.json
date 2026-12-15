@@ -1,7 +1,386 @@
 {
-  "updated": null,
-  "trend_report": [],
-  "competitor_report": [],
-  "backlog": [],
+  "updated": "2026-12-15",
+  "trend_report": [
+    {
+      "topic": "Why do you get more static shocks in winter?",
+      "angle": "Humidity, not cold: dry heated air leaves charge with nowhere to go. Triboelectric series + slow-mo spark.",
+      "why_now": "Returns every December; many winter-static explainers; 'humidity not cold' twist",
+      "evergreen": true,
+      "score": 9,
+      "source_urls": [
+        "https://www.mentalfloss.com/science/why-static-worse-cold",
+        "https://www.iflscience.com/physics/the-reason-you-get-more-static-electric-shocks-in-cold-weather/",
+        "https://www.cbsnews.com/minnesota/news/good-question-why-so-much-winter-static"
+      ],
+      "added": "2026-12-15",
+      "pillar": "everyday-mysteries"
+    },
+    {
+      "topic": "Why are the coldest days weeks after the shortest day?",
+      "angle": "Seasonal lag as a draining bathtub; Earth closest to Sun in early January",
+      "why_now": "Solstice Dec 21; yearly January-cold explainers",
+      "evergreen": true,
+      "score": 9,
+      "source_urls": [
+        "https://www.theweathernetwork.com/en/news/science/explainers/how-the-earths-tilt-creates-short-cold-january-days",
+        "https://www.inverse.com/science/why-is-january-cold-and-dark",
+        "https://www.loc.gov/everyday-mysteries/meteorology-climatology/item/why-is-it-hot-in-summer-and-cold-in-winter/"
+      ],
+      "added": "2026-12-15",
+      "pillar": "everyday-mysteries"
+    },
+    {
+      "topic": "Why do we make New Year's resolutions on January 1st?",
+      "angle": "Fresh start effect (behavioral science, no health advice)",
+      "why_now": "New Year in 2 weeks; Wharton/CHIBE research widely cited",
+      "evergreen": true,
+      "score": 8,
+      "source_urls": [
+        "https://chibe.upenn.edu/news/why-new-years-resolutions-fail-from-gyms-to-diet-apps-enthusiasm-fades-fast-science-explains-why-motivation-isnt-enough/"
+      ],
+      "added": "2026-12-15",
+      "pillar": "everyday-mysteries"
+    },
+    {
+      "topic": "Why does your phone die in the cold, then come back to life?",
+      "angle": "Inside a Li-ion battery: cold slows ions, charge is still there",
+      "why_now": "Perennial winter question; many explainers each cold snap",
+      "evergreen": true,
+      "score": 9,
+      "source_urls": [
+        "https://www.livescience.com/61334-batteries-die-cold-weather.html",
+        "https://www.bgr.com/2030416/why-phone-batteries-battery-life-shorter-cold-explained",
+        "https://www.cbsnews.com/minnesota/news/why-do-cell-phones-die-in-the-cold"
+      ],
+      "added": "2026-12-15",
+      "pillar": "technology"
+    },
+    {
+      "topic": "Why does one AI answer need so much electricity?",
+      "angle": "Follow one chatbot reply from grid to chip to heat to cooling; no politics",
+      "why_now": "High 2026 interest (UChicago, TED-Ed, Hugging Face)",
+      "evergreen": true,
+      "score": 8,
+      "source_urls": [
+        "https://news.uchicago.edu/story/what-are-data-centers-and-why-do-they-need-so-much-power-expert-explains",
+        "https://huggingface.co/blog/sasha/ai-data-centers-explained"
+      ],
+      "added": "2026-12-15",
+      "pillar": "technology"
+    },
+    {
+      "topic": "How does a parcel find its way to your door?",
+      "angle": "Barcodes, hub-and-spoke sorting, why tracking stalls 'in transit'",
+      "why_now": "Peak holiday shipping week",
+      "evergreen": true,
+      "score": 8,
+      "source_urls": [
+        "https://www.marketplace.org/story/2012/12/17/math-behind-tracking-holiday-packages",
+        "https://www.easyship.com/blog/how-does-shipment-tracking-work"
+      ],
+      "added": "2026-12-15",
+      "pillar": "technology"
+    },
+    {
+      "topic": "Where does the money on unused gift cards go?",
+      "angle": "'Breakage' explained: accounting, interest-free float, resale gap; no buying advice",
+      "why_now": "Gift cards top last-minute gift; redeemed/forgotten in January",
+      "evergreen": true,
+      "score": 9,
+      "source_urls": [
+        "https://bitsaboutmoney.com/archive/more-than-you-want-to-know-about-gift-cards",
+        "https://azbigmedia.com/business/consumer-news-news/gift-card-economics-why-billions-go-unspent-and-how-the-resale-market-works/",
+        "https://www.pbs.org/video/why-gift-cards-are-good-for-stores-bad-for-you-wczgrd"
+      ],
+      "added": "2026-12-15",
+      "pillar": "money"
+    },
+    {
+      "topic": "Why do so many prices end in .99?",
+      "angle": "Left-digit effect, the disputed cash-register-theft origin, what research shows",
+      "why_now": "Holiday/January sales",
+      "evergreen": true,
+      "score": 8,
+      "source_urls": [
+        "https://www.livescience.com/33045-why-do-most-prices-end-in-99-cents-.html",
+        "https://business.missouri.edu/news/99-ending-prices-are-they-really-effective-we-assume"
+      ],
+      "added": "2026-12-15",
+      "pillar": "money"
+    },
+    {
+      "topic": "Why is AI making your next phone and laptop more expensive?",
+      "angle": "Supply shock with one chip (DRAM); no investment talk",
+      "why_now": "'RAMageddon' coverage all year",
+      "evergreen": false,
+      "score": 7,
+      "source_urls": [
+        "https://www.tomsguide.com/computing/ram-price-crisis-2026-everything-you-need-to-know",
+        "https://www.techradar.com/pro/why-is-ram-so-expensive-right-now-its-more-complicated-than-you-think"
+      ],
+      "added": "2026-12-15",
+      "pillar": "money"
+    }
+  ],
+  "competitor_report": [
+    {
+      "date": "2026-12-15",
+      "outliers": [
+        {
+          "channel": "Wendover Productions",
+          "title": "How the Channel Tunnel Works",
+          "views": "2.39M",
+          "why_it_worked": "~2x median; how a huge everyday system works, evergreen"
+        },
+        {
+          "channel": "Wendover Productions",
+          "title": "Why Fast Food Got So Expensive",
+          "views": "1.57M",
+          "why_it_worked": "names a cost viewers feel + hidden mechanism"
+        },
+        {
+          "channel": "Kurzgesagt",
+          "title": "Why Are There No Holes Around Trees?",
+          "views": "4.1M",
+          "why_it_worked": "tiny oddly specific everyday question, surprising answer"
+        },
+        {
+          "channel": "Half as Interesting",
+          "title": "The Ancient, Strange Coding Language that 95% of ATMs Use",
+          "views": "381K",
+          "why_it_worked": "invisible old tech behind everyday device + stat in title"
+        },
+        {
+          "channel": "Half as Interesting",
+          "title": "The Logistics of 911",
+          "views": "440K",
+          "why_it_worked": "behind-the-scenes of a system everyone relies on"
+        }
+      ],
+      "title_patterns": [
+        "Plain 'Why…' about something seen but never questioned",
+        "'How [familiar system] works' / 'logistics of X'",
+        "One specific odd number in the title",
+        "30–55 characters, one idea",
+        "Money titles naming a felt cost, not market language",
+        "Calm: one surprising fact instead of hype words"
+      ],
+      "gaps": [
+        {
+          "topic": "Earliest sunset vs latest sunrise",
+          "angle": "Equation of time: why darkest evenings come before the solstice and darkest mornings after",
+          "score": 8,
+          "source_urls": [],
+          "pillar": "everyday-mysteries"
+        },
+        {
+          "topic": "Why a freezer door is hard to reopen right after closing",
+          "angle": "Pressure drop when warm air cools; other everyday pressure effects",
+          "score": 7,
+          "source_urls": [],
+          "pillar": "everyday-mysteries"
+        },
+        {
+          "topic": "What happens in the 2 seconds after you tap your card",
+          "angle": "Terminal → acquirer → network → issuer and back; why merchant waits days",
+          "score": 8,
+          "source_urls": [],
+          "pillar": "technology"
+        },
+        {
+          "topic": "How the power grid keeps supply and demand matched every second",
+          "angle": "Grid frequency, 'TV pickup' effect",
+          "score": 7,
+          "source_urls": [],
+          "pillar": "technology"
+        },
+        {
+          "topic": "Why everything turned into a subscription",
+          "angle": "Recurring revenue logic, lifetime value, forgetting to cancel; no advice",
+          "score": 8,
+          "source_urls": [],
+          "pillar": "money"
+        },
+        {
+          "topic": "Why companies shrink the product instead of raising the price",
+          "angle": "Shrinkflation economics, price points vs weight, unit pricing",
+          "score": 7,
+          "source_urls": [],
+          "pillar": "money"
+        }
+      ],
+      "notes": "YouTube pages blocked (403); used vidIQ/rosetta.to lists. No Infographics Show data."
+    }
+  ],
+  "backlog": [
+    {
+      "topic": "Where does the money on unused gift cards go?",
+      "angle": "'Breakage' explained: accounting, interest-free float, resale gap; no buying advice",
+      "why_now": "Gift cards top last-minute gift; redeemed/forgotten in January",
+      "evergreen": true,
+      "score": 9,
+      "source_urls": [
+        "https://bitsaboutmoney.com/archive/more-than-you-want-to-know-about-gift-cards",
+        "https://azbigmedia.com/business/consumer-news-news/gift-card-economics-why-billions-go-unspent-and-how-the-resale-market-works/",
+        "https://www.pbs.org/video/why-gift-cards-are-good-for-stores-bad-for-you-wczgrd"
+      ],
+      "added": "2026-12-15",
+      "pillar": "money",
+      "notes": "Script al goedgekeurd door controleur (2 rondes): state/reports/approved-scripts/20261215-gift-card-breakage.json. Niet in launchweek (alleen Everyday mysteries)."
+    },
+    {
+      "topic": "Why does your phone die in the cold, then come back to life?",
+      "angle": "Inside a Li-ion battery: cold slows ions, charge is still there",
+      "why_now": "Perennial winter question; many explainers each cold snap",
+      "evergreen": true,
+      "score": 9,
+      "source_urls": [
+        "https://www.livescience.com/61334-batteries-die-cold-weather.html",
+        "https://www.bgr.com/2030416/why-phone-batteries-battery-life-shorter-cold-explained",
+        "https://www.cbsnews.com/minnesota/news/why-do-cell-phones-die-in-the-cold"
+      ],
+      "added": "2026-12-15",
+      "pillar": "technology",
+      "notes": "Script al goedgekeurd door controleur (2 rondes): state/reports/approved-scripts/20261215-phone-dies-in-cold.json. Niet in launchweek (alleen Everyday mysteries)."
+    },
+    {
+      "topic": "Why are the coldest days weeks after the shortest day?",
+      "angle": "Seasonal lag as a draining bathtub; Earth closest to Sun in early January",
+      "why_now": "Solstice Dec 21; yearly January-cold explainers",
+      "evergreen": true,
+      "score": 9,
+      "source_urls": [
+        "https://www.theweathernetwork.com/en/news/science/explainers/how-the-earths-tilt-creates-short-cold-january-days",
+        "https://www.inverse.com/science/why-is-january-cold-and-dark",
+        "https://www.loc.gov/everyday-mysteries/meteorology-climatology/item/why-is-it-hot-in-summer-and-cold-in-winter/"
+      ],
+      "added": "2026-12-15",
+      "pillar": "everyday-mysteries"
+    },
+    {
+      "topic": "Why do we make New Year's resolutions on January 1st?",
+      "angle": "Fresh start effect (behavioral science, no health advice)",
+      "why_now": "New Year in 2 weeks; Wharton/CHIBE research widely cited",
+      "evergreen": true,
+      "score": 8,
+      "source_urls": [
+        "https://chibe.upenn.edu/news/why-new-years-resolutions-fail-from-gyms-to-diet-apps-enthusiasm-fades-fast-science-explains-why-motivation-isnt-enough/"
+      ],
+      "added": "2026-12-15",
+      "pillar": "everyday-mysteries"
+    },
+    {
+      "topic": "Why does one AI answer need so much electricity?",
+      "angle": "Follow one chatbot reply from grid to chip to heat to cooling; no politics",
+      "why_now": "High 2026 interest (UChicago, TED-Ed, Hugging Face)",
+      "evergreen": true,
+      "score": 8,
+      "source_urls": [
+        "https://news.uchicago.edu/story/what-are-data-centers-and-why-do-they-need-so-much-power-expert-explains",
+        "https://huggingface.co/blog/sasha/ai-data-centers-explained"
+      ],
+      "added": "2026-12-15",
+      "pillar": "technology"
+    },
+    {
+      "topic": "How does a parcel find its way to your door?",
+      "angle": "Barcodes, hub-and-spoke sorting, why tracking stalls 'in transit'",
+      "why_now": "Peak holiday shipping week",
+      "evergreen": true,
+      "score": 8,
+      "source_urls": [
+        "https://www.marketplace.org/story/2012/12/17/math-behind-tracking-holiday-packages",
+        "https://www.easyship.com/blog/how-does-shipment-tracking-work"
+      ],
+      "added": "2026-12-15",
+      "pillar": "technology"
+    },
+    {
+      "topic": "Why do so many prices end in .99?",
+      "angle": "Left-digit effect, the disputed cash-register-theft origin, what research shows",
+      "why_now": "Holiday/January sales",
+      "evergreen": true,
+      "score": 8,
+      "source_urls": [
+        "https://www.livescience.com/33045-why-do-most-prices-end-in-99-cents-.html",
+        "https://business.missouri.edu/news/99-ending-prices-are-they-really-effective-we-assume"
+      ],
+      "added": "2026-12-15",
+      "pillar": "money"
+    },
+    {
+      "topic": "Why is AI making your next phone and laptop more expensive?",
+      "angle": "Supply shock with one chip (DRAM); no investment talk",
+      "why_now": "'RAMageddon' coverage all year",
+      "evergreen": false,
+      "score": 7,
+      "source_urls": [
+        "https://www.tomsguide.com/computing/ram-price-crisis-2026-everything-you-need-to-know",
+        "https://www.techradar.com/pro/why-is-ram-so-expensive-right-now-its-more-complicated-than-you-think"
+      ],
+      "added": "2026-12-15",
+      "pillar": "money"
+    },
+    {
+      "topic": "Earliest sunset vs latest sunrise",
+      "angle": "Equation of time: why darkest evenings come before the solstice and darkest mornings after",
+      "why_now": "Competitor gap",
+      "evergreen": true,
+      "score": 8,
+      "source_urls": [],
+      "added": "2026-12-15",
+      "pillar": "everyday-mysteries"
+    },
+    {
+      "topic": "Why a freezer door is hard to reopen right after closing",
+      "angle": "Pressure drop when warm air cools; other everyday pressure effects",
+      "why_now": "Competitor gap",
+      "evergreen": true,
+      "score": 7,
+      "source_urls": [],
+      "added": "2026-12-15",
+      "pillar": "everyday-mysteries"
+    },
+    {
+      "topic": "What happens in the 2 seconds after you tap your card",
+      "angle": "Terminal → acquirer → network → issuer and back; why merchant waits days",
+      "why_now": "Competitor gap",
+      "evergreen": true,
+      "score": 8,
+      "source_urls": [],
+      "added": "2026-12-15",
+      "pillar": "technology"
+    },
+    {
+      "topic": "How the power grid keeps supply and demand matched every second",
+      "angle": "Grid frequency, 'TV pickup' effect",
+      "why_now": "Competitor gap",
+      "evergreen": true,
+      "score": 7,
+      "source_urls": [],
+      "added": "2026-12-15",
+      "pillar": "technology"
+    },
+    {
+      "topic": "Why everything turned into a subscription",
+      "angle": "Recurring revenue logic, lifetime value, forgetting to cancel; no advice",
+      "why_now": "Competitor gap",
+      "evergreen": true,
+      "score": 8,
+      "source_urls": [],
+      "added": "2026-12-15",
+      "pillar": "money"
+    },
+    {
+      "topic": "Why companies shrink the product instead of raising the price",
+      "angle": "Shrinkflation economics, price points vs weight, unit pricing",
+      "why_now": "Competitor gap",
+      "evergreen": true,
+      "score": 7,
+      "source_urls": [],
+      "added": "2026-12-15",
+      "pillar": "money"
+    }
+  ],
   "_format": "backlog-item: {topic, angle, why_now, score (1-10), source_urls, added}"
 }

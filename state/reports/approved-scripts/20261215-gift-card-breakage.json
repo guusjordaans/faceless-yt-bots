@@ -1,0 +1,391 @@
+{
+  "id": "20261215-gift-card-breakage",
+  "title": "Where Does the Money on Unused Gift Cards Go?",
+  "description": "Billions of dollars sit on forgotten gift cards. This video explains what actually happens to that money: why stores book it as a debt, how unused balances become revenue through breakage, when states step in with unclaimed property rules, and why resale sites pay less than face value. Purely explanatory, not financial advice.\n\nSources:\n- https://bitsaboutmoney.com/archive/more-than-you-want-to-know-about-gift-cards\n- https://www.journalofaccountancy.com/issues/2015/feb/accounting-for-gift-cards-revenue-recognition.html\n- https://viewpoint.pwc.com/dt/us/en/pwc/accounting_guides/revenue_from_contrac/revenue_from_contrac_US/chapter_7_options_to_US/74unexercised_rights_US.html\n- https://fortune.com/2023/12/26/how-many-gift-cards-unspent-holiday-christmas-season-30-billion-industry/\n- https://www.bankrate.com/credit-cards/news/gift-cards-survey/\n- https://www.paymentsjournal.com/first-data-prepaid-consumer-insights-study/\n- https://www.consumerfinance.gov/about-us/blog/giving-or-receiving-gift-cards-know-the-terms-and-avoid-surprises/\n- https://unclaimed.org/who-we-are/\n- https://www.restaurantbusinessonline.com/financing/starbucks-unspent-gift-cards-become-big-business\n- https://dos.ny.gov/news/consumer-alert-nys-division-consumer-protection-alerts-consumers-new-laws-related-gift-cards\n\nThis video was produced with the help of AI tools (script assistance and synthetic voice). All facts were checked against the sources listed above.",
+  "tags": [
+    "gift cards",
+    "breakage",
+    "explained",
+    "money explained",
+    "economics",
+    "accounting",
+    "unclaimed property",
+    "how things work",
+    "retail",
+    "hidden why"
+  ],
+  "thumbnail_text": "QUIETLY BECOMES REVENUE",
+  "thumbnail_query": "blank gift card envelope drawer",
+  "scenes": [
+    {
+      "narration": "Somewhere in a kitchen drawer right now, there's a gift card with forty dollars on it. Nobody remembers who gave it. Nobody remembers it exists.",
+      "visual_query": "kitchen drawer opening",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Multiply that drawer by millions of homes, and it adds up. A Bankrate survey in twenty twenty-three put the total value of unspent gift cards in America at about twenty-three billion dollars.",
+      "visual_query": "suburban houses aerial",
+      "on_screen_text": "About 23 billion dollars unspent"
+    },
+    {
+      "narration": "So where does that money actually go? Does the store keep it, or does someone else get it?",
+      "visual_query": "person holding gift card",
+      "on_screen_text": "Where does it go?"
+    },
+    {
+      "narration": "The answer involves an accounting idea with a strange name, a quiet loan you never agreed to make, and sometimes the government.",
+      "visual_query": "accountant calculator desk",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "By the end of this video, you'll know what happens to gift card money from checkout to forgotten drawer, and why stores like selling them so much.",
+      "visual_query": "shopping mall interior",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Let's start at the checkout. You hand over fifty dollars and walk away with a small plastic card. It feels like the store just made a sale.",
+      "visual_query": "cashier checkout counter",
+      "on_screen_text": "Step 1: The purchase"
+    },
+    {
+      "narration": "But in the store's books, it didn't. Not yet. That fifty dollars is not counted as revenue.",
+      "visual_query": "ledger book pages",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Instead, accountants record it as a liability. A debt. The store now owes somebody fifty dollars' worth of stuff.",
+      "visual_query": "accountant writing notes",
+      "on_screen_text": "Liability, not revenue"
+    },
+    {
+      "narration": "Think of it like a coat check. It's holding your coat, but it doesn't own it. It just waits until someone comes back with the ticket.",
+      "visual_query": "coat rack hangers",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Only when the card is used, and the store hands over a sweater or a sandwich, does that debt turn into actual revenue.",
+      "visual_query": "folded sweaters shop shelf",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "This is how companies report it under the standard American revenue rules. The cash arrives first. The sale is recorded later.",
+      "visual_query": "financial report paper",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Now here's the first quiet advantage. The store got your cash on day one, but it doesn't have to deliver anything until you show up.",
+      "visual_query": "cash register drawer",
+      "on_screen_text": "Step 2: The float"
+    },
+    {
+      "narration": "The Journal of Accountancy describes a gift card as essentially an interest-free loan from the customer to the retailer.",
+      "visual_query": "coins stacked table",
+      "on_screen_text": "An interest-free loan"
+    },
+    {
+      "narration": "And according to the finance newsletter Bits about Money, a store selling its own cards in America generally doesn't have to set that money aside in a reserve.",
+      "visual_query": "warehouse shelves boxes",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "So it can help pay staff, stock shelves and keep the lights on, long before anyone spends the card.",
+      "visual_query": "store employee stocking shelves",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Compare that to an insurance company. Insurers also collect money up front for something they may pay out later, but they're required to hold reserves.",
+      "visual_query": "office building glass facade",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Money a business holds before it has to hand it back out is called float. And gift card float is a pleasant kind, because nobody charges the store interest on it.",
+      "visual_query": "water floating leaf",
+      "on_screen_text": "Float"
+    },
+    {
+      "narration": "Of course, it's still a debt, and if the card gets used, the store has to deliver. So the float isn't free money. It's borrowed time.",
+      "visual_query": "hourglass sand timer",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Next comes the part that happens at the register. When people use a gift card, they often don't stop at the card's value.",
+      "visual_query": "shopping cart aisle",
+      "on_screen_text": "Step 3: The overspend"
+    },
+    {
+      "narration": "A twenty eighteen consumer study by the payments company First Data found that shoppers spent, on average, about fifty-nine dollars more than the value of the gift card they received.",
+      "visual_query": "woman shopping bags street",
+      "on_screen_text": "About 59 dollars extra"
+    },
+    {
+      "narration": "Part of the reason is simple arithmetic. It's hard to fill a basket that costs exactly fifty dollars, so you tend to go a little over.",
+      "visual_query": "grocery basket checkout",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Part of it may be how we think about money. A gift card feels like a present, not like your paycheck. Once the first fifty dollars feels free, adding a bit more feels small.",
+      "visual_query": "unwrapping gift box",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "And for the store, the card brings in a customer with a reason to buy.",
+      "visual_query": "store entrance doors opening",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "So far, the store gets cash early and often a bigger sale later. But here's where it gets weird. What happens when the card is never used at all?",
+      "visual_query": "empty store aisle night",
+      "on_screen_text": "But here's where it gets weird"
+    },
+    {
+      "narration": "In the industry, the money on cards that never get redeemed has a name. It's called breakage.",
+      "visual_query": "stack of blank plastic cards",
+      "on_screen_text": "Breakage"
+    },
+    {
+      "narration": "Back to the coat check. Every night, a few coats are never picked up. Eventually, someone has to decide what to do with them.",
+      "visual_query": "coat check counter",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "A store has the same problem. It can't keep a debt on its books forever if nobody is ever going to collect it.",
+      "visual_query": "filing cabinet drawers",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "So the accounting rules let a company estimate, from its own history, how much of its gift card money will probably never be spent.",
+      "visual_query": "data charts computer screen",
+      "on_screen_text": "Step 4: The estimate"
+    },
+    {
+      "narration": "If it can make that prediction reliably, it doesn't wait for every card to die. It recognizes the expected breakage as revenue gradually, in step with how the other cards get used.",
+      "visual_query": "spreadsheet on laptop",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Here's a simplified example. Say a store's history shows that ten out of every hundred dollars loaded onto its cards are never spent.",
+      "visual_query": "hundred dollar bills counting",
+      "on_screen_text": "10 of every 100 unspent"
+    },
+    {
+      "narration": "Then, as customers redeem the other ninety dollars, the store gradually books those ten forgotten dollars too. The unspent money is released alongside the spent money.",
+      "visual_query": "receipt printing register",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "If a company can't predict breakage reliably, it waits until the chance of a card being used becomes remote, usually after a long stretch of inactivity, and only then books the leftover.",
+      "visual_query": "dusty old wallet",
+      "on_screen_text": "Or wait until remote"
+    },
+    {
+      "narration": "Either way, the destination is the same. The unspent balance stops being a debt and becomes income, even though no product was ever handed over.",
+      "visual_query": "money growing plant coins",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "That's why breakage can show up in company reports. Starbucks, for example, reported about two hundred thirteen million dollars in breakage revenue for its twenty twenty-two fiscal year.",
+      "visual_query": "barista pouring coffee",
+      "on_screen_text": "213 million dollars, 2022"
+    },
+    {
+      "narration": "And those estimates get checked every reporting period. If people start redeeming more cards than expected, the company has to adjust its numbers.",
+      "visual_query": "business meeting table documents",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "But stores don't always get to keep that money. In some states, the government steps in and collects the coats nobody came back for.",
+      "visual_query": "government building columns",
+      "on_screen_text": "Step 5: The state"
+    },
+    {
+      "narration": "This is called unclaimed property. It's the same system that handles forgotten bank accounts, uncashed paychecks and old security deposits.",
+      "visual_query": "old envelopes mail pile",
+      "on_screen_text": "Unclaimed property"
+    },
+    {
+      "narration": "According to news reporting from twenty twenty-three, at least nineteen states require retailers to work with their unclaimed property programs to return unspent gift card money.",
+      "visual_query": "map of united states",
+      "on_screen_text": "At least 19 states"
+    },
+    {
+      "narration": "The rules vary a lot. Some states claim the full unspent value, others claim only a portion, and in many places the rules don't reach gift cards at all.",
+      "visual_query": "rubber stamp paperwork",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Which state gets to claim it? Generally, it starts with the state where the buyer lives, if the store knows that. If it doesn't, the claim can fall to the state where the company is legally incorporated.",
+      "visual_query": "highway road signs",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "That matters for the accounting too. Money a company has to hand over to a state can't be counted as its own breakage revenue. It simply passes through.",
+      "visual_query": "hands passing envelope",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "In theory, you can claim that money back. All fifty states and the District of Columbia run unclaimed property programs, and in twenty twenty-three they returned more than five billion dollars, across all kinds of forgotten money.",
+      "visual_query": "person typing laptop search",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "In practice, few people chase a small card. The writer behind Bits about Money once recovered a twelve-dollar utility refund from a state, and it took about six months and roughly seventy-five dollars in notary and mailing costs.",
+      "visual_query": "stack of forms paperwork",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "There's one more place a gift card's money can go: to a stranger. Resale websites will buy an unwanted card from you for cash.",
+      "visual_query": "smartphone shopping app",
+      "on_screen_text": "Step 6: Resale"
+    },
+    {
+      "narration": "But they won't pay full value. A Bankrate analyst said in twenty twenty-three that resale sites typically pay around seventy to eighty cents on the dollar.",
+      "visual_query": "coins on wooden table",
+      "on_screen_text": "70 to 80 cents per dollar"
+    },
+    {
+      "narration": "Why the discount? A gift card is less useful than cash. It only works at one store, and buyers on the site want a deal.",
+      "visual_query": "hand paying cash at counter",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "The site also takes on risk. A card might already be drained, might be linked to fraud, or might belong to a store that closes. The discount covers that risk, plus the site's own cut.",
+      "visual_query": "padlock on keyboard",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "So the gap between the card's face value and the cash you get is, in effect, the price of turning store money back into real money.",
+      "visual_query": "dollar bills in hand",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Now for the twist. That twenty-three billion dollar figure makes it sound like a giant pile of money vanishes every year. It mostly doesn't.",
+      "visual_query": "calendar pages flipping",
+      "on_screen_text": "The twist"
+    },
+    {
+      "narration": "That number is a snapshot of balances sitting in wallets and drawers at one moment. Most of those cards will eventually get used.",
+      "visual_query": "wallet with cards",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Paytronix, a company that tracks restaurant gift card sales, says about seventy percent of the cards it sees are used within six months.",
+      "visual_query": "restaurant dining table",
+      "on_screen_text": "About 70 percent within 6 months"
+    },
+    {
+      "narration": "And industry estimates cited by Bits about Money put true breakage at roughly two to four percent of the money loaded onto cards, much lower than most people guess.",
+      "visual_query": "magnifying glass on paper",
+      "on_screen_text": "Only 2 to 4 percent"
+    },
+    {
+      "narration": "Still, small slices of huge numbers are big. Roughly a hundred billion dollars of gift cards are sold in America each year, so even a few percent means billions.",
+      "visual_query": "money counting machine",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "There's also a less cheerful side to the debt idea. A gift card is a promise from the store, and if the store closes, the promise can close with it.",
+      "visual_query": "closed shop window sign",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "In a twenty twenty-four Bankrate survey, twelve percent of American adults said they'd lost money because a store closed before they used a card. Twenty percent said they'd let a card expire.",
+      "visual_query": "survey clipboard pen",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Federal rules do set a floor. Under a law that took effect in twenty ten, a gift card generally can't expire within five years of being bought or last loaded, and inactivity fees can't start in the first twelve months.",
+      "visual_query": "law books shelf",
+      "on_screen_text": "Five-year minimum"
+    },
+    {
+      "narration": "Some states go further. In New York, cards sold since December tenth, twenty twenty-two must last at least nine years.",
+      "visual_query": "new york city street",
+      "on_screen_text": "New York: nine years"
+    },
+    {
+      "narration": "So, where does the money on unused gift cards go?",
+      "visual_query": "blank plastic card close up",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "At first, nowhere. It sits on the store's books as a debt, while the cash itself gets put to work as interest-free float.",
+      "visual_query": "piggy bank coins",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "If the card gets used, the debt becomes a normal sale, often a bigger one than the card was worth.",
+      "visual_query": "cashier handing bag",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "If the card is sold, a resale site keeps the discount. If a state's unclaimed property rules apply, the money goes to the state and waits for someone to claim it.",
+      "visual_query": "state capitol building",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "And if none of that happens, eventually the store's accountants conclude it's never coming back, and that forgotten balance quietly becomes revenue. Breakage.",
+      "visual_query": "closing ledger book",
+      "on_screen_text": "Breakage"
+    },
+    {
+      "narration": "In one sentence: an unused gift card isn't really lost money. It's a debt the store slowly gets permission to forget.",
+      "visual_query": "drawer closing slowly",
+      "on_screen_text": "A debt, slowly forgotten"
+    },
+    {
+      "narration": "Is there a gift card in your drawer right now? Tell us in the comments how long it's been there. And if you like finding the hidden why behind everyday things, subscribe.",
+      "visual_query": "person writing comment phone",
+      "on_screen_text": ""
+    }
+  ],
+  "sources": [
+    "https://bitsaboutmoney.com/archive/more-than-you-want-to-know-about-gift-cards",
+    "https://www.journalofaccountancy.com/issues/2015/feb/accounting-for-gift-cards-revenue-recognition.html",
+    "https://viewpoint.pwc.com/dt/us/en/pwc/accounting_guides/revenue_from_contrac/revenue_from_contrac_US/chapter_7_options_to_US/74unexercised_rights_US.html",
+    "https://fortune.com/2023/12/26/how-many-gift-cards-unspent-holiday-christmas-season-30-billion-industry/",
+    "https://www.bankrate.com/credit-cards/news/gift-cards-survey/",
+    "https://www.paymentsjournal.com/first-data-prepaid-consumer-insights-study/",
+    "https://www.consumerfinance.gov/about-us/blog/giving-or-receiving-gift-cards-know-the-terms-and-avoid-surprises/",
+    "https://unclaimed.org/who-we-are/",
+    "https://www.restaurantbusinessonline.com/financing/starbucks-unspent-gift-cards-become-big-business",
+    "https://dos.ny.gov/news/consumer-alert-nys-division-consumer-protection-alerts-consumers-new-laws-related-gift-cards"
+  ],
+  "short": {
+    "title": "Where Does Unspent Gift Card Money Go? #Shorts",
+    "description": "Stores book gift card money as a debt, and unused balances can later become revenue, called breakage.\n\nSources:\n- https://bitsaboutmoney.com/archive/more-than-you-want-to-know-about-gift-cards\n- https://viewpoint.pwc.com/dt/us/en/pwc/accounting_guides/revenue_from_contrac/revenue_from_contrac_US/chapter_7_options_to_US/74unexercised_rights_US.html\n\nThis video was produced with the help of AI tools (script assistance and synthetic voice). All facts were checked against the sources listed above.",
+    "tags": [
+      "shorts",
+      "gift cards",
+      "breakage",
+      "money explained",
+      "explained"
+    ],
+    "scenes": [
+      {
+        "narration": "Your forgotten gift card might already be counted as store income.",
+        "visual_query": "hand holding blank card",
+        "on_screen_text": "Already income?"
+      },
+      {
+        "narration": "When you buy a gift card, the store can't call it a sale yet. It books your money as a debt it owes you.",
+        "visual_query": "cashier handing receipt",
+        "on_screen_text": "It's a debt"
+      },
+      {
+        "narration": "But stores know from history that some cards never get spent. That money has a name: breakage.",
+        "visual_query": "blank card in wallet",
+        "on_screen_text": "Breakage"
+      },
+      {
+        "narration": "Once a balance looks unlikely to be used, the rules let the store turn that debt into revenue. In some states, it goes to the state instead.",
+        "visual_query": "accountant reviewing ledger",
+        "on_screen_text": "Debt becomes revenue"
+      },
+      {
+        "narration": "Full breakdown on the channel.",
+        "visual_query": "kitchen drawer closing",
+        "on_screen_text": ""
+      }
+    ]
+  }
+}

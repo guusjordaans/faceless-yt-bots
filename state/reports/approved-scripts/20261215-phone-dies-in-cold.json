@@ -1,0 +1,399 @@
+{
+  "id": "20261215-phone-dies-in-cold",
+  "title": "Why Does Your Phone Die in the Cold, Then Come Back?",
+  "description": "Your phone hits one percent in the freezing cold, then shows ninety-four percent once it warms up. Here's what really happens inside a lithium-ion battery in the cold, why your phone shuts itself off on purpose, why charging a frozen battery causes lithium plating, and why heat is the bigger long-term threat.\n\nSources:\n- https://www.livescience.com/61334-batteries-die-cold-weather.html\n- https://support.apple.com/118431\n- https://batteryuniversity.com/article/bu-502-discharging-at-high-and-low-temperatures\n- https://batteryuniversity.com/article/bu-410-charging-at-high-and-low-temperatures\n- https://news.engin.umich.edu/2025/04/charging-electric-vehicles-5x-faster-in-subfreezing-temps\n\nThis video was produced with the help of AI tools (script assistance and synthetic voice). All facts were checked against the sources listed above.",
+  "tags": [
+    "explained",
+    "how things work",
+    "lithium-ion battery",
+    "phone battery cold",
+    "why does my phone die in the cold",
+    "battery science",
+    "lithium plating",
+    "technology explained"
+  ],
+  "thumbnail_text": "SAYS 1%, REALLY 94%",
+  "thumbnail_query": "smartphone in snow",
+  "scenes": [
+    {
+      "narration": "Chicago, December. Minus sixteen degrees Celsius. A Live Science writer's phone, charged to full at lunch, drops to one percent on a train platform and shuts off.",
+      "visual_query": "elevated train platform winter",
+      "on_screen_text": "Minus 16°C"
+    },
+    {
+      "narration": "Later, once it warms up, it turns back on. Ninety-four percent. No charger.",
+      "visual_query": "generic smartphone screen lighting up",
+      "on_screen_text": "1% to 94%"
+    },
+    {
+      "narration": "So where did the battery go? And how did it come back? Your phone didn't find hidden energy indoors.",
+      "visual_query": "man looking at phone confused",
+      "on_screen_text": "Where did it go?"
+    },
+    {
+      "narration": "The answer is that it never left. The energy was there the whole time. It was just stuck.",
+      "visual_query": "frozen ice close up",
+      "on_screen_text": "It never left"
+    },
+    {
+      "narration": "By the end of this video, you'll know what actually happens inside a lithium-ion battery when it gets cold, why your phone switches itself off on purpose, and why plugging in a frozen phone is a surprisingly bad idea.",
+      "visual_query": "battery cells macro",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "And there's a twist. The cold is not actually your battery's worst enemy. Something much more comfortable is.",
+      "visual_query": "sunny beach summer",
+      "on_screen_text": "The real enemy?"
+    },
+    {
+      "narration": "From one percent to ninety-four. That's not a glitch. That's chemistry.",
+      "visual_query": "chemistry lab glassware",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Step one: what a battery actually is. A battery doesn't store electricity directly. It stores chemicals that want to react.",
+      "visual_query": "chemistry reaction bubbling",
+      "on_screen_text": "Step 1"
+    },
+    {
+      "narration": "When you use your phone, those chemicals are allowed to react, slowly and in a controlled way. That reaction pushes electrons through the phone's circuits, and that flow is the electricity you use.",
+      "visual_query": "circuit board close up",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "In a lithium-ion battery, there are two sides. One side, called the anode, is usually made of graphite, the same stuff as pencil lead.",
+      "visual_query": "pencil graphite close up",
+      "on_screen_text": "Anode: graphite"
+    },
+    {
+      "narration": "The other side, called the cathode, is a metal oxide. Between them sits a liquid called the electrolyte, and a thin separator that keeps the two sides from touching.",
+      "visual_query": "liquid drop macro",
+      "on_screen_text": "Cathode + electrolyte"
+    },
+    {
+      "narration": "When your phone is fully charged, lots of lithium is tucked inside the layers of the graphite.",
+      "visual_query": "graphite powder close up",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "When you use the phone, lithium ions leave the graphite, travel through the electrolyte, and settle into the cathode on the other side.",
+      "visual_query": "liquid flowing tube macro",
+      "on_screen_text": "Ions travel across"
+    },
+    {
+      "narration": "Each ion carries a positive charge through the liquid. At the same moment, an electron takes the outside route, through your phone, to meet it on the other side.",
+      "visual_query": "electricity flowing cable",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "So a battery is really a traffic system. Ions go one way inside, electrons go the same way outside, and both have to keep moving for the phone to work.",
+      "visual_query": "city traffic timelapse",
+      "on_screen_text": "A traffic system"
+    },
+    {
+      "narration": "Step two: what cold does to the ions. Chemical reactions depend on temperature, because warm molecules move fast while cold molecules are sluggish.",
+      "visual_query": "steam rising cup",
+      "on_screen_text": "Step 2"
+    },
+    {
+      "narration": "Think of honey. At room temperature, it pours. Put it in the fridge, and it barely moves.",
+      "visual_query": "honey pouring slow",
+      "on_screen_text": "Like cold honey"
+    },
+    {
+      "narration": "The electrolyte inside your battery behaves a bit like that. As it cools, lithium ions move through it more slowly.",
+      "visual_query": "thick liquid slow motion",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "There's a second obstacle too. On the surface of the graphite, there's a very thin layer that forms when the electrode reacts with the electrolyte. Every ion has to squeeze through it.",
+      "visual_query": "soap bubble film macro",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Engineers at the University of Michigan compare this layer to butter. Cut it at room temperature and it's easy. Take it straight from the fridge, and it fights you.",
+      "visual_query": "cutting cold butter",
+      "on_screen_text": "Like cold butter"
+    },
+    {
+      "narration": "So in the cold, ions can still move. They just can't move as fast as your phone is asking them to.",
+      "visual_query": "slow walking crowd",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Step three: resistance. Engineers have a word for how hard a battery fights back against the current you're pulling out of it. They call it internal resistance.",
+      "visual_query": "electrical resistor close up",
+      "on_screen_text": "Step 3"
+    },
+    {
+      "narration": "As the reference site Battery University puts it, cold temperature increases the internal resistance and lowers the capacity.",
+      "visual_query": "engineer testing battery",
+      "on_screen_text": "Resistance goes up"
+    },
+    {
+      "narration": "Here's why that matters. When current flows through resistance, some voltage is lost along the way. The more resistance, the more voltage you lose.",
+      "visual_query": "voltmeter measuring battery",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Imagine a garden hose. With a clear hose, water sprays out with force. Squeeze the hose, and the pressure at the end drops.",
+      "visual_query": "garden hose water spray",
+      "on_screen_text": "Pressure drops"
+    },
+    {
+      "narration": "Voltage is like that pressure. A cold battery is a squeezed hose. The charge is still in the tank, but the push at the end gets weaker.",
+      "visual_query": "water tank outdoor",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "This dip has a name. It's called voltage sag, and it gets worse the moment you ask for a lot of power at once.",
+      "visual_query": "generic smartphone camera flash",
+      "on_screen_text": "Voltage sag"
+    },
+    {
+      "narration": "Opening the camera or hunting for a weak signal makes the phone pull harder. In the cold, that's often when it dies.",
+      "visual_query": "flashlight in dark snow",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Battery University says a battery that delivers its full capacity at about twenty-seven degrees Celsius typically delivers only around half at minus eighteen, which is about zero degrees Fahrenheit.",
+      "visual_query": "thermometer snow",
+      "on_screen_text": "About half"
+    },
+    {
+      "narration": "Half. Not because half the energy disappeared, but because half of it can't get out fast enough to be useful.",
+      "visual_query": "hourglass sand falling",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Step four: why your phone pulls the plug on itself. Every phone has a tiny chip that watches the battery. It tracks the voltage, the current, and the temperature.",
+      "visual_query": "microchip macro",
+      "on_screen_text": "Step 4"
+    },
+    {
+      "narration": "That chip has a hard job, because it can't look inside and count the lithium. It estimates the percentage from measurements like voltage, combined with a model of how the battery usually behaves.",
+      "visual_query": "battery tester display",
+      "on_screen_text": "An estimate"
+    },
+    {
+      "narration": "In mild weather, that estimate is pretty good. But in deep cold, the voltage can sag further than the gauge allows for, so it can mistake the sag for an almost empty battery.",
+      "visual_query": "frosted window winter",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Lithium-ion cells have a safe lower limit for voltage. If the voltage drops too low, the electronics can misbehave, and the cell itself can be stressed.",
+      "visual_query": "warning light blinking",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "So when the cold makes the voltage sag below that limit, the phone does the sensible thing. It shuts down before anything bad happens.",
+      "visual_query": "smartphone screen goes black",
+      "on_screen_text": "Safety shutdown"
+    },
+    {
+      "narration": "The phone can't easily tell the difference between empty and stuck. It sees low voltage, and low voltage usually means low battery.",
+      "visual_query": "generic smartphone battery icon",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "So the percentage plunges, and the phone switches off, even though most of the charge is still sitting there in the graphite.",
+      "visual_query": "generic smartphone dark screen hand",
+      "on_screen_text": "Charge still there"
+    },
+    {
+      "narration": "Apple's support page says this directly. Using a device in very cold conditions might temporarily shorten battery life and could cause it to turn off.",
+      "visual_query": "generic smartphone gloved hand",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "And the key word there is temporarily. The same page says battery life returns to normal once the device is back at warmer temperatures.",
+      "visual_query": "warm living room fireplace",
+      "on_screen_text": "Temporarily"
+    },
+    {
+      "narration": "That's the first half of the mystery. Warm the battery, the electrolyte loosens up, the ions speed up, resistance drops, and the voltage climbs back.",
+      "visual_query": "ice melting timelapse",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Apple says its phones are designed to work in surroundings between zero and thirty-five degrees Celsius. That's thirty-two to ninety-five degrees Fahrenheit.",
+      "visual_query": "thermometer close up",
+      "on_screen_text": "0 to 35°C"
+    },
+    {
+      "narration": "But here's where it gets weird. If the cold only borrows your energy, you'd think the fix is easy. Just plug the frozen phone in and top it up.",
+      "visual_query": "generic smartphone charging cable",
+      "on_screen_text": "Here's where it gets weird"
+    },
+    {
+      "narration": "That is exactly what you should not do. Charging a frozen lithium-ion battery can cause real, permanent damage.",
+      "visual_query": "broken battery close up",
+      "on_screen_text": "Don't charge it frozen"
+    },
+    {
+      "narration": "Step five: lithium plating. When you charge a battery, you run the traffic in reverse. You force lithium ions back across the electrolyte and into the graphite.",
+      "visual_query": "cars u-turn road aerial",
+      "on_screen_text": "Step 5"
+    },
+    {
+      "narration": "Normally, those ions slip neatly back in between the layers of graphite.",
+      "visual_query": "stacked sheets layers close up",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "But in the cold, they can't get into the graphite fast enough. The charger keeps pushing, and the ions pile up at the surface.",
+      "visual_query": "crowd at entrance",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Instead of slipping inside, they turn into a coating of solid lithium metal on the surface. This is called lithium plating.",
+      "visual_query": "frost crystals forming macro",
+      "on_screen_text": "Lithium plating"
+    },
+    {
+      "narration": "A battery chemist at Lawrence Berkeley National Laboratory, Stephen Harris, wrote that this plated lithium can wreck a battery's performance and its lifespan.",
+      "visual_query": "laboratory scientist equipment",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Battery University goes further. It says charging at freezing temperatures leads to a permanent degradation in performance and safety, and the battery can look like it's charging normally while it happens.",
+      "visual_query": "battery charging indicator",
+      "on_screen_text": "Permanent damage"
+    },
+    {
+      "narration": "That's why Battery University says lithium-ion batteries should be charged above freezing. It recommends somewhere between ten and thirty degrees Celsius for the best results.",
+      "visual_query": "room thermostat wall",
+      "on_screen_text": "Charge above freezing"
+    },
+    {
+      "narration": "Phones often protect themselves here, too. Apple notes that in the cold, a device might not charge or might stop charging, which is the phone refusing to make a mistake.",
+      "visual_query": "phone charging cable unplugged",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "So the practical lesson is simple. If your phone dies in the cold, bring it inside and let it warm up on its own before you plug it in.",
+      "visual_query": "generic smartphone on wooden table",
+      "on_screen_text": "Warm first"
+    },
+    {
+      "narration": "Not on a radiator, not with a hair dryer. Just room temperature and a little patience.",
+      "visual_query": "radiator living room",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "And when you're outside, an inside pocket close to your body keeps the phone far warmer than the winter air.",
+      "visual_query": "winter coat pocket",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Now, the twist. You might think heat is the hero of this story, because warm means fast ions and fast ions mean a happy battery. Right?",
+      "visual_query": "sun shining hot",
+      "on_screen_text": "The twist"
+    },
+    {
+      "narration": "In the short term, yes. A warm battery performs well. But the same speed that helps the good reactions also speeds up the bad ones.",
+      "visual_query": "desert heat haze",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Inside every battery, there are slow side reactions that eat away at the materials, bit by bit. Heat makes those reactions run faster too.",
+      "visual_query": "rust metal close up",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Battery University reports that at thirty degrees Celsius, cycle life drops by about twenty percent compared with twenty degrees. At forty degrees, the loss is about forty percent.",
+      "visual_query": "car dashboard summer",
+      "on_screen_text": "Heat cuts lifespan"
+    },
+    {
+      "narration": "Over time, heat can also break down the electrolyte, and in some batteries that can even make the cell swell.",
+      "visual_query": "inflated balloon",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Apple's guidance says very hot conditions can permanently shorten battery life. Cold borrows your energy, but heat steals capacity for good.",
+      "visual_query": "car parked in sun",
+      "on_screen_text": "Cold borrows, heat steals"
+    },
+    {
+      "narration": "That's why, for your battery's long-term health, a phone baking on a sunny car dashboard is a bigger problem than a phone on a ski slope.",
+      "visual_query": "ski slope snow",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Let's put it all together. Your battery is a traffic system of ions and electrons.",
+      "visual_query": "highway traffic night",
+      "on_screen_text": "Recap"
+    },
+    {
+      "narration": "Cold slows the ions, raises the resistance, and makes the voltage sag. Your phone sees low voltage and shuts down to protect itself.",
+      "visual_query": "frozen window frost",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Warm it up, and the traffic flows again. The charge was never gone, just stuck in traffic.",
+      "visual_query": "traffic flowing city",
+      "on_screen_text": "Stuck in traffic"
+    },
+    {
+      "narration": "Charging it while frozen can plate lithium metal onto the graphite and do permanent damage. And the bigger long-term threat is actually heat.",
+      "visual_query": "battery cells row",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "So next time your phone dies at one percent in the snow, don't panic. Put it in your pocket, get somewhere warm, and give the ions a minute.",
+      "visual_query": "person walking snow",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "If this cleared up a little mystery for you, subscribe for more hidden whys. And tell us in the comments: what's the coldest place your phone has ever died?",
+      "visual_query": "warm cup of coffee",
+      "on_screen_text": "Coldest place?"
+    }
+  ],
+  "sources": [
+    "https://www.livescience.com/61334-batteries-die-cold-weather.html",
+    "https://support.apple.com/118431",
+    "https://batteryuniversity.com/article/bu-502-discharging-at-high-and-low-temperatures",
+    "https://batteryuniversity.com/article/bu-410-charging-at-high-and-low-temperatures",
+    "https://news.engin.umich.edu/2025/04/charging-electric-vehicles-5x-faster-in-subfreezing-temps"
+  ],
+  "short": {
+    "title": "Why Your Phone Dies in the Cold #Shorts",
+    "description": "Your phone isn't empty in the cold. The charge is stuck, not gone.\n\nSources:\n- https://www.livescience.com/61334-batteries-die-cold-weather.html\n- https://support.apple.com/118431\n\nThis video was produced with the help of AI tools (script assistance and synthetic voice). All facts were checked against the sources listed above.",
+    "tags": [
+      "shorts",
+      "explained",
+      "phone battery",
+      "cold weather",
+      "how things work"
+    ],
+    "scenes": [
+      {
+        "narration": "Your phone says one percent in the freezing cold. It's lying.",
+        "visual_query": "generic smartphone in snow",
+        "on_screen_text": "It's lying"
+      },
+      {
+        "narration": "Inside the battery, lithium ions carry the charge through a liquid. Cold makes that liquid sluggish, so the ions crawl.",
+        "visual_query": "ice crystals melting macro",
+        "on_screen_text": "Ions crawl"
+      },
+      {
+        "narration": "The battery can't deliver power fast enough, the voltage sags, and the phone shuts down to protect itself.",
+        "visual_query": "generic smartphone screen off",
+        "on_screen_text": ""
+      },
+      {
+        "narration": "But the energy never left. One Live Science writer's phone died at one percent in the cold, then showed ninety-four percent once it warmed up.",
+        "visual_query": "generic smartphone warm table",
+        "on_screen_text": "1% to 94%"
+      },
+      {
+        "narration": "Full breakdown on the channel.",
+        "visual_query": "hands holding generic smartphone",
+        "on_screen_text": ""
+      }
+    ]
+  }
+}

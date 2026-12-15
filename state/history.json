@@ -9,6 +9,16 @@
       "release_tag": "video-example-why-planes-curve",
       "notes": "Testvideo; test-Short staat privé op het kanaal (TEST - Why Do Planes Fly in a Curve?)",
       "has_short": true
+    },
+    {
+      "id": "20261215-winter-static-shocks",
+      "created": "2026-12-15",
+      "title": "Why Do You Get More Static Shocks in Winter?",
+      "topic": "Why do you get more static shocks in winter? (humidity, not cold)",
+      "status": "queued",
+      "pillar": "everyday-mysteries",
+      "scheduled_for": "2026-12-16",
+      "notes": "Script APPROVED door controleur na 2 rondes (feiten nagelopen)."
     }
   ],
   "_format": "Elke video: {id, title, topic, status: queued|rendered|uploaded|failed, created, uploaded_at, youtube_url, notes}"

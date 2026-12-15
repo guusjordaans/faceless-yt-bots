@@ -1,0 +1,446 @@
+{
+  "id": "20261215-winter-static-shocks",
+  "title": "Why Do You Get More Static Shocks in Winter?",
+  "description": "Door handles and car doors seem to zap you all winter long, but the cold isn't the real culprit. We explain the triboelectric series, why heated indoor air gets so dry, how humidity drains static away, and why you charge up in summer too without feeling it.\n\nSources:\n- https://esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd\n- https://esdsystems.descoindustries.com/QuestionsAndAnswers/ShowQuestion.aspx?i=91\n- https://www.pa.uky.edu/sciworks/courses/heat/static.htm\n- https://www.gi.alaska.edu/alaska-science-forum/how-dry-i-am\n- https://instructional-resources.physics.uiowa.edu/demos/5a1015-triboelectric-series\n- https://www.theglobeandmail.com/globe-drive/culture/commentary/why-does-my-car-give-me-static-shocks/article30610274/\n\nThis video was produced with the help of AI tools (script assistance and synthetic voice). All facts were checked against the sources listed above.",
+  "tags": [
+    "explained",
+    "static electricity",
+    "winter",
+    "everyday science",
+    "humidity",
+    "why",
+    "how things work",
+    "science explained",
+    "triboelectric effect"
+  ],
+  "thumbnail_text": "NOT COLD. DRY AIR",
+  "thumbnail_query": "hand touching door handle winter",
+  "scenes": [
+    {
+      "narration": "You reach for a door handle on a cold January morning, and snap. A tiny bolt of lightning jumps from your finger.",
+      "visual_query": "hand reaching door handle",
+      "on_screen_text": "Snap"
+    },
+    {
+      "narration": "In summer, the same door, the same hand, and nothing happens. So what changed?",
+      "visual_query": "summer sunlight open door",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Most people would say it's the cold. That's a very reasonable guess. It's also wrong.",
+      "visual_query": "snowy street winter morning",
+      "on_screen_text": "It's not the cold"
+    },
+    {
+      "narration": "The real culprit is something you can't see, can't feel very well, and probably never think about. It's the water hiding in the air.",
+      "visual_query": "steam rising window light",
+      "on_screen_text": "The hidden water"
+    },
+    {
+      "narration": "By the end, you'll know where that spark comes from, why it loves doorknobs and car doors, and why your heated living room is a static factory.",
+      "visual_query": "cozy living room heater",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Let's start with the spark itself.",
+      "visual_query": "static spark finger dark",
+      "on_screen_text": "Step one"
+    },
+    {
+      "narration": "Everything around you is made of atoms, and atoms carry electrons on the outside. Electrons are tiny, light, and a bit disloyal.",
+      "visual_query": "atom model animation",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "When two different materials touch and then pull apart, some electrons can jump ship from one surface to the other.",
+      "visual_query": "hands rubbing together close",
+      "on_screen_text": "Contact and separation"
+    },
+    {
+      "narration": "Physicists call this triboelectric charging. It's a fancy name for the most common way static charge is created.",
+      "visual_query": "physics classroom chalkboard",
+      "on_screen_text": "Triboelectric charging"
+    },
+    {
+      "narration": "Notice that the key part isn't really rubbing. It's touching and then separating. Rubbing just creates many more touches and separations in a short time.",
+      "visual_query": "hands pulling apart velcro",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "After the swap, one material has a few extra electrons and becomes negative. The other is missing a few and becomes positive.",
+      "visual_query": "balloon sticking to wall",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Think of it like two people shaking hands, and one of them walks away with the other person's loose change.",
+      "visual_query": "two people shaking hands",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Now, which material wins the electrons? That depends on where it sits on a list called the triboelectric series.",
+      "visual_query": "handwritten notes notebook close",
+      "on_screen_text": "Step two"
+    },
+    {
+      "narration": "Materials near the top of the list tend to lose electrons and turn positive. Materials near the bottom tend to grab electrons and turn negative.",
+      "visual_query": "balloon rubbed on hair",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Human skin, human hair, wool, and nylon usually sit near the positive end.",
+      "visual_query": "wool sweater close up",
+      "on_screen_text": "Skin, hair, wool"
+    },
+    {
+      "narration": "Polyester, vinyl, and Teflon sit near the negative end.",
+      "visual_query": "polyester fabric texture",
+      "on_screen_text": "Polyester, vinyl, Teflon"
+    },
+    {
+      "narration": "The farther apart two materials are on that list, the more charge tends to move between them when they meet.",
+      "visual_query": "rubber balloon static hair",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "One caveat. Different labs publish different versions of this list, and the order shifts with surface conditions, so treat it as a rough ranking.",
+      "visual_query": "science laboratory glassware",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "But the big picture holds. Your body, your clothes, your shoes, your carpet, and your chair are all constantly trading electrons.",
+      "visual_query": "person sitting office chair",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Which brings us to step three. Where does all that charge go?",
+      "visual_query": "electrical outlet wall close",
+      "on_screen_text": "Step three"
+    },
+    {
+      "narration": "Here's the thing about static charge. It doesn't want to stay put. Like charges push each other away, so a crowd of extra electrons is always looking for a way out.",
+      "visual_query": "crowd leaving stadium",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Conductors, like metals, let charge move freely. Insulators, like plastic, rubber, and dry fabric, hold it in place.",
+      "visual_query": "copper wire close up",
+      "on_screen_text": "Conductors vs insulators"
+    },
+    {
+      "narration": "If you're wearing rubber-soled shoes and walking on a carpet, you've basically turned yourself into an insulated battery.",
+      "visual_query": "shoes walking carpet",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Each step adds a little more charge, and very little of it drains away. So it builds up on you, step after step.",
+      "visual_query": "rubber sole shoe close up",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "And then you reach for something metal.",
+      "visual_query": "hand reaching metal railing",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Metal is a great conductor, and a doorknob is usually connected to a big door, a frame, and a building. That's a lot of room for charge to spread into.",
+      "visual_query": "brass door knob",
+      "on_screen_text": "Why doorknobs"
+    },
+    {
+      "narration": "As your finger gets very close, the charge doesn't even wait for contact. It leaps across the last tiny gap of air as a spark.",
+      "visual_query": "finger touching metal close",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "That's the zap you feel, and here's a twist most people miss. The doorknob didn't shock you. You shocked the doorknob.",
+      "visual_query": "door opening slowly",
+      "on_screen_text": "You shocked it"
+    },
+    {
+      "narration": "The knob was just the exit. All the charge was on you.",
+      "visual_query": "person shaking hand pain",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "So now we know how the charge builds up. But none of that explains why winter is so much worse. For that, we need to talk about water.",
+      "visual_query": "frost on window glass",
+      "on_screen_text": "Step four"
+    },
+    {
+      "narration": "Humid air does something very sneaky. It leaves an incredibly thin film of moisture on almost every surface around you.",
+      "visual_query": "water droplets on glass",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "You can't see that film, but it makes surfaces just a little bit conductive. That's enough to let static charge slowly leak away before it piles up.",
+      "visual_query": "morning dew on leaf",
+      "on_screen_text": "A thin film of water"
+    },
+    {
+      "narration": "A common explanation says the humid air itself carries the charge away. The bigger effect, though, is the water that coats the surfaces themselves, like your clothes, your skin, and your floor.",
+      "visual_query": "humid tropical forest",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Take that water away, and charge has nowhere to drain. It just keeps stacking up on you until it finds a conductor.",
+      "visual_query": "dry desert sand",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "And here's where it gets weird. In winter, the driest air you breathe is often not outside. It's inside your own home.",
+      "visual_query": "heated house winter night",
+      "on_screen_text": "Driest air: indoors"
+    },
+    {
+      "narration": "Cold air can hold very little water vapor. Warm air can hold much more. That's the whole trick.",
+      "visual_query": "cold breath outdoors winter",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "When cold outdoor air leaks into your house and your heating warms it up, the amount of water in it barely changes. But the amount it could hold shoots up.",
+      "visual_query": "home radiator heating",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "So the relative humidity, which is how full the air is compared to how full it could be, drops like a stone.",
+      "visual_query": "weather station hygrometer",
+      "on_screen_text": "Relative humidity"
+    },
+    {
+      "narration": "Picture a small glass of water poured into a giant bucket. The water is the same. The bucket just got huge, so it looks almost empty.",
+      "visual_query": "pouring water into bucket",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "A science column from the University of Alaska Fairbanks ran the numbers for a very cold day. Outdoor air at minus forty degrees, at sixty-eight percent humidity.",
+      "visual_query": "snowy alaska landscape",
+      "on_screen_text": "Minus forty"
+    },
+    {
+      "narration": "Fun fact, minus forty is the one temperature that's the same in Fahrenheit and Celsius. So it's cold no matter which country you're in.",
+      "visual_query": "thermometer in snow",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Heat that air to a comfortable sixty-eight degrees Fahrenheit, about twenty Celsius, and its relative humidity falls to roughly half of one percent.",
+      "visual_query": "thermostat on wall",
+      "on_screen_text": "About half a percent"
+    },
+    {
+      "narration": "That is astonishingly dry. And you didn't add or remove a single drop of water. You only warmed it up.",
+      "visual_query": "sand dunes aerial",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "They also calculated how much water vapor a modest house full of air could hold. At sixty-eight degrees, almost a gallon and a half.",
+      "visual_query": "house exterior suburban winter",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "At minus forty degrees, the same house worth of air holds only a couple of tablespoons.",
+      "visual_query": "tablespoon of water",
+      "on_screen_text": "A couple of tablespoons"
+    },
+    {
+      "narration": "Real homes aren't quite that extreme, because cooking, showers, and even breathing add moisture back. But the direction is always the same. Heated winter air is dry air.",
+      "visual_query": "steam from cooking pot",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "So how much does that dryness actually matter? This is where the numbers get dramatic.",
+      "visual_query": "person walking hallway",
+      "on_screen_text": "Step five"
+    },
+    {
+      "narration": "The Electrostatic Discharge Association, a group that helps electronics factories protect delicate chips from static, published typical voltages people generate.",
+      "visual_query": "electronics factory workers",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Walking across a carpet when the relative humidity is between ten and twenty-five percent can charge you to around thirty-five thousand volts.",
+      "visual_query": "carpet floor walking feet",
+      "on_screen_text": "35,000 volts"
+    },
+    {
+      "narration": "Do the exact same walk when the humidity is between sixty-five and ninety percent, and you get around fifteen hundred volts.",
+      "visual_query": "rainy day window",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "That's more than twenty times lower, just because of the water in the air.",
+      "visual_query": "water drop slow motion",
+      "on_screen_text": "Over twenty times less"
+    },
+    {
+      "narration": "Walking on vinyl tile shows the same pattern. About twelve thousand volts in dry air, and only about two hundred fifty in humid air.",
+      "visual_query": "vinyl tile floor",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Even sitting in a chair with foam padding can push you to eighteen thousand volts on a dry day.",
+      "visual_query": "office chair foam cushion",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Now, thirty-five thousand volts sounds terrifying. But static is a tiny amount of charge, released in a tiny fraction of a second.",
+      "visual_query": "lightning storm night",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Voltage is a bit like the height of a waterfall. A huge drop with a single cup of water makes a splash, not a flood.",
+      "visual_query": "waterfall in forest",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Here's the part most people never hear about. You actually build up charge in summer too. You just can't feel it.",
+      "visual_query": "summer park walking",
+      "on_screen_text": "You charge in summer too"
+    },
+    {
+      "narration": "According to static control specialists, you generally need more than about three thousand volts before you can feel a discharge at all.",
+      "visual_query": "finger close up macro",
+      "on_screen_text": "Feel it at 3,000 volts"
+    },
+    {
+      "narration": "Above about five thousand volts, you can see the spark. Above about six thousand, you can hear it.",
+      "visual_query": "spark in dark room",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "So that humid summer walk, at around fifteen hundred volts, stays below what your nerves can notice. The winter walk, at tens of thousands, blows right past it.",
+      "visual_query": "person touching door handle",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "The physics of static never takes a vacation. Summer just keeps it quiet.",
+      "visual_query": "calm lake summer",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Let's put all this together with the most dreaded spot of all. The car door.",
+      "visual_query": "car parked in snow",
+      "on_screen_text": "Why car doors"
+    },
+    {
+      "narration": "When you drive, you sit pressed against the seat. When you get out, you slide across it and then stand up, separating yourself from the fabric.",
+      "visual_query": "person exiting car",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "That's contact and separation again, on a big scale. You and the seat end up with opposite charges.",
+      "visual_query": "car seat fabric close",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Why does a car seat charge you so well? Your clothes and the seat fabric are usually different materials, so they sit at different spots on the triboelectric series.",
+      "visual_query": "car interior fabric seats",
+      "on_screen_text": "Seat versus clothes"
+    },
+    {
+      "narration": "Sliding out presses a wide patch of fabric against you and then peels it away. More contact area means more charge can change hands.",
+      "visual_query": "person sliding off seat",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Standing up then pulls you and the seat apart, so the charges can't get back together.",
+      "visual_query": "woman stepping out car",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Your shoes insulate you from the ground. So the charge rides along with you, until you touch the metal door to close it.",
+      "visual_query": "shoes stepping on snow",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Snap. The charge rushes through your hand into the car.",
+      "visual_query": "hand closing car door",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "A neat trick is to hold a metal part of the door frame while you slide out. The charge then leaks away gradually instead of all at once.",
+      "visual_query": "hand on car door frame",
+      "on_screen_text": "Hold the frame"
+    },
+    {
+      "narration": "If you forget, touching the car with your knuckle instead of your fingertip makes the zap less noticeable, because knuckles are less sensitive.",
+      "visual_query": "knuckle touching metal",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "Before we wrap up, let's clear up three common myths.",
+      "visual_query": "question marks paper",
+      "on_screen_text": "Myth check"
+    },
+    {
+      "narration": "Myth one, cold air creates static. It doesn't. Cold air holds very little water, and your heating makes it even drier in relative terms.",
+      "visual_query": "frozen lake winter",
+      "on_screen_text": "Myth one"
+    },
+    {
+      "narration": "Myth two, metal attracts static. Metal doesn't create the charge at all. It's simply the fastest path for charge to leave you.",
+      "visual_query": "door handle close up",
+      "on_screen_text": "Myth two"
+    },
+    {
+      "narration": "Myth three, humid air stops static from forming. Charge still gets created when it's humid. It just leaks away before it builds up enough to bite.",
+      "visual_query": "foggy morning street",
+      "on_screen_text": "Myth three"
+    },
+    {
+      "narration": "That's also why every trick against static works the same way. Add moisture, let charge drain slowly, or choose materials that sit close together on the triboelectric series.",
+      "visual_query": "humidifier mist room",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "So here's the whole story. Winter doesn't charge you up by being cold. It removes the water that would drain your charge, so when a doorknob bites you in January, blame the dry air your heating made.",
+      "visual_query": "snowflakes falling slowly",
+      "on_screen_text": "It's the missing water"
+    },
+    {
+      "narration": "If you've got a favorite static horror story, drop it in the comments. And if you like finding the hidden why behind everyday things, subscribe. There's a lot more where this came from.",
+      "visual_query": "person reading by fireplace",
+      "on_screen_text": ""
+    }
+  ],
+  "sources": [
+    "https://esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd",
+    "https://esdsystems.descoindustries.com/QuestionsAndAnswers/ShowQuestion.aspx?i=91",
+    "https://www.pa.uky.edu/sciworks/courses/heat/static.htm",
+    "https://www.gi.alaska.edu/alaska-science-forum/how-dry-i-am",
+    "https://instructional-resources.physics.uiowa.edu/demos/5a1015-triboelectric-series",
+    "https://www.theglobeandmail.com/globe-drive/culture/commentary/why-does-my-car-give-me-static-shocks/article30610274/"
+  ],
+  "short": {
+    "title": "Why Do Doors Shock You More in Winter? #Shorts",
+    "description": "You build up static in summer too, you just can't feel it. Here's why winter shocks are so much stronger.\n\nSources:\n- https://esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd\n- https://esdsystems.descoindustries.com/QuestionsAndAnswers/ShowQuestion.aspx?i=91\n\nThis video was produced with the help of AI tools (script assistance and synthetic voice). All facts were checked against the sources listed above.",
+    "tags": [
+      "shorts",
+      "explained",
+      "static electricity",
+      "winter",
+      "science"
+    ],
+    "scenes": [
+      {
+        "narration": "Door handles shock you in winter, not summer. But here's the twist, you charge up in summer too.",
+        "visual_query": "hand touching door handle",
+        "on_screen_text": "Summer too?"
+      },
+      {
+        "narration": "Walking on carpet in humid air builds about fifteen hundred volts. In dry winter air, around thirty-five thousand.",
+        "visual_query": "feet walking carpet",
+        "on_screen_text": "35,000 volts"
+      },
+      {
+        "narration": "But you only feel a spark above roughly three thousand volts. So humid summer stays silent, and dry winter bites.",
+        "visual_query": "spark close up dark",
+        "on_screen_text": "Feel at 3,000"
+      },
+      {
+        "narration": "The real cause isn't the cold. It's the dry, heated air indoors. Full breakdown on the channel.",
+        "visual_query": "radiator warm room",
+        "on_screen_text": "Dry air"
+      }
+    ]
+  }
+}
