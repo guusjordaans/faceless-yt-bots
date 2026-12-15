@@ -1,0 +1,64 @@
+{
+  "id": "example-why-planes-curve",
+  "title": "Why Planes Don't Fly in Straight Lines",
+  "description": "Flight paths look curved on a map, but they are actually the shortest route. Here's why.\n\nSources:\n- https://en.wikipedia.org/wiki/Great-circle_distance\n\n{ai_disclosure}",
+  "tags": [
+    "explained",
+    "aviation",
+    "maps",
+    "how things work"
+  ],
+  "thumbnail_text": "Not Straight?",
+  "thumbnail_query": "airplane wing sky window",
+  "scenes": [
+    {
+      "narration": "Look at any flight map and you'll notice something strange. The planes never seem to fly in a straight line.",
+      "visual_query": "airplane flying clouds",
+      "on_screen_text": "Why the curve?"
+    },
+    {
+      "narration": "A flight from New York to Tokyo swoops way up north, almost over the Arctic. That looks like a huge detour. It isn't.",
+      "visual_query": "world map globe spinning",
+      "on_screen_text": ""
+    },
+    {
+      "narration": "The Earth is a sphere, and flat maps stretch it. The shortest path on a ball is called a great circle.",
+      "visual_query": "earth from space",
+      "on_screen_text": "Great circle"
+    },
+    {
+      "narration": "So next time your flight curves toward the pole, remember: it's not lost. It's taking the shortcut.",
+      "visual_query": "airport runway sunset",
+      "on_screen_text": ""
+    }
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Great-circle_distance"
+  ],
+  "short": {
+    "title": "Why Do Planes Fly in a Curve? #Shorts",
+    "description": "The shortest route on a globe looks curved on a flat map.\n\n{ai_disclosure}",
+    "tags": [
+      "shorts",
+      "explained",
+      "aviation"
+    ],
+    "scenes": [
+      {
+        "narration": "Why do planes fly in a curve instead of a straight line?",
+        "visual_query": "airplane flying clouds",
+        "on_screen_text": "Not lost?"
+      },
+      {
+        "narration": "Because the Earth is round, and flat maps lie. The shortest path on a globe is a great circle.",
+        "visual_query": "earth from space",
+        "on_screen_text": "Great circle"
+      },
+      {
+        "narration": "That curve is the shortcut. Watch the full video to see why.",
+        "visual_query": "airport runway sunset",
+        "on_screen_text": ""
+      }
+    ]
+  }
+}
