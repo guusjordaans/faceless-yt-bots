@@ -4,10 +4,11 @@
       "id": "example-why-planes-curve",
       "created": "2026-12-15",
       "title": "Why Planes Don't Fly in Straight Lines",
-      "status": "test",
-      "rendered_at": "2026-12-15T22:02Z",
+      "status": "rendered",
+      "rendered_at": "2026-12-15T22:07Z",
       "release_tag": "video-example-why-planes-curve",
-      "notes": "Testvideo, niet uploaden"
+      "notes": "Testvideo, niet uploaden",
+      "has_short": true
     }
   ],
   "_format": "Elke video: {id, title, topic, status: queued|rendered|uploaded|failed, created, uploaded_at, youtube_url, notes}"
