@@ -30,12 +30,13 @@ Zeven bots die samen een Engelstalig uitlegkanaal runnen: **5× per week een vid
 ## Weekritme
 | Wanneer | Wie | Wat |
 |---|---|---|
-| Zondag 19:37 | Manager (cloud) | Cijfers, strategie voor de week, weekrapport aan Guus |
-| Elke dag 08:41 | Productie (cloud) | Videocontrole van gisteren, schema bewaken, nieuwe scripts (met scriptcontrole) |
+| Zondag 20:13 | Manager (cloud) | Visie, strategie, team (bots aannemen/taken wijzigen), weekrapport met titels van de komende week |
+| Elke dag 08:41 | Operationeel manager (cloud) | Videocontrole, schema bewaken, nieuwe scripts (met scriptcontrole) |
 | Direct daarna | Maker (GitHub Actions) | Video van 10 min + Short + thumbnail |
 | Ma–vr 18:47 | Uploader (Mac) | Goedgekeurde video + Short van vandaag live; op maandag ook kanaalbeheer |
+| Ma–za 21:13 | Operationeel manager (cloud) | Avondmelding met voortgang aan Guus |
 
-**Voorsprong:** op elk moment zijn de video's voor vandaag + de 2 uploaddagen daarna gemaakt en goedgekeurd, en de scripts voor 4 uploaddagen vooruit.
+**Voorsprong:** op elk moment zijn de video's voor vandaag + de 2 uploaddagen daarna gemaakt en goedgekeurd, en de scripts voor 5 uploaddagen vooruit.
 
 ## Eenmalige setup (± 20 minuten)
 
