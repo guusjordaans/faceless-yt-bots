@@ -331,7 +331,8 @@ def make(script, out_dir, offline=False):
     build_ass(timeline, ass)
     fonts_dir = Path(font_path() or "/usr/share/fonts").parent
     run(["ffmpeg", "-y", "-i", str(joined), "-vf", f"ass={ass}:fontsdir={fonts_dir}",
-         "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+         "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-maxrate", "3500k", "-bufsize", "7000k",
+         "-pix_fmt", "yuv420p",
          "-c:a", "copy", "-movflags", "+faststart", str(out / f"{name}.mp4")])
     if not is_short:
         make_thumbnail(s.get("thumbnail_text", s["title"]),
