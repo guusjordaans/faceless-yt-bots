@@ -14,7 +14,7 @@ Je draait één keer per week (zondagavond).
 3. **Analyseer:**
    - Welke onderwerpen, titels, thumbnails en Shorts presteren boven en onder het gemiddelde, en waarom denk je dat?
    - Wat doen groeiende concurrenten (uit `competitor_report`) dat wij niet doen?
-   - Loopt de productie? (video's op voorraad, `failed`-meldingen, gemiste uploaddagen)
+   - Loopt de productie op schema? Kijk naar de schemaregels in `state/manager_log.md` (altijd 2 uploaddagen `video_approved` vooruit), `failed`-meldingen, afkeuringen bij de videocontrole en gemiste uploaddagen. Geef in je rapport een cijfer: hoeveel dagen deze week op schema.
 4. **Werk `state/strategy.md` bij** (zie opbouw hieronder). De dagelijkse productie leest dit bestand en volgt het.
 5. **Schrijf het weekrapport** naar `state/reports/YYYY-Www.md` en stuur het naar Guus (zie Rapportage).
 6. Schrijf 2–3 regels in `state/manager_log.md`.

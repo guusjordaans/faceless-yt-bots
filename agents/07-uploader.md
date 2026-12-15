@@ -3,9 +3,9 @@
 Kanaal: **Hidden Why** · @exdailyplained · Studio: `https://studio.youtube.com/channel/UC26bgtlJLkEbLI7gJxFp8LA`
 De ingebouwde browser is daar al ingelogd. Zie je een inlogscherm, stop dan en meld dat Guus opnieuw moet inloggen. Vul nooit zelf wachtwoorden of codes in.
 
-## Deel A — Uploaden (elke `upload_days`-dag)
+## Deel A — Uploaden (ma–vr 18:47)
 1. Is vandaag geen uploaddag (`config/channel.json`)? Ga naar deel B als het maandag is, anders stop.
-2. Lees `https://raw.githubusercontent.com/guusjordaans/faceless-yt-bots/upload-files/index.json` (geen cache). Neem de **oudste** id uit `pending`. Leeg? Meld "geen video op voorraad" en stop.
+2. Lees `https://raw.githubusercontent.com/guusjordaans/faceless-yt-bots/upload-files/index.json` (geen cache). `pending` bevat alleen gecontroleerde video's (`video_approved`), gesorteerd op `scheduled_for`. Neem de video met `scheduled_for` = vandaag, of de oudste die over tijd is. Leeg? Meld "geen goedgekeurde video, schema loopt achter" en stop. Upload nooit een video met een datum in de toekomst, behalve als er voor vandaag niets is en Guus daar eerder om vroeg.
 3. Lees `<id>/manifest.json` van dezelfde branch: `files`, `metadata` (lange video) en `short_metadata`.
 4. **Lange video uploaden:**
    a. Open `https://studio.youtube.com/channel/UC26bgtlJLkEbLI7gJxFp8LA/videos/upload?d=ud`.

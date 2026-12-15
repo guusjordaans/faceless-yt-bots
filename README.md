@@ -27,6 +27,16 @@ Zeven bots die samen een Engelstalig uitlegkanaal runnen: **5× per week een vid
 | `producer/` | De code van de makerbot |
 | `tasks/` | De prompts voor de twee geplande taken in Claude |
 
+## Weekritme
+| Wanneer | Wie | Wat |
+|---|---|---|
+| Zondag 19:37 | Manager (cloud) | Cijfers, strategie voor de week, weekrapport aan Guus |
+| Elke dag 08:41 | Productie (cloud) | Videocontrole van gisteren, schema bewaken, nieuwe scripts (met scriptcontrole) |
+| Direct daarna | Maker (GitHub Actions) | Video van 10 min + Short + thumbnail |
+| Ma–vr 18:47 | Uploader (Mac) | Goedgekeurde video + Short van vandaag live; op maandag ook kanaalbeheer |
+
+**Voorsprong:** op elk moment zijn de video's voor vandaag + de 2 uploaddagen daarna gemaakt en goedgekeurd, en de scripts voor 4 uploaddagen vooruit.
+
 ## Eenmalige setup (± 20 minuten)
 
 1. **GitHub-account** (gratis) op github.com. Maak een **public** repo `faceless-yt-bots`: public betekent onbeperkt gratis Actions-minuten. Je geheime sleutels blijven geheim.

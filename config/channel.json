@@ -19,7 +19,7 @@
     "thursday",
     "friday"
   ],
-  "upload_time_local": "17:00",
+  "upload_time_local": "18:47",
   "timezone": "Europe/Amsterdam",
   "voice": "en-US-AndrewNeural",
   "voice_rate": "+0%",
@@ -46,5 +46,14 @@
   "upload_plan": "Per uploaddag: 1 lange video (~10 min, 16:9) + 1 Short (~30 s, verticaal 9:16) over hetzelfde onderwerp",
   "brand": "branding/BRAND.md",
   "channel_handle": "@exdailyplained",
-  "studio_url": "https://studio.youtube.com/channel/UC26bgtlJLkEbLI7gJxFp8LA"
+  "studio_url": "https://studio.youtube.com/channel/UC26bgtlJLkEbLI7gJxFp8LA",
+  "schedule": {
+    "buffer_upload_days": 2,
+    "rule": "Op elk moment zijn de video's voor vandaag + de volgende 2 uploaddagen gemaakt EN goedgekeurd (video_approved). Scripts lopen nog verder vooruit: 4 uploaddagen.",
+    "script_horizon_upload_days": 4,
+    "manager": "zondag 19:37 (plan voor de week)",
+    "production": "dagelijks 08:41 (scripts + videocontrole)",
+    "maker": "direct na elke push (GitHub Actions, ±20-40 min)",
+    "upload": "ma-vr 18:47 (piek EU-avond / VS-middag)"
+  }
 }

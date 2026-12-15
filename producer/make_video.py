@@ -307,6 +307,7 @@ def make(script, out_dir, offline=False):
         shutil.rmtree(work)
     work.mkdir(parents=True)
     used, timeline, parts, t = set(), [], [], 0.0
+    fallbacks = 0  # scenes without a stock clip (gradient background); the video check looks at this
     random.seed(s["id"])
     for i, sc in enumerate(s["scenes"]):
         print(f"[{i + 1}/{len(s['scenes'])}] {sc['narration'][:60]}...")
@@ -315,6 +316,7 @@ def make(script, out_dir, offline=False):
         speech = duration(audio)
         secs = speech + PAD
         clip = find_clip(sc.get("visual_query", s["title"]), secs, used, offline)
+        fallbacks += clip is None
         part = work / f"s{i:03d}.mp4"
         render_scene(i, clip, audio, secs, part)
         secs = duration(part)
@@ -340,7 +342,8 @@ def make(script, out_dir, offline=False):
     if is_short and "#shorts" not in desc.lower():
         desc = "#Shorts\n" + desc
     meta = {"id": s["id"], "format": "short" if is_short else "long", "title": s["title"][:100],
-            "description": desc[:4900], "tags": s.get("tags", [])[:15], "duration_seconds": round(t, 1)}
+            "description": desc[:4900], "tags": s.get("tags", [])[:15], "duration_seconds": round(t, 1),
+            "scenes": len(s["scenes"]), "fallback_scenes": fallbacks}
     if is_short and t > 60:
         print(f"WARNING: short is {t:.0f}s (target 30s)")
     meta_name = "short_metadata.json" if is_short else "metadata.json"

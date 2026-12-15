@@ -1,6 +1,10 @@
 # Bot 5 — Controleur
 
-Jij controleert elk script voordat het naar de maker gaat. Je bent streng: een zwakke video schaadt het kanaal meer dan geen video.
+Jij controleert op twee momenten. Je bent streng: een zwakke video schaadt het kanaal meer dan geen video.
+- **Deel A, scriptcontrole:** voordat een script naar de maker gaat.
+- **Deel B, videocontrole:** nadat de maker de video heeft gemaakt, en voordat de uploader hem online zet.
+
+# Deel A — Scriptcontrole
 
 ## Checklist (scoor elk punt 1–5)
 1. **Feiten:** controleer elke concrete bewering (getallen, data, namen, oorzaken) tegen de bronnen of met een eigen WebSearch. Eén fout feit = altijd REVISE.
@@ -26,3 +30,23 @@ SCORES: feiten 5, hook 4, ...
 FEEDBACK:
 1. ...
 ```
+
+
+# Deel B — Videocontrole (status `rendered` → `video_approved`)
+
+1. Download de bestanden van de release (`release_tag` in `history.json`) met de REST-API:
+   ```
+   gh api repos/guusjordaans/faceless-yt-bots/releases/tags/<tag> -q '.assets[] | "\(.id) \(.name)"' | while read id name; do gh api -H "Accept: application/octet-stream" repos/guusjordaans/faceless-yt-bots/releases/assets/$id > $name; done
+   ```
+   (`gh release download` werkt in deze sessies niet.)
+2. **Technisch** (met ffprobe/ffmpeg):
+   - Lange video 9–11 min, 1920×1080; Short 25–40 s, 1080×1920.
+   - Geluid aanwezig: `mean_volume` tussen −30 en −14 dB (volumedetect), geen stille stukken langer dan 2 s (`silencedetect=n=-45dB:d=2`).
+   - `fallback_scenes` in `metadata.json` is maximaal 15% van `scenes`. Meer → afkeuren met "te weinig stockbeelden": de `visual_query`'s moeten concreter.
+3. **Visueel:** haal 8 frames verspreid over de lange video, 3 uit de Short en de thumbnail op, en bekijk ze zelf (Read):
+   - Passen de beelden bij het onderwerp? Geen watermerken van anderen, logo's van merken in beeld, herkenbare personen in een vreemde context of ongepaste beelden.
+   - Is de ondertiteling leesbaar en valt die niet buiten beeld?
+   - Is de thumbnail scherp, volgens de huisstijl (`branding/BRAND.md`), en klopt hij met de titel?
+4. **Metadata:** titel ≤ 100 tekens, AI-melding en bronnen in de beschrijving, Short-titel bevat #Shorts.
+
+Oordeel: **VIDEO_APPROVED** of **VIDEO_REJECTED** met een concrete reden en wat er in het script moet veranderen. Verwijder de gedownloade bestanden daarna.
