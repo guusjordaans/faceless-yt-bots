@@ -1,0 +1,7 @@
+{
+  "updated": null,
+  "trend_report": [],
+  "competitor_report": [],
+  "backlog": [],
+  "_format": "backlog-item: {topic, angle, why_now, score (1-10), source_urls, added}"
+}

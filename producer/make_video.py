@@ -1,0 +1,313 @@
+#!/usr/bin/env python3
+"""Bot 6 - Maker: turns a script JSON into video.mp4 + thumbnail.jpg + metadata.json.
+
+Usage:
+  python producer/make_video.py scripts/queue/<id>.json --out out/<id>
+  python producer/make_video.py <script> --out <dir> --offline   # test without internet
+"""
+import argparse
+import asyncio
+import hashlib
+import json
+import os
+import random
+import re
+import shutil
+import subprocess
+import sys
+import textwrap
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+W, H, FPS = 1920, 1080, 30
+PAD = 0.35  # seconds of silence after each scene
+PEXELS_KEY = os.environ.get("PEXELS_API_KEY", "")
+CACHE = ROOT / ".cache"
+
+PALETTES = [("#0f2027", "#2c5364"), ("#1a1a2e", "#16213e"), ("#232526", "#414345"),
+            ("#141e30", "#243b55"), ("#0b3d3a", "#1f6f68"), ("#2b1d3a", "#4a2f63")]
+
+
+def run(cmd):
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode != 0:
+        raise RuntimeError(f"Command failed: {' '.join(map(str, cmd))[:300]}\n{r.stderr[-1500:]}")
+    return r.stdout
+
+
+def duration(path):
+    return float(run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                      "-of", "default=nw=1:nk=1", str(path)]).strip())
+
+
+def font_path(bold=True):
+    for name in (["Inter:style=Black", "Inter:style=ExtraBold", "Inter:style=Bold", "DejaVu Sans:style=Bold"]
+                 if bold else ["Inter", "DejaVu Sans"]):
+        try:
+            p = run(["fc-match", "-f", "%{file}", name]).strip()
+            if p and Path(p).exists():
+                return p
+        except Exception:
+            pass
+    return None
+
+
+# ---------------------------------------------------------------- voice
+async def _tts(text, voice, rate, path):
+    import edge_tts
+    await edge_tts.Communicate(text, voice, rate=rate).save(str(path))
+
+
+def make_voice(text, path, cfg, offline):
+    if offline:
+        secs = max(2.0, len(text.split()) / cfg.get("words_per_minute", 150) * 60)
+        run(["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-t", f"{secs:.2f}", str(path)])
+        return
+    for attempt in range(4):
+        try:
+            asyncio.run(_tts(text, cfg.get("voice", "en-US-AndrewNeural"), cfg.get("voice_rate", "+0%"), path))
+            if path.exists() and path.stat().st_size > 1000:
+                return
+        except Exception as e:  # network hiccups happen; retry
+            print(f"  TTS retry {attempt + 1}: {e}")
+    raise RuntimeError(f"TTS failed for: {text[:60]}")
+
+
+# ---------------------------------------------------------------- visuals
+def _get(url, **kw):
+    import requests
+    r = requests.get(url, headers={"Authorization": PEXELS_KEY}, timeout=30, **kw)
+    r.raise_for_status()
+    return r
+
+
+def download(url, suffix):
+    CACHE.mkdir(exist_ok=True)
+    dest = CACHE / (hashlib.md5(url.encode()).hexdigest() + suffix)
+    if not dest.exists():
+        import requests
+        with requests.get(url, stream=True, timeout=120) as r:
+            r.raise_for_status()
+            with open(dest, "wb") as f:
+                for chunk in r.iter_content(1 << 20):
+                    f.write(chunk)
+    return dest
+
+
+def find_clip(query, min_secs, used, offline):
+    """Return a local path to a stock video for this query, or None."""
+    if offline or not PEXELS_KEY:
+        return None
+    tries = [query, " ".join(query.split()[:2]), query.split()[0]]
+    for q in tries:
+        try:
+            data = _get("https://api.pexels.com/videos/search",
+                        params={"query": q, "per_page": 15, "orientation": "landscape"}).json()
+        except Exception as e:
+            print(f"  Pexels error for '{q}': {e}")
+            continue
+        vids = [v for v in data.get("videos", []) if v["id"] not in used]
+        # prefer clips long enough, so they don't loop visibly
+        vids.sort(key=lambda v: v.get("duration", 0) < min_secs)
+        for v in vids:
+            files = [f for f in v["video_files"] if f.get("width") and f["width"] >= 1280
+                     and f.get("height") and f["width"] > f["height"]]
+            if not files:
+                continue
+            best = min(files, key=lambda f: abs(f["width"] - 1920))
+            try:
+                path = download(best["link"], ".mp4")
+                used.add(v["id"])
+                return path
+            except Exception as e:
+                print(f"  download failed: {e}")
+    return None
+
+
+def find_photo(query, offline):
+    if offline or not PEXELS_KEY:
+        return None
+    try:
+        data = _get("https://api.pexels.com/v1/search",
+                    params={"query": query, "per_page": 5, "orientation": "landscape"}).json()
+        if data.get("photos"):
+            return download(data["photos"][0]["src"]["large2x"], ".jpg")
+    except Exception as e:
+        print(f"  Pexels photo error: {e}")
+    return None
+
+
+# ---------------------------------------------------------------- scenes
+def render_scene(i, clip, audio, secs, out):
+    fade = f"fade=t=in:st=0:d=0.3,fade=t=out:st={max(0, secs - 0.3):.2f}:d=0.3"
+    if clip:
+        vin = ["-stream_loop", "-1", "-i", str(clip)]
+        vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1,fps={FPS},"
+              f"eq=brightness=-0.06:saturation=0.92,{fade},format=yuv420p")
+    else:  # calm animated gradient fallback
+        c0, c1 = PALETTES[i % len(PALETTES)]
+        vin = ["-f", "lavfi", "-i", f"gradients=s={W}x{H}:c0={c0}:c1={c1}:speed=0.008:r={FPS}"]
+        vf = f"setsar=1,{fade},format=yuv420p"
+    run(["ffmpeg", "-y", *vin, "-i", str(audio), "-t", f"{secs:.3f}",
+         "-map", "0:v", "-map", "1:a", "-vf", vf, "-af", f"apad=whole_dur={secs:.3f}",
+         "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-r", str(FPS),
+         "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", str(out)])
+
+
+# ---------------------------------------------------------------- subtitles
+def ts(t):
+    t = max(0, t)
+    h, m, s = int(t // 3600), int(t % 3600 // 60), t % 60
+    return f"{h}:{m:02d}:{s:05.2f}"
+
+
+def chunk_words(text, max_words=7):
+    words, chunks, cur = text.split(), [], []
+    for w in words:
+        cur.append(w)
+        if len(cur) >= max_words or (re.search(r"[.!?;:,]$", w) and len(cur) >= 3):
+            chunks.append(" ".join(cur))
+            cur = []
+    if cur:
+        if chunks and len(cur) <= 2:
+            chunks[-1] += " " + " ".join(cur)
+        else:
+            chunks.append(" ".join(cur))
+    return chunks
+
+
+def esc(s):
+    return s.replace("\\", "").replace("{", "(").replace("}", ")").replace("\n", " ")
+
+
+def build_ass(timeline, path):
+    head = textwrap.dedent(f"""\
+        [Script Info]
+        ScriptType: v4.00+
+        PlayResX: {W}
+        PlayResY: {H}
+        WrapStyle: 0
+
+        [V4+ Styles]
+        Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+        Style: Caption,Inter,66,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,5,2,2,160,160,95,1
+        Style: Title,Inter,78,&H0000D7FF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,1,0,3,18,0,8,160,160,80,1
+
+        [Events]
+        Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+        """)
+    lines = []
+    for start, speech, scene in timeline:
+        chunks = chunk_words(scene["narration"])
+        total_chars = sum(len(c) for c in chunks) or 1
+        t = start
+        for c in chunks:
+            d = speech * len(c) / total_chars
+            lines.append(f"Dialogue: 0,{ts(t)},{ts(t + d)},Caption,,0,0,0,,{{\\fad(80,60)}}{esc(c)}")
+            t += d
+        ost = (scene.get("on_screen_text") or "").strip()
+        if ost:
+            end = start + min(4.0, speech + PAD)
+            lines.append(f"Dialogue: 1,{ts(start + 0.15)},{ts(end)},Title,,0,0,0,,"
+                         f"{{\\fad(250,250)}}{esc(ost.upper())}")
+    path.write_text(head + "\n".join(lines) + "\n", encoding="utf-8")
+
+
+# ---------------------------------------------------------------- thumbnail
+def make_thumbnail(text, photo, out):
+    from PIL import Image, ImageDraw, ImageFilter, ImageFont
+    TW, TH = 1280, 720
+    if photo:
+        img = Image.open(photo).convert("RGB")
+        r = max(TW / img.width, TH / img.height)
+        img = img.resize((int(img.width * r) + 1, int(img.height * r) + 1))
+        l, t = (img.width - TW) // 2, (img.height - TH) // 2
+        img = img.crop((l, t, l + TW, t + TH))
+    else:
+        img = Image.new("RGB", (TW, TH), "#1a1a2e")
+    # dark gradient on the left so text pops
+    grad = Image.new("L", (TW, 1))
+    for x in range(TW):
+        grad.putpixel((x, 0), int(210 * max(0, 1 - x / (TW * 0.75))))
+    shade = Image.new("RGB", (TW, TH), "black")
+    img = Image.composite(shade, img, grad.resize((TW, TH)))
+    draw = ImageDraw.Draw(img)
+    fp = font_path(bold=True)
+    words = text.upper().split()
+    lines = [" ".join(words[: (len(words) + 1) // 2]), " ".join(words[(len(words) + 1) // 2:])] \
+        if len(words) > 2 else [" ".join(words)]
+    lines = [l for l in lines if l]
+    size = 170
+    while size > 60:
+        font = ImageFont.truetype(fp, size) if fp else ImageFont.load_default()
+        widths = [draw.textlength(l, font=font) for l in lines]
+        if max(widths) < TW * 0.62 and size * 1.05 * len(lines) < TH * 0.7:
+            break
+        size -= 6
+    y = (TH - size * 1.08 * len(lines)) / 2
+    colors = ["#FFFFFF", "#FFD400"]
+    for n, l in enumerate(lines):
+        draw.text((70, y), l, font=font, fill=colors[n % 2] if len(lines) > 1 else "#FFD400",
+                  stroke_width=max(6, size // 18), stroke_fill="black")
+        y += size * 1.08
+    img.save(out, quality=92)
+
+
+# ---------------------------------------------------------------- main
+def make(script_path, out_dir, offline=False):
+    cfg = json.loads((ROOT / "config" / "channel.json").read_text())
+    s = json.loads(Path(script_path).read_text())
+    out = Path(out_dir)
+    work = out / "work"
+    if work.exists():
+        shutil.rmtree(work)
+    work.mkdir(parents=True)
+    used, timeline, parts, t = set(), [], [], 0.0
+    random.seed(s["id"])
+    for i, sc in enumerate(s["scenes"]):
+        print(f"[{i + 1}/{len(s['scenes'])}] {sc['narration'][:60]}...")
+        audio = work / f"a{i:03d}.mp3"
+        make_voice(sc["narration"], audio, cfg, offline)
+        speech = duration(audio)
+        secs = speech + PAD
+        clip = find_clip(sc.get("visual_query", s["title"]), secs, used, offline)
+        part = work / f"s{i:03d}.mp4"
+        render_scene(i, clip, audio, secs, part)
+        secs = duration(part)
+        timeline.append((t, speech, sc))
+        parts.append(part)
+        t += secs
+    concat = work / "list.txt"
+    concat.write_text("".join(f"file '{p.resolve()}'\n" for p in parts))
+    joined = work / "joined.mp4"
+    run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat), "-c", "copy", str(joined)])
+    ass = work / "subs.ass"
+    build_ass(timeline, ass)
+    fonts_dir = Path(font_path() or "/usr/share/fonts").parent
+    run(["ffmpeg", "-y", "-i", str(joined), "-vf", f"ass={ass}:fontsdir={fonts_dir}",
+         "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+         "-c:a", "copy", "-movflags", "+faststart", str(out / "video.mp4")])
+    make_thumbnail(s.get("thumbnail_text", s["title"]),
+                   find_photo(s.get("thumbnail_query", s["title"]), offline), out / "thumbnail.jpg")
+    desc = s["description"].replace("{ai_disclosure}", cfg.get("ai_disclosure", ""))
+    if "pexels" not in desc.lower():
+        desc += "\n\nStock footage: Pexels (pexels.com)"
+    meta = {"id": s["id"], "title": s["title"][:100], "description": desc[:4900],
+            "tags": s.get("tags", [])[:15], "duration_seconds": round(t, 1)}
+    (out / "metadata.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False))
+    shutil.rmtree(work)
+    print(f"Done: {out / 'video.mp4'} ({t / 60:.1f} min)")
+    return meta
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("script")
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--offline", action="store_true", help="no TTS/Pexels: silent audio + gradients")
+    a = ap.parse_args()
+    try:
+        make(a.script, a.out, a.offline)
+    except Exception as e:
+        print(f"ERROR: {e}", file=sys.stderr)
+        sys.exit(1)

@@ -1,0 +1,28 @@
+{
+  "channel_name": "PAS AAN: naam van je kanaal",
+  "language": "en",
+  "format": "explainer",
+  "niche": "How things work: science, technology, money and everyday mysteries explained simply",
+  "audience": "Curious adults and students (16-35) who want clear answers in under 10 minutes",
+  "tone": "Clear, calm, a little witty. Never clickbait that the video does not deliver on.",
+  "video_length_minutes": { "min": 5, "max": 8 },
+  "words_per_minute": 150,
+  "uploads_per_week": 3,
+  "upload_days": ["tuesday", "thursday", "saturday"],
+  "upload_time_local": "17:00",
+  "timezone": "Europe/Amsterdam",
+  "voice": "en-US-AndrewNeural",
+  "voice_rate": "+0%",
+  "competitors": [
+    "https://www.youtube.com/@kurzgesagt",
+    "https://www.youtube.com/@RealLifeLore",
+    "https://www.youtube.com/@TheInfographicsShow",
+    "https://www.youtube.com/@Wendoverproductions",
+    "https://www.youtube.com/@HalfasInteresting"
+  ],
+  "avoid_topics": [
+    "medical advice", "financial advice for specific investments", "politics and elections",
+    "breaking news", "real people in a negative light", "anything violent or shocking"
+  ],
+  "ai_disclosure": "This video was produced with the help of AI tools (script assistance and synthetic voice). All facts were checked against the sources listed below."
+}
