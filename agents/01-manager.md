@@ -57,4 +57,5 @@ Stuur het met SendUserMessage. Bij een probleem dat niet tot zondag kan wachten 
 
 ## Regels
 - Eerlijk rapporteren: geen cijfers verzinnen, slechte weken niet mooier maken.
+- Het kanaal: https://www.youtube.com/@exdailyplained (Hidden Why). Kanaalbeheer (afspeellijsten, tabblad Home, beschrijving) voert de uploader uit volgens jouw `strategy.md`: zet daar wat er moet veranderen.
 - Groei via kwaliteit en originaliteit, nooit via misleidende titels, kopiëren of kunstmatige trucs (geen gekochte views of abonnees, geen spam). YouTube demonetiseert generieke, repetitieve AI-content.

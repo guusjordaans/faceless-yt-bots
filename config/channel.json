@@ -1,6 +1,6 @@
 {
   "channel_name": "Hidden Why",
-  "channel_url": "PAS AAN: https://www.youtube.com/@HiddenWhy",
+  "channel_url": "https://www.youtube.com/@exdailyplained",
   "language": "en",
   "format": "explainer",
   "niche": "How things work: science, technology, money and everyday mysteries explained simply",
@@ -44,5 +44,7 @@
     "max": 35
   },
   "upload_plan": "Per uploaddag: 1 lange video (~10 min, 16:9) + 1 Short (~30 s, verticaal 9:16) over hetzelfde onderwerp",
-  "brand": "branding/BRAND.md"
+  "brand": "branding/BRAND.md",
+  "channel_handle": "@exdailyplained",
+  "studio_url": "https://studio.youtube.com/channel/UC26bgtlJLkEbLI7gJxFp8LA"
 }

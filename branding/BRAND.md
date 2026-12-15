@@ -39,7 +39,7 @@ Kalm, helder en een beetje droog-grappig. Begint met de vraag, nooit met "Hey gu
 
 ## Kanaaltekst (YouTube → Customization → Basic info)
 **Naam:** Hidden Why
-**Handle:** @HiddenWhy (of @HiddenWhyExplained als die bezet is)
+**Handle:** @exdailyplained (https://www.youtube.com/@exdailyplained)
 **Beschrijving:**
 > Why do planes fly in curves? Why is the sky blue but sunsets red? Why does your phone battery die faster in the cold?
 >
