@@ -4,10 +4,10 @@ De maker is geen chatbot maar code: `producer/make_video.py`, gestart door `.git
 
 ## Wat hij doet per script
 1. **Stem:** elke scène wordt voorgelezen met een gratis Microsoft-neural stem (edge-tts, stem uit `config/channel.json → voice`).
-2. **Beelden:** per scène zoekt hij een passende gratis stockvideo bij Pexels (`visual_query`). Niets gevonden? Dan een rustige geanimeerde achtergrond.
+2. **Beelden:** per scène zoekt hij een passende gratis stockvideo bij Pixabay (`visual_query`). Niets gevonden? Dan een rustige geanimeerde achtergrond.
 3. **Montage:** clip op de lengte van de stem, bijgesneden naar 1920×1080, licht verdonkerd, met fades.
 4. **Tekst:** grote ondertiteling (meelopend, in blokjes van een paar woorden) + `on_screen_text` als titelkaart bovenin.
-5. **Thumbnail:** 1280×720 met beeld uit Pexels (`thumbnail_query`) en `thumbnail_text` in grote letters.
+5. **Thumbnail:** 1280×720 met beeld uit Pixabay (`thumbnail_query`) en `thumbnail_text` in grote letters.
 6. **Oplevering:** `video.mp4`, `thumbnail.jpg` en `metadata.json` als GitHub Release met tag `video-<id>`. Het script verhuist naar `scripts/rendered/` en de status in `state/history.json` wordt `rendered`.
 
 ## Als het misgaat

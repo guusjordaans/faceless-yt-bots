@@ -10,7 +10,7 @@ Zeven bots die samen een Engelstalig uitlegkanaal runnen. Alles is gratis.
             └───────────────────────┬─────────────────────────────────┘
                                     │ push script naar GitHub
             ┌───────────────────────▼──── GitHub Actions (gratis) ────┐
-            │  6 Maker: stem (edge-tts) + Pexels-beelden + ondertitels │
+            │  6 Maker: stem (edge-tts) + Pixabay-beelden + ondertitels │
             │           + thumbnail  →  GitHub Release                 │
             └───────────────────────┬─────────────────────────────────┘
                                     │
@@ -31,8 +31,8 @@ Zeven bots die samen een Engelstalig uitlegkanaal runnen. Alles is gratis.
 ## Eenmalige setup (± 20 minuten)
 
 1. **GitHub-account** (gratis) op github.com. Maak een **public** repo `faceless-yt-bots`: public betekent onbeperkt gratis Actions-minuten. Je geheime sleutels blijven geheim.
-2. **Pexels-API-sleutel** (gratis): maak een account op pexels.com/api en kopieer je key.
-3. In je repo: **Settings → Secrets and variables → Actions → New repository secret**. Naam: `PEXELS_API_KEY`, waarde: je key.
+2. **Pixabay-API-sleutel** (gratis): maak een account op pixabay.com, je key staat op pixabay.com/api/docs.
+3. In je repo: **Settings → Secrets and variables → Actions → New repository secret**. Naam: `PIXABAY_API_KEY`, waarde: je key.
 4. In je repo: **Settings → Actions → General → Workflow permissions → "Read and write permissions"**.
 5. **Koppel GitHub aan Claude** (claude.ai → Settings → Connectors / GitHub) en geef de Claude GitHub App toegang tot de repo.
 6. **YouTube-kanaal** aanmaken (een apart Brand Account is handig) en in de **ingebouwde browser van de Claude-app** inloggen op studio.youtube.com.
@@ -50,4 +50,4 @@ Zeg daarna tegen Claude: *"GitHub is gekoppeld"*. Claude pusht dan de code en ma
 ## Goed om te weten
 - **Waarom niet via de YouTube-API?** Video's die je uploadt vanuit een niet-geverifieerd API-project worden vergrendeld op privé, tot Google het project heeft goedgekeurd. Daarom uploadt bot 7 via YouTube Studio.
 - **Monetisatie:** YouTube betaalt niet uit voor generieke, repetitieve of sjabloonachtige AI-content. De controleur let daarom op originaliteit, feiten en variatie. Kijk de eerste weken zelf mee en pas de agents aan waar nodig.
-- **Kosten:** Claude-abonnement (heb je al), GitHub, Pexels en edge-tts: allemaal €0.
+- **Kosten:** Claude-abonnement (heb je al), GitHub, Pixabay en edge-tts: allemaal €0.

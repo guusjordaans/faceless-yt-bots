@@ -21,7 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 W, H, FPS = 1920, 1080, 30
 PAD = 0.35  # seconds of silence after each scene
-PEXELS_KEY = os.environ.get("PEXELS_API_KEY", "")
+PIXABAY_KEY = os.environ.get("PIXABAY_API_KEY", "")
 CACHE = ROOT / ".cache"
 
 PALETTES = [("#0f2027", "#2c5364"), ("#1a1a2e", "#16213e"), ("#232526", "#414345"),
@@ -74,11 +74,25 @@ def make_voice(text, path, cfg, offline):
 
 
 # ---------------------------------------------------------------- visuals
-def _get(url, **kw):
+_SEARCH_CACHE = {}
+
+
+def _get(url, params):
+    """Pixabay API call; identical queries are answered from cache (Pixabay asks for caching)."""
+    import time
     import requests
-    r = requests.get(url, headers={"Authorization": PEXELS_KEY}, timeout=30, **kw)
-    r.raise_for_status()
-    return r
+    key = (url, tuple(sorted(params.items())))
+    if key in _SEARCH_CACHE:
+        return _SEARCH_CACHE[key]
+    for attempt in range(3):
+        r = requests.get(url, params={"key": PIXABAY_KEY, **params}, timeout=30)
+        if r.status_code == 429:  # rate limit: 100 requests / minute
+            time.sleep(30)
+            continue
+        r.raise_for_status()
+        _SEARCH_CACHE[key] = r.json()
+        return _SEARCH_CACHE[key]
+    raise RuntimeError("Pixabay rate limit")
 
 
 def download(url, suffix):
@@ -96,27 +110,28 @@ def download(url, suffix):
 
 def find_clip(query, min_secs, used, offline):
     """Return a local path to a stock video for this query, or None."""
-    if offline or not PEXELS_KEY:
+    if offline or not PIXABAY_KEY:
         return None
-    tries = [query, " ".join(query.split()[:2]), query.split()[0]]
+    words = query.split()
+    tries = list(dict.fromkeys([query, " ".join(words[:2]), words[0]]))
     for q in tries:
         try:
-            data = _get("https://api.pexels.com/videos/search",
-                        params={"query": q, "per_page": 15, "orientation": "landscape"}).json()
+            data = _get("https://pixabay.com/api/videos/",
+                        {"q": q[:100], "video_type": "film", "safesearch": "true",
+                         "min_width": 1280, "per_page": 20})
         except Exception as e:
-            print(f"  Pexels error for '{q}': {e}")
+            print(f"  Pixabay error for '{q}': {e}")
             continue
-        vids = [v for v in data.get("videos", []) if v["id"] not in used]
+        vids = [v for v in data.get("hits", []) if v["id"] not in used]
         # prefer clips long enough, so they don't loop visibly
         vids.sort(key=lambda v: v.get("duration", 0) < min_secs)
         for v in vids:
-            files = [f for f in v["video_files"] if f.get("width") and f["width"] >= 1280
-                     and f.get("height") and f["width"] > f["height"]]
-            if not files:
+            # 'medium' is ~1920x1080 and always present; 'large' (4K) is too heavy
+            f = v.get("videos", {}).get("medium") or {}
+            if not f.get("url") or f.get("width", 0) <= f.get("height", 0):
                 continue
-            best = min(files, key=lambda f: abs(f["width"] - 1920))
             try:
-                path = download(best["link"], ".mp4")
+                path = download(f["url"], ".mp4")
                 used.add(v["id"])
                 return path
             except Exception as e:
@@ -125,15 +140,16 @@ def find_clip(query, min_secs, used, offline):
 
 
 def find_photo(query, offline):
-    if offline or not PEXELS_KEY:
+    if offline or not PIXABAY_KEY:
         return None
     try:
-        data = _get("https://api.pexels.com/v1/search",
-                    params={"query": query, "per_page": 5, "orientation": "landscape"}).json()
-        if data.get("photos"):
-            return download(data["photos"][0]["src"]["large2x"], ".jpg")
+        data = _get("https://pixabay.com/api/",
+                    {"q": query[:100], "image_type": "photo", "orientation": "horizontal",
+                     "safesearch": "true", "min_width": 1280, "per_page": 5})
+        if data.get("hits"):
+            return download(data["hits"][0]["largeImageURL"], ".jpg")
     except Exception as e:
-        print(f"  Pexels photo error: {e}")
+        print(f"  Pixabay photo error: {e}")
     return None
 
 
@@ -290,8 +306,8 @@ def make(script_path, out_dir, offline=False):
     make_thumbnail(s.get("thumbnail_text", s["title"]),
                    find_photo(s.get("thumbnail_query", s["title"]), offline), out / "thumbnail.jpg")
     desc = s["description"].replace("{ai_disclosure}", cfg.get("ai_disclosure", ""))
-    if "pexels" not in desc.lower():
-        desc += "\n\nStock footage: Pexels (pexels.com)"
+    if "pixabay" not in desc.lower():
+        desc += "\n\nStock footage and images: Pixabay (pixabay.com)"
     meta = {"id": s["id"], "title": s["title"][:100], "description": desc[:4900],
             "tags": s.get("tags", [])[:15], "duration_seconds": round(t, 1)}
     (out / "metadata.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False))
