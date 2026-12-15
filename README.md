@@ -3,20 +3,19 @@
 Zeven bots die samen een Engelstalig uitlegkanaal runnen: **5× per week een video van ±10 minuten + een Short van 30 seconden**. Alles is gratis.
 
 ```
-            ┌──────────────── Claude-cloud (elke dag) ────────────────┐
-            │  1 Manager ──► 2 Trends   3 Concurrenten                │
-            │      │                                                  │
-            │      └──► 4 Scriptschrijver ◄──► 5 Controleur (max 3×)  │
-            └───────────────────────┬─────────────────────────────────┘
-                                    │ push script naar GitHub
-            ┌───────────────────────▼──── GitHub Actions (gratis) ────┐
-            │  6 Maker: stem (edge-tts) + Pixabay-beelden + ondertitels │
-            │           + thumbnail  →  GitHub Release                 │
-            └───────────────────────┬─────────────────────────────────┘
-                                    │
-            ┌───────────────────────▼──── Jouw Mac (uploaddagen) ─────┐
-            │  7 Uploader: YouTube Studio in de Claude-app → Public   │
-            └─────────────────────────────────────────────────────────┘
+  Manager (zondag, cloud)  ──►  state/strategy.md  ──►  weekrapport naar Guus
+        ▲ cijfers + rapporten          │ koers
+        │                              ▼
+  ┌──────────── Dagelijkse productie (cloud, elke dag) ─────────────┐
+  │  2 Trends   3 Concurrenten   4 Scriptschrijver ◄──► 5 Controleur│
+  └───────────────────────────┬─────────────────────────────────────┘
+                              │ push script naar GitHub
+  ┌───────────────────────────▼──── GitHub Actions (gratis) ────────┐
+  │  6 Maker: video 10 min + Short 30 s, stem, beelden, thumbnail   │
+  └───────────────────────────┬─────────────────────────────────────┘
+  ┌───────────────────────────▼──── Jouw Mac (ma–vr) ───────────────┐
+  │  7 Uploader: YouTube Studio in de Claude-app → Public           │
+  └─────────────────────────────────────────────────────────────────┘
 ```
 
 | Map | Inhoud |
@@ -41,6 +40,7 @@ Zeven bots die samen een Engelstalig uitlegkanaal runnen: **5× per week een vid
 
 Zeg daarna tegen Claude: *"GitHub is gekoppeld"*. Claude pusht dan de code en maakt de twee geplande taken aan:
 - **Productie**: dagelijks in de cloud (`tasks/productie-prompt.md`)
+- **Manager**: wekelijks op zondag, met een rapport aan jou (`tasks/manager-prompt.md`)
 - **Upload**: op uploaddagen op je Mac (`tasks/upload-prompt.md`)
 
 ## Testen

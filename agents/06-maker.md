@@ -12,4 +12,4 @@ De maker is geen chatbot maar code: `producer/make_video.py`, gestart door `.git
 7. **Oplevering:** `video.mp4`, `thumbnail.jpg`, `metadata.json` (+ `short.mp4`, `short_metadata.json`) als GitHub Release met tag `video-<id>`. Het script verhuist naar `scripts/rendered/` en de status in `state/history.json` wordt `rendered`.
 
 ## Als het misgaat
-De workflow faalt zichtbaar (rood kruis in GitHub → Actions) en de status wordt `failed` met de foutmelding in `notes`. De manager ziet dat bij de volgende run.
+De workflow faalt zichtbaar (rood kruis in GitHub → Actions) en de status wordt `failed` met de foutmelding in `notes`. De dagelijkse productie ziet dat bij de volgende run, en de manager meldt het in zijn weekrapport.
