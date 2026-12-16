@@ -20,6 +20,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from anim import render_anim_scene, still as anim_still  # noqa: E402
+from sound import music_bed, sfx_track  # noqa: E402
 
 def short_description(text, is_short=False):
     """Besluit Guus 16-12: korte beschrijving, geen bronnen, geen AI-melding, eindigt met 'Thanks for watching!'."""
@@ -594,6 +595,7 @@ def make(script, out_dir, offline=False):
     topics = s.get("topic_queries") or [s.get("thumbnail_query", s["title"]).split()[0]]
     must = frozenset(w for q in topics for w in _words(q))
     animated = s.get("style") == "animated"
+    sfx, prev_lay = [], None
     anim_scenes = 0
     pool = [] if animated and all(sc.get("anim") for sc in s["scenes"]) else topic_pool(topics, used, offline)
     pool_i = 0
@@ -610,6 +612,16 @@ def make(script, out_dir, offline=False):
             anim_scenes += 1
             secs = duration(part)
             timeline.append((t, speech, sc))
+            lay = sc["anim"].get("layout", "hero")
+            if lay != prev_lay or i == 0:
+                sfx.append((t + 0.02, "whoosh"))
+            prev_lay = lay
+            if sc.get("number"):
+                sfx += [(t + 0.25 + k * 0.1, "tick") for k in range(11)] + [(t + 1.35, "pop")]
+            elif lay == "burst":
+                sfx.append((t + min(1.4, secs * 0.4), "pop"))
+            elif lay in ("hero", "grid"):
+                sfx.append((t + 0.08, "pop"))
             media.append({"scene": i + 1, "start": round(t, 1), "end": round(t + secs, 1), "kind": "anim",
                           "pixabay_id": None})
             parts.append(part)
@@ -645,10 +657,21 @@ def make(script, out_dir, offline=False):
     ass = work / "subs.ass"
     build_ass(timeline, ass)
     fonts_dir = Path(font_path() or "/usr/share/fonts").parent
-    run(["ffmpeg", "-y", "-i", str(joined), "-vf", f"ass={ass}:fontsdir={fonts_dir}",
-         "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-maxrate", "3500k", "-bufsize", "7000k",
-         "-pix_fmt", "yuv420p",
-         "-c:a", "copy", "-movflags", "+faststart", str(out / f"{name}.mp4")])
+    if animated:  # own sound design: quiet music bed + effects under the voice
+        music, fx = work / "music.wav", work / "sfx.wav"
+        music_bed(t, music, seed=len(s["id"]))
+        sfx_track(t, sfx, fx)
+        run(["ffmpeg", "-y", "-i", str(joined), "-i", str(music), "-i", str(fx),
+             "-filter_complex", f"[0:v]ass={ass}:fontsdir={fonts_dir}[v];"
+             "[1:a]volume=0.05[m];[2:a]volume=0.35[f];[0:a][m][f]amix=inputs=3:normalize=0:duration=first[a]",
+             "-map", "[v]", "-map", "[a]",
+             "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-maxrate", "3500k", "-bufsize", "7000k",
+             "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out / f"{name}.mp4")])
+    else:
+        run(["ffmpeg", "-y", "-i", str(joined), "-vf", f"ass={ass}:fontsdir={fonts_dir}",
+             "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-maxrate", "3500k", "-bufsize", "7000k",
+             "-pix_fmt", "yuv420p",
+             "-c:a", "copy", "-movflags", "+faststart", str(out / f"{name}.mp4")])
     if not is_short and animated:  # thumbnail from our own artwork
         icon = s.get("thumbnail_icon") or next((sc["anim"].get("icon") or (sc["anim"].get("icons") or [None])[0]
                                                  for sc in s["scenes"] if sc.get("anim")), "circle-help")

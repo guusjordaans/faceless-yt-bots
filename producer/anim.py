@@ -377,6 +377,10 @@ def render_anim_scene(anim, audio, secs, out, W, H, FPS, seed=0):
     for f in range(n):
         t = f / FPS
         ctx.save()
+        z = 1 + 0.035 * t / max(secs, 0.1)  # slow camera push-in
+        ctx.translate(W / 2, H / 2)
+        ctx.scale(z, z)
+        ctx.translate(-W / 2, -H / 2)
         p.frame(ctx, anim, t, secs)
         ctx.restore()
         surf.flush()

@@ -66,15 +66,16 @@
     {
       "id": "20261217-why-popcorn-pops",
       "title": "Why Does Popcorn Pop? (It Turns Itself Inside Out)",
-      "status": "rendered",
-      "scheduled_for": "2026-12-18",
+      "status": "reserve",
+      "scheduled_for": null,
       "pillar": "Everyday mysteries",
       "created": "2026-12-16",
       "has_short": true,
       "script_check": "APPROVED",
       "release_tag": "video-20261217-why-popcorn-pops",
       "rendered_at": "2026-12-16T18:34Z",
-      "video_check": "VIDEO_APPROVED 16-12 v9 (score 5/10, reserve; vergelijken met animatie)"
+      "video_check": "VIDEO_APPROVED 16-12 v9 (score 5/10, reserve; vergelijken met animatie)",
+      "note": "stockversie 5/10, vervangen door animatie"
     },
     {
       "id": "20261218-why-sky-is-blue",
@@ -97,7 +98,7 @@
     {
       "id": "20261221-how-microwave-works",
       "title": "How Does a Microwave Actually Heat Your Food?",
-      "status": "rendered",
+      "status": "queued",
       "scheduled_for": "2026-12-21",
       "pillar": "How everyday things work",
       "created": "2026-12-16",
@@ -105,12 +106,13 @@
       "script_check": "APPROVED",
       "release_tag": "video-20261221-how-microwave-works",
       "rendered_at": "2026-12-16T19:03Z",
-      "video_check": "REJECTED 16-12 v6 (taurus/beko, cocktail, fence), opnieuw met id-registratie"
+      "video_check": "",
+      "note": "geanimeerd (standaard sinds 16-12)"
     },
     {
       "id": "20261222-why-leap-years",
       "title": "Why Do We Have Leap Years? (It's Not Just Every 4)",
-      "status": "rendered",
+      "status": "queued",
       "scheduled_for": "2026-12-22",
       "pillar": "Everyday mysteries",
       "created": "2026-12-16",
@@ -118,20 +120,22 @@
       "script_check": "APPROVED",
       "release_tag": "video-20261222-why-leap-years",
       "rendered_at": "2026-12-16T19:28Z",
-      "video_check": "REJECTED 16-12 (logo/off-topic), opnieuw renderen"
+      "video_check": "",
+      "note": "geanimeerd (standaard sinds 16-12)"
     },
     {
       "id": "20261217-why-popcorn-pops-anim",
       "title": "Why Does Popcorn Pop? (It Turns Itself Inside Out)",
-      "status": "rendered",
-      "scheduled_for": null,
+      "status": "queued",
+      "scheduled_for": "2026-12-18",
       "pillar": "Everyday mysteries",
       "created": "2026-12-16",
       "has_short": true,
       "script_check": "APPROVED (zelfde script)",
-      "note": "TEST geanimeerde versie van popcorn; wint hij, dan wordt dit vr 18",
+      "note": "geanimeerd (standaard sinds 16-12)",
       "release_tag": "video-20261217-why-popcorn-pops-anim",
-      "rendered_at": "2026-12-16T18:46Z"
+      "rendered_at": "2026-12-16T18:46Z",
+      "video_check": ""
     }
   ],
   "_format": "Elke video: {id, title, topic, status: queued|rendered|uploaded|failed, created, uploaded_at, youtube_url, notes}"
