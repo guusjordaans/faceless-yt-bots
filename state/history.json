@@ -15,10 +15,10 @@
       "created": "2026-12-15",
       "title": "Why Do You Get More Static Shocks in Winter?",
       "topic": "Why do you get more static shocks in winter? (humidity, not cold)",
-      "status": "video_approved",
+      "status": "upload_private",
       "pillar": "everyday-mysteries",
-      "scheduled_for": "2026-12-16",
-      "notes": "Videocontrole ronde 3 goedgekeurd (9/10 beelden passend, Short ok)",
+      "scheduled_for": null,
+      "notes": "Besluit Guus 16-12: onderwerp te lastig. Uploaden als PRIVÉ, niet publiceren.",
       "has_short": true,
       "rendered_at": "2026-12-16T01:39Z",
       "release_tag": "video-20261215-winter-static-shocks"
@@ -26,38 +26,38 @@
     {
       "id": "20261215-mirrors-left-right",
       "title": "Why Mirrors Seem to Flip Left and Right, But Not Up and Down",
-      "status": "video_approved",
-      "scheduled_for": "2026-12-17",
+      "status": "upload_private",
+      "scheduled_for": null,
       "pillar": "Everyday mysteries",
       "created": "2026-12-16",
       "has_short": true,
       "rendered_at": "2026-12-16T01:19Z",
       "release_tag": "video-20261215-mirrors-left-right",
-      "notes": "Videocontrole ronde 3 goedgekeurd (donkere clips weg, thumbnail met spiegel)"
+      "notes": "Besluit Guus 16-12: onderwerp te lastig. Uploaden als PRIVÉ, niet publiceren."
     },
     {
       "id": "20261215-phone-battery-cold",
       "title": "Why Your Phone Dies in the Cold (The Battery Isn't Empty)",
-      "status": "rendered",
-      "scheduled_for": "2026-12-21",
+      "status": "upload_private",
+      "scheduled_for": null,
       "pillar": "Everyday mysteries",
       "created": "2026-12-16",
       "has_short": true,
       "rendered_at": "2026-12-16T01:58Z",
       "release_tag": "video-20261215-phone-battery-cold",
-      "notes": "Ronde 3 afgekeurd (Makita, Porsche, ChatGPT op scherm, kookpan bij vriezer). Risicoscènes nu huisstijlkaart; opnieuw maken, videocontrole bij volgende teamdag."
+      "notes": "Besluit Guus 16-12: onderwerp te lastig. Uploaden als PRIVÉ, niet publiceren."
     },
     {
       "id": "20261215-why-ocean-salty",
       "title": "Why Is the Ocean Salty When Rivers Aren't?",
-      "status": "video_approved",
-      "scheduled_for": "2026-12-18",
+      "status": "upload_private",
+      "scheduled_for": null,
       "pillar": "Everyday mysteries",
       "created": "2026-12-16",
       "has_short": true,
       "rendered_at": "2026-12-16T00:57Z",
       "release_tag": "video-20261215-why-ocean-salty",
-      "notes": "Videocontrole goedgekeurd (8/10 beelden passend)"
+      "notes": "Besluit Guus 16-12: onderwerp te lastig. Uploaden als PRIVÉ, niet publiceren."
     }
   ],
   "_format": "Elke video: {id, title, topic, status: queued|rendered|uploaded|failed, created, uploaded_at, youtube_url, notes}"

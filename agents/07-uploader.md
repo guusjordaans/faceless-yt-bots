@@ -7,7 +7,8 @@ De ingebouwde browser is daar al ingelogd. Zie je een inlogscherm, stop dan en m
 Video's worden **vooraf geüpload en ingepland** op hun uploaddag: lange video om **17:00**, Short om **17:30** (Europe/Amsterdam). Daardoor hoeft de laptop niet op een vast tijdstip aan te staan: elke run die wél draait, zet alles klaar wat er klaar kan staan.
 
 1. Lees `https://raw.githubusercontent.com/guusjordaans/faceless-yt-bots/upload-files/index.json` (geen cache). `pending` bevat de eerstvolgende goedgekeurde video's (`video_approved`), gesorteerd op `scheduled_for`. Leeg? Klaar met deel A.
-2. Neem elke video uit `pending` die in `state/history.json` nog **niet** de status `scheduled` of `uploaded` heeft, oudste eerst (maximaal 2 per run). Lees per video `<id>/manifest.json` van dezelfde branch.
+2. Neem elke video uit `pending` die in `state/history.json` nog **niet** de status `scheduled`, `uploaded` of `private` heeft, oudste eerst (maximaal 2 per run).
+   **Status `upload_private` (`visibility: private` in de index):** upload als **Privé**, niet inplannen en niet publiceren, zonder gerelateerde-videolink. Daarna status `private`. Zulke video's mogen nooit openbaar worden, tenzij Guus dat zegt. Lees per video `<id>/manifest.json` van dezelfde branch.
 3. **Publicatiemoment:** lange video op `scheduled_for` om 17:00, Short om 17:30 (Amsterdamse tijd). Ligt dat moment al in het verleden of binnen 15 minuten (de upload is te laat), publiceer dan direct als **Public**.
 4. **Lange video uploaden:**
    a. Open `https://studio.youtube.com/channel/UC26bgtlJLkEbLI7gJxFp8LA/videos/upload?d=ud`.
