@@ -52,7 +52,7 @@
     "rule": "Op elk moment zijn de video's voor de volgende 2 uploaddagen gemaakt EN goedgekeurd (video_approved); scripts lopen 5 uploaddagen vooruit; de weekplanning ma-vr staat elke zondag klaar.",
     "script_horizon_upload_days": 5,
     "maker": "direct na elke push (GitHub Actions)",
-    "upload": "video's worden vooraf geüpload en ingepland; lange video ma-vr om 17:00, Short om 17:30 (met 'gerelateerde video'-link naar de lange video). De uploader probeert het dagelijks om 09:47, 13:47, 17:47 en 22:47.",
+    "upload": "video's worden vooraf geüpload en ingepland; lange video ma-vr om 17:00, Short ook om 17:00 (tegelijk, besluit Guus 16-12) (met 'gerelateerde video'-link naar de lange video). De uploader probeert het dagelijks om 09:47, 13:47, 17:47 en 22:47.",
     "teamdag": "dagelijks 21:13 (cloud): op zondag eerst de manager, daarna de operationeel manager met weekplanning, videocontrole, scripts en de enige melding van de dag"
   }
 }
