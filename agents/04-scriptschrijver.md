@@ -41,7 +41,7 @@ Geef elke scène met een belangrijk getal een `number`-veld; de maker laat het g
 {
   "id": "20261216-why-planes-dont-fly-straight",
   "title": "Why Planes Don't Fly in Straight Lines (It's Not What You Think)",
-  "description": "2–4 zinnen over de video.\n\nSources:\n- https://...\n\n{ai_disclosure}",
+  "description": "Why do planes curve on a map? Today you'll find out.\n\nThanks for watching!",
   "tags": ["explained", "aviation", "maps", "how things work"],
   "thumbnail_text": "NOT STRAIGHT?",
   "thumbnail_query": "airplane window wing sky",
@@ -61,14 +61,14 @@ Geef elke scène met een belangrijk getal een `number`-veld; de maker laat het g
 - `topic_queries`: 1–3 korte zoektermen voor het onderwerp zelf ("popcorn", "microwave oven"). Vindt een scène geen passend beeld, dan pakt de maker een clip van het onderwerp in plaats van een effen kaart. Het hoofdwoord moet ook in `thumbnail_query` staan, zodat de thumbnail echt het onderwerp toont.
 - `thumbnail_text`: max. 4 woorden in de Hidden Why-stijl (`branding/BRAND.md`): de laatste woorden komen op het gele "onthul"-blok, dus zet daar het sterkste woord. Ook: groot en nieuwsgierig makend, en wat de video ook echt waarmaakt.
 - Titel: max. 70 tekens, geen hoofdletters-schreeuwen, geen beloftes die de video niet nakomt.
-- Vervang `{ai_disclosure}` door de tekst uit `config/channel.json`.
+- **Beschrijving (besluit Guus 16-12):** heel kort. 1–2 zinnen in de stijl "…? Today you'll find out …", dan een witregel en "Thanks for watching!". Geen bronnen, geen AI-melding, geen "Footage"-regel. Bronnen zet je alleen in het veld `sources` (voor de controleur), niet in de beschrijving.
 
 ## De Short (verplicht, in hetzelfde bestand)
 Bij elke lange video hoort een Short van **±30 seconden (70–85 woorden)** over hetzelfde onderwerp. Zet hem in het veld `short`:
 ```json
 "short": {
   "title": "Why Do Planes Fly in a Curve? #Shorts",
-  "description": "1–2 zinnen.\n\n{ai_disclosure}",
+  "description": "1 korte zin. Today you'll find out.\n\nThanks for watching!",
   "tags": ["shorts", "explained", "..."],
   "scenes": [
     {"narration": "Why do planes fly in a curve instead of a straight line?", "visual_query": "airplane flying clouds", "on_screen_text": "Not lost?"}

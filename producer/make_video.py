@@ -18,6 +18,25 @@ import sys
 import textwrap
 from pathlib import Path
 
+def short_description(text, is_short=False):
+    """Besluit Guus 16-12: korte beschrijving, geen bronnen, geen AI-melding, eindigt met 'Thanks for watching!'."""
+    text = text.replace("{ai_disclosure}", "")
+    paras = [x.strip() for x in re.split(r"\n\s*\n", text) if x.strip()]
+    skip = re.compile(r"^(sources?:|footage:|stock footage|this video was produced|made with the help of ai|- https?://)", re.I)
+    keep = []
+    for para in paras:
+        lines = [l for l in para.splitlines() if l.strip().lower() != "#shorts"]
+        if not lines or skip.match(lines[0].strip()):
+            continue
+        keep.append(" ".join(l.strip() for l in lines))
+        break
+    body = keep[0] if keep else ""
+    body = re.sub(r"\s*(Full video with sources on the channel\.?)", "", body).strip()
+    if "thanks for watching" not in body.lower():
+        body = (body + "\n\nThanks for watching!").strip()
+    return ("#Shorts\n" + body) if is_short else body
+
+
 ROOT = Path(__file__).resolve().parent.parent
 W, H, FPS = 1920, 1080, 30
 PAD = 0.35  # seconds of silence after each scene
@@ -630,13 +649,7 @@ def make(script, out_dir, offline=False):
                     continue
         make_thumbnail(s.get("thumbnail_text", s["title"]), photo, out / "thumbnail.jpg")
         thumb_id = MEDIA_ID.get(str(photo))
-    desc = s["description"].replace("{ai_disclosure}", cfg.get("ai_disclosure", ""))
-    if "pixabay" not in desc.lower():
-        desc += "\n\nStock footage and images: Pixabay (pixabay.com)"
-    if is_short:
-        desc = desc.replace("the sources listed above", "the sources listed in the full video")
-    if is_short and "#shorts" not in desc.lower():
-        desc = "#Shorts\n" + desc
+    desc = short_description(s["description"], is_short)
     meta = {"id": s["id"], "format": "short" if is_short else "long", "title": s["title"][:100],
             "description": desc[:4900], "tags": s.get("tags", [])[:15], "duration_seconds": round(t, 1),
             "scenes": len(s["scenes"]), "fallback_scenes": fallbacks, "topic_pool_scenes": topic_scenes, "photo_scenes": photo_scenes,

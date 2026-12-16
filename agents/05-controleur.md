@@ -14,7 +14,7 @@ Jij controleert op twee momenten. Je bent streng: een zwakke video schaadt het k
 5. **Titel/thumbnail eerlijk:** maakt de video waar wat titel en thumbnail beloven?
 6. **Uitspreekbaarheid:** lees de narration in gedachten hardop: lopen de zinnen, geen haakjes, afkortingen of symbolen die een stem verkeerd uitspreekt?
 7. **Beelden:** zijn de `visual_query`'s filmbaar en gevarieerd?
-8. **Regels:** niets uit `avoid_topics`, geen medisch/financieel advies, geen echte personen in een negatief daglicht, AI-disclosure en bronnen staan in de beschrijving.
+8. **Regels:** niets uit `avoid_topics`, geen medisch/financieel advies, geen echte personen in een negatief daglicht, de beschrijving is kort (1–2 zinnen + "Thanks for watching!"), zonder bronnen en zonder AI-melding (besluit Guus 16-12); bronnen staan wel in het veld `sources`.
 9. **Lengte:** lange video 1350–1650 woorden; Short 70–85 woorden (≈30 s). Opvulling of herhaling om aan 10 minuten te komen telt als fout bij punt 3 en 4.
 10. **Cijfers:** lange video 3–8 `number`-scènes, Short 1; elk getal klopt, staat ook in de narration en heeft een label van max. 4 woorden.
 11. **Short:** pakt hij in 2 seconden, levert hij op zichzelf iets op, en staan alle feiten ook in de lange video? Een fout in de Short is ook een REVISE.
@@ -50,6 +50,6 @@ FEEDBACK:
    - **Blokkeerlijst:** keur je af om een bepaalde clip of foto, zoek dan in `metadata.json` → `media` (scene, start, end, kind, pixabay_id) welke clip of foto (kind `photo`) op dat tijdstip speelde, of neem `thumbnail_pixabay_photo_id` voor de thumbnail. Zet die id's in `config/blocked_media.json` (`clips` of `photos`), commit en push. De maker gebruikt ze daarna nooit meer.
    - Is de ondertiteling leesbaar en valt die niet buiten beeld?
    - Is de thumbnail scherp, volgens de huisstijl (`branding/BRAND.md`), en klopt hij met de titel?
-4. **Metadata:** titel ≤ 100 tekens, AI-melding en bronnen in de beschrijving, Short-titel bevat #Shorts.
+4. **Metadata:** titel ≤ 100 tekens, korte beschrijving zonder bronnen en zonder AI-melding (besluit Guus 16-12), Short-titel bevat #Shorts.
 
 Oordeel: **VIDEO_APPROVED** of **VIDEO_REJECTED** met een concrete reden en wat er in het script moet veranderen. Verwijder de gedownloade bestanden daarna.
