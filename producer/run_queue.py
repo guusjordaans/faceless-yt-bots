@@ -30,11 +30,23 @@ def set_status(vid, **fields):
     HIST.write_text(json.dumps(h, indent=2, ensure_ascii=False) + "\n")
 
 
+def apply(results):
+    """Apply render results (file moves + statuses) to the current checkout."""
+    for vid, fname, status, fields in results:
+        src = ROOT / "scripts" / "queue" / fname
+        dst_dir = ROOT / "scripts" / ("rendered" if status == "rendered" else "failed")
+        dst_dir.mkdir(exist_ok=True)
+        if src.exists():
+            shutil.move(str(src), dst_dir / fname)
+        set_status(vid, status=status, **fields)
+
+
 def main():
     queue = sorted((ROOT / "scripts" / "queue").glob("*.json"))
     if not queue:
         print("Queue empty.")
         return
+    results = []
     for f in queue:
         s = json.loads(f.read_text())
         vid = s["id"]
@@ -51,26 +63,28 @@ def main():
             sh("gh", "release", "delete", tag, "-y", "--cleanup-tag", check=False)
             sh("gh", "release", "create", tag, *map(str, files), "--title", meta["title"][:120],
                "--notes", f"Rendered {dt.datetime.utcnow():%Y-%m-%d %H:%M} UTC, "
-                          f"{meta['duration_seconds'] / 60:.1f} min. Waiting for the uploader bot.")
-            (ROOT / "scripts" / "rendered").mkdir(exist_ok=True)
-            shutil.move(str(f), ROOT / "scripts" / "rendered" / f.name)
-            set_status(vid, title=s["title"], status="rendered", has_short=bool(s.get("short")),
-                       rendered_at=dt.datetime.utcnow().isoformat(timespec="minutes") + "Z",
-                       release_tag=tag)
+                          f"{meta['duration_seconds'] / 60:.1f} min. Waiting for the video check.")
+            results.append((vid, f.name, "rendered", dict(
+                title=s["title"], has_short=bool(s.get("short")), release_tag=tag,
+                rendered_at=dt.datetime.utcnow().isoformat(timespec="minutes") + "Z")))
         except Exception as e:
             print(f"FAILED {vid}: {e}")
-            (ROOT / "scripts" / "failed").mkdir(exist_ok=True)
-            shutil.move(str(f), ROOT / "scripts" / "failed" / f.name)
-            set_status(vid, title=s.get("title", ""), status="failed", notes=str(e)[:500])
+            results.append((vid, f.name, "failed", dict(title=s.get("title", ""), notes=str(e)[:500])))
     sh("git", "config", "user.name", "maker-bot")
     sh("git", "config", "user.email", "maker-bot@users.noreply.github.com")
-    sh("git", "add", "-A", "scripts", "state")
-    if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT).returncode != 0:
+    # Others (Claude sessions) may push while we render. Never merge by hand: re-apply our
+    # results on top of the newest main and retry, so concurrent edits can't break the run.
+    for attempt in range(5):
+        sh("git", "fetch", "origin", "main")
+        sh("git", "reset", "--hard", "origin/main")
+        apply(results)
+        sh("git", "add", "-A", "scripts", "state")
+        if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT).returncode == 0:
+            return
         sh("git", "commit", "-m", "maker-bot: rendered videos")
-        for _ in range(3):
-            if sh("git", "pull", "--rebase", check=False).returncode == 0 and \
-               sh("git", "push", check=False).returncode == 0:
-                break
+        if sh("git", "push", "origin", "HEAD:main", check=False).returncode == 0:
+            return
+    raise SystemExit("Could not push render results after 5 attempts")
 
 
 if __name__ == "__main__":
