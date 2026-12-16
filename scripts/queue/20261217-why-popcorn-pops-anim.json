@@ -21,9 +21,10 @@
       "visual_query": "popcorn popping pot",
       "on_screen_text": "Tiny explosions?",
       "anim": {
-        "layout": "burst",
-        "icon": "bean",
-        "to_icon": "popcorn",
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "pan_popping",
+        "icon": "popcorn",
         "label": "tiny explosions"
       }
     },
@@ -31,43 +32,35 @@
       "narration": "Each one of those little white clouds was, a few seconds earlier, a hard yellow seed you could break a tooth on.",
       "visual_query": "popcorn kernels closeup",
       "anim": {
-        "layout": "pair",
-        "icons": [
-          "bean",
-          "popcorn"
-        ],
-        "connector": "arrow",
-        "labels": [
-          "hard seed",
-          "white cloud"
-        ]
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "inside_out",
+        "icon": "popcorn",
+        "label": "hard seed → white cloud"
       }
     },
     {
       "narration": "So what actually happens in that moment? Why does a hard seed suddenly burst into something soft and fluffy?",
       "visual_query": "popcorn kernels pan",
       "anim": {
-        "layout": "hero",
-        "icon": "message-circle-question-mark",
-        "label": "what happens?",
-        "motion": "float"
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "kernel_anatomy",
+        "icon": "bean",
+        "label": "what happens inside?",
+        "focus": "xray"
       }
     },
     {
       "narration": "And why can't you do the same trick with a grain of rice, or a kernel of the sweet corn you eat on the cob?",
       "visual_query": "rice grains bowl",
       "anim": {
-        "layout": "flow",
-        "icons": [
-          "bowl-chopsticks",
-          "sprout",
-          "x"
-        ],
-        "labels": [
-          "rice",
-          "sweet corn",
-          "no pop"
-        ]
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "leaky_vs_sealed",
+        "icon": "bowl-chopsticks",
+        "label": "why not rice?",
+        "mode": "rice"
       }
     },
     {
@@ -110,10 +103,12 @@
       "visual_query": "pressure cooker steam",
       "on_screen_text": "A tiny pressure cooker",
       "anim": {
-        "layout": "meter",
-        "value": 70,
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "kernel_pressure",
         "icon": "cooking-pot",
-        "label": "pressure cooker"
+        "label": "a tiny pressure cooker",
+        "value": 0.75
       }
     },
     {
@@ -121,10 +116,12 @@
       "visual_query": "corn kernels macro",
       "on_screen_text": "Step 1: inside the kernel",
       "anim": {
-        "layout": "hero",
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "kernel_anatomy",
         "icon": "bean",
-        "label": "step 1",
-        "motion": "grow"
+        "label": "step 1: inside",
+        "focus": "xray"
       }
     },
     {
@@ -142,53 +139,48 @@
       "narration": "But each kernel has three simple parts. On the outside is a hard, shiny shell called the hull.",
       "visual_query": "corn kernels closeup",
       "anim": {
-        "layout": "flow",
-        "icons": [
-          "jacket",
-          "wheat",
-          "droplet"
-        ],
-        "labels": [
-          "hull",
-          "starch",
-          "water"
-        ]
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "kernel_anatomy",
+        "icon": "bean",
+        "label": "three parts",
+        "focus": "all"
       }
     },
     {
       "narration": "Think of it as the kernel's jacket. A very tough, very tight jacket.",
       "visual_query": "corn cob dry",
       "anim": {
-        "layout": "hero",
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "kernel_anatomy",
         "icon": "jacket",
         "label": "tough jacket",
-        "motion": "pulse"
+        "focus": "hull"
       }
     },
     {
       "narration": "Inside the jacket is mostly starch. That's the same stuff that makes bread, pasta and potatoes filling.",
       "visual_query": "flour bread",
       "anim": {
-        "layout": "pair",
-        "icons": [
-          "wheat",
-          "sandwich"
-        ],
-        "connector": "equals",
-        "labels": [
-          "starch",
-          "bread & pasta"
-        ]
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "kernel_anatomy",
+        "icon": "wheat",
+        "label": "starch",
+        "focus": "starch"
       }
     },
     {
       "narration": "And mixed into that starch is something you would never guess by looking at it. Water.",
       "visual_query": "water drop",
       "anim": {
-        "layout": "hero",
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "kernel_anatomy",
         "icon": "droplet",
         "label": "water",
-        "motion": "pulse"
+        "focus": "water"
       }
     },
     {
@@ -211,16 +203,12 @@
       "narration": "That is a tiny drop, far too small to see. But that tiny drop is the engine of the whole show.",
       "visual_query": "water droplet macro",
       "anim": {
-        "layout": "pair",
-        "icons": [
-          "droplet",
-          "cog"
-        ],
-        "connector": "equals",
-        "labels": [
-          "tiny drop",
-          "the engine"
-        ]
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "kernel_anatomy",
+        "icon": "droplet",
+        "label": "the engine",
+        "focus": "water"
       }
     },
     {
@@ -238,91 +226,97 @@
       "visual_query": "gas stove flame",
       "on_screen_text": "Step 2: the heat",
       "anim": {
-        "layout": "hero",
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "heat_soak",
         "icon": "flame",
-        "label": "step 2",
-        "motion": "pulse"
+        "label": "step 2: heat",
+        "temp": 0.35
       }
     },
     {
       "narration": "As the pan gets hot, the heat slowly soaks into the kernel. The starch warms up, and so does that hidden drop of water.",
       "visual_query": "frying pan stove",
       "anim": {
-        "layout": "rise",
-        "value": 40,
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "heat_soak",
         "icon": "thermometer-sun",
-        "label": "warming up"
+        "label": "warming up",
+        "temp": 0.55
       }
     },
     {
       "narration": "Now, you know what happens to water when it gets hot enough. It boils and turns into steam.",
       "visual_query": "boiling water pot",
       "anim": {
-        "layout": "pair",
-        "icons": [
-          "droplet",
-          "waves-vertical"
-        ],
-        "connector": "arrow",
-        "labels": [
-          "water",
-          "steam"
-        ]
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "steam_room",
+        "icon": "waves-vertical",
+        "label": "water → steam",
+        "mode": "expand"
       }
     },
     {
       "narration": "Steam is water that has spread out into a gas. And a gas wants a lot more room than a liquid.",
       "visual_query": "kettle steam",
       "anim": {
-        "layout": "hero",
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "steam_room",
         "icon": "expand",
-        "label": "more room",
-        "motion": "grow"
+        "label": "steam needs more room",
+        "mode": "expand"
       }
     },
     {
       "narration": "If you have ever seen a lid rattle on a pot of boiling water, you've watched steam pushing to get out.",
       "visual_query": "pot lid steam",
       "anim": {
-        "layout": "hero",
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "steam_room",
         "icon": "cooking-pot",
-        "motion": "shake"
+        "label": "steam pushes",
+        "mode": "pot"
       }
     },
     {
       "narration": "In a normal pot, the steam just escapes around the lid. Problem solved.",
       "visual_query": "cooking pot steam",
       "anim": {
-        "layout": "pair",
-        "icons": [
-          "cooking-pot",
-          "wind"
-        ],
-        "connector": "arrow",
-        "labels": [
-          "pot",
-          "steam escapes"
-        ]
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "steam_room",
+        "icon": "wind",
+        "label": "steam escapes",
+        "mode": "pot",
+        "escape": true
       }
     },
     {
       "narration": "But inside a popcorn kernel, there is no lid to lift. The hull is sealed tight all the way around.",
       "visual_query": "popcorn kernels pan",
       "anim": {
-        "layout": "hero",
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "kernel_pressure",
         "icon": "lock",
         "label": "sealed tight",
-        "motion": "pulse"
+        "value": 0.35
       }
     },
     {
       "narration": "So the steam has nowhere to go. It just keeps building up, and pushing harder and harder from the inside.",
       "visual_query": "pressure gauge",
       "anim": {
-        "layout": "meter",
-        "value": 60,
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "kernel_pressure",
         "icon": "circle-gauge",
-        "label": "pressure building"
+        "label": "pressure building",
+        "value": 0.65
       }
     },
     {
@@ -330,10 +324,12 @@
       "visual_query": "pressure gauge needle",
       "on_screen_text": "Step 3: the pressure",
       "anim": {
-        "layout": "hero",
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "kernel_pressure",
         "icon": "gauge",
-        "label": "step 3",
-        "motion": "grow"
+        "label": "step 3: pressure",
+        "value": 0.8
       }
     },
     {
@@ -372,37 +368,38 @@
       "narration": "While all this is happening, something else changes too. The hot steam and heat soften the starch.",
       "visual_query": "dough kneading",
       "anim": {
-        "layout": "flow",
-        "icons": [
-          "flame",
-          "waves-vertical",
-          "wheat"
-        ],
-        "labels": [
-          "heat",
-          "steam",
-          "soft starch"
-        ]
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "kernel_pressure",
+        "icon": "wheat",
+        "label": "starch softens",
+        "mode": "goo",
+        "value": 0.6
       }
     },
     {
       "narration": "The hard starch turns into a soft, sticky goo, a bit like warm dough. Remember that goo. It will matter in a moment.",
       "visual_query": "bread dough",
       "anim": {
-        "layout": "hero",
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "kernel_pressure",
         "icon": "droplets",
         "label": "soft goo",
-        "motion": "pulse"
+        "mode": "goo",
+        "value": 0.7
       }
     },
     {
       "narration": "The kernel keeps getting hotter. And the hull keeps holding on. Until it simply can't anymore.",
       "visual_query": "popcorn kernels hot pan",
       "anim": {
-        "layout": "rise",
-        "value": 90,
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "heat_soak",
         "icon": "thermometer",
-        "label": "hotter and hotter"
+        "label": "hotter and hotter",
+        "temp": 1.0
       }
     },
     {
@@ -410,10 +407,11 @@
       "visual_query": "popcorn popping",
       "on_screen_text": "Step 4: the breaking point",
       "anim": {
-        "layout": "hero",
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "hull_crack",
         "icon": "zap",
-        "label": "step 4",
-        "motion": "pulse"
+        "label": "step 4: breaking point"
       }
     },
     {
@@ -445,11 +443,12 @@
       "narration": "When they heated kernels to one hundred and seventy degrees, only about one in three of them popped.",
       "visual_query": "popcorn kernels pan",
       "anim": {
-        "layout": "grid",
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "temp_popping",
         "icon": "popcorn",
-        "count": 12,
-        "highlight": 4,
-        "label": "170°C: 1 in 3"
+        "label": "170°C: 1 in 3",
+        "temp": 170
       }
     },
     {
@@ -479,9 +478,10 @@
       "narration": "At that point the hull finally cracks. And everything happens at once.",
       "visual_query": "popcorn closeup",
       "anim": {
-        "layout": "burst",
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "hull_crack",
         "icon": "bean",
-        "to_icon": "waves-vertical",
         "label": "crack!"
       }
     },
@@ -489,51 +489,36 @@
       "narration": "The pressure inside drops in an instant. The steam rushes out, and the soft starch goo puffs up like a balloon that suddenly has room.",
       "visual_query": "balloon inflating",
       "anim": {
-        "layout": "flow",
-        "icons": [
-          "gauge",
-          "wind",
-          "balloon"
-        ],
-        "labels": [
-          "pressure drops",
-          "steam out",
-          "puff"
-        ]
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "hull_crack",
+        "icon": "gauge",
+        "label": "pressure drops",
+        "drop": true,
+        "foam": true
       }
     },
     {
       "narration": "The starch blows up into a foam full of tiny air pockets. Then it cools in the air and hardens, almost right away.",
       "visual_query": "popcorn macro",
       "anim": {
-        "layout": "pair",
-        "icons": [
-          "bubbles",
-          "thermometer-snowflake"
-        ],
-        "connector": "arrow",
-        "labels": [
-          "foam",
-          "cools hard"
-        ]
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "inside_out",
+        "icon": "bubbles",
+        "label": "starch foam"
       }
     },
     {
       "narration": "That crunchy white foam is the part you eat. In the French study, the kernels grew to about twice as wide.",
       "visual_query": "popcorn bowl",
       "anim": {
-        "layout": "bars",
-        "bars": [
-          {
-            "label": "kernel",
-            "value": 1
-          },
-          {
-            "label": "popped",
-            "value": 2
-          }
-        ],
-        "unit": "×"
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "inside_out",
+        "icon": "popcorn",
+        "label": "about 2× as wide",
+        "measure": true
       }
     },
     {
@@ -541,9 +526,10 @@
       "visual_query": "popcorn white",
       "on_screen_text": "Inside out!",
       "anim": {
-        "layout": "burst",
-        "icon": "bean",
-        "to_icon": "popcorn",
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "inside_out",
+        "icon": "popcorn",
         "label": "inside out!"
       }
     },
@@ -551,26 +537,24 @@
       "narration": "The soft inside bursts through the hull and wraps around it. That's why you often find a little piece of yellow-brown shell stuck to your popcorn.",
       "visual_query": "popcorn kernels hull",
       "anim": {
-        "layout": "pair",
-        "icons": [
-          "popcorn",
-          "jacket"
-        ],
-        "connector": "plus",
-        "labels": [
-          "fluffy inside",
-          "bit of hull"
-        ]
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "inside_out",
+        "icon": "jacket",
+        "label": "bit of hull",
+        "tag_hull": true
       }
     },
     {
       "narration": "That bit of shell is the kernel's old jacket, now worn on the inside.",
       "visual_query": "popcorn closeup",
       "anim": {
-        "layout": "hero",
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "inside_out",
         "icon": "jacket",
         "label": "old jacket",
-        "motion": "float"
+        "tag_hull": true
       }
     },
     {
@@ -578,53 +562,45 @@
       "visual_query": "popcorn jumping pan",
       "on_screen_text": "Why does it jump?",
       "anim": {
-        "layout": "hero",
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "kernel_jump",
         "icon": "arrow-big-up",
-        "label": "it jumps!",
-        "motion": "rise"
+        "label": "it jumps!"
       }
     },
     {
       "narration": "You might think the steam blasts it into the air, like a little rocket. That's what most people guess.",
       "visual_query": "popcorn popping",
       "anim": {
-        "layout": "pair",
-        "icons": [
-          "waves-vertical",
-          "rocket"
-        ],
-        "connector": "equals",
-        "labels": [
-          "steam blast?",
-          "rocket"
-        ]
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "kernel_jump",
+        "icon": "rocket",
+        "label": "steam rocket?",
+        "mode": "myth"
       }
     },
     {
       "narration": "The high speed cameras showed something different. When the hull cracks, the soft starch first pushes out in one spot, like a little leg.",
       "visual_query": "popcorn macro",
       "anim": {
-        "layout": "hero",
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "kernel_jump",
         "icon": "footprints",
-        "label": "a little leg",
-        "motion": "grow"
+        "label": "a little leg"
       }
     },
     {
       "narration": "That leg presses against the hot pan and squishes down, like a spring. Then it springs back, and kicks the whole kernel into the air.",
       "visual_query": "spring metal",
       "anim": {
-        "layout": "flow",
-        "icons": [
-          "move-down",
-          "move-vertical",
-          "move-up"
-        ],
-        "labels": [
-          "squish",
-          "spring",
-          "kick"
-        ]
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "kernel_jump",
+        "icon": "move-vertical",
+        "label": "squish, spring, kick"
       }
     },
     {
@@ -647,10 +623,11 @@
       "narration": "The jump can be anything from a few millimeters to several centimeters high. And on the way up, the kernel often does a flip.",
       "visual_query": "popcorn falling",
       "anim": {
-        "layout": "hero",
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "kernel_jump",
         "icon": "rotate-cw",
-        "label": "a flip",
-        "motion": "spin"
+        "label": "a flip"
       }
     },
     {
@@ -674,49 +651,36 @@
       "visual_query": "popcorn pot lid",
       "on_screen_text": "Where's the pop?",
       "anim": {
-        "layout": "pair",
-        "icons": [
-          "jacket",
-          "volume-2"
-        ],
-        "connector": "not",
-        "labels": [
-          "hull cracking",
-          "the pop"
-        ]
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "hull_crack",
+        "icon": "volume-2",
+        "label": "crack ≠ pop",
+        "mode": "sound"
       }
     },
     {
       "narration": "On the film, the first crack made no sound at all. The pop only started a split second later, as the hull burst wide open.",
       "visual_query": "stopwatch",
       "anim": {
-        "layout": "flow",
-        "icons": [
-          "volume-x",
-          "timer",
-          "volume-2"
-        ],
-        "labels": [
-          "crack: silent",
-          "split second",
-          "pop!"
-        ]
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "hull_crack",
+        "icon": "timer",
+        "label": "silent crack, then pop",
+        "mode": "sound"
       }
     },
     {
       "narration": "The scientists' best idea is that the sound comes from the steam itself, rushing out of the kernel all at once.",
       "visual_query": "steam closeup",
       "anim": {
-        "layout": "pair",
-        "icons": [
-          "wind",
-          "volume-2"
-        ],
-        "connector": "equals",
-        "labels": [
-          "steam rushing",
-          "the pop"
-        ]
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "hull_crack",
+        "icon": "wind",
+        "label": "steam = the pop",
+        "mode": "sound"
       }
     },
     {
@@ -750,10 +714,12 @@
       "visual_query": "rice cooking pot",
       "on_screen_text": "Why not rice?",
       "anim": {
-        "layout": "hero",
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "leaky_vs_sealed",
         "icon": "bowl-chopsticks",
         "label": "why not rice?",
-        "motion": "shake"
+        "mode": "rice"
       }
     },
     {
@@ -777,20 +743,24 @@
       "narration": "Their outer layers are porous. That means they are full of tiny holes, like a sponge or a tea bag.",
       "visual_query": "tea bag",
       "anim": {
-        "layout": "hero",
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "leaky_vs_sealed",
         "icon": "cheese",
         "label": "full of holes",
-        "motion": "none"
+        "mode": "rice"
       }
     },
     {
       "narration": "When the water inside turns to steam, it just leaks out through those holes. The pressure never builds up.",
       "visual_query": "rice grains",
       "anim": {
-        "layout": "meter",
-        "value": 10,
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "leaky_vs_sealed",
         "icon": "waves-vertical",
-        "label": "no pressure"
+        "label": "no pressure",
+        "mode": "rice"
       }
     },
     {
@@ -807,27 +777,24 @@
       "narration": "Even regular corn, like the sweet corn you eat on the cob, can't do it. Its hull lets too much steam escape.",
       "visual_query": "sweet corn cob",
       "anim": {
-        "layout": "flow",
-        "icons": [
-          "sprout",
-          "cheese",
-          "wind"
-        ],
-        "labels": [
-          "sweet corn",
-          "leaky hull",
-          "steam escapes"
-        ]
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "leaky_vs_sealed",
+        "icon": "sprout",
+        "label": "leaky hull",
+        "mode": "corn"
       }
     },
     {
       "narration": "Popcorn's hull is different. It's thick, tight and almost watertight. It works like a lid that's screwed on until the very last moment.",
       "visual_query": "jar lid",
       "anim": {
-        "layout": "hero",
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "leaky_vs_sealed",
         "icon": "lock",
         "label": "watertight",
-        "motion": "pulse"
+        "mode": "corn"
       }
     },
     {
@@ -851,11 +818,15 @@
       "visual_query": "unpopped popcorn kernels",
       "on_screen_text": "The leftovers",
       "anim": {
-        "layout": "grid",
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "pan_popping",
         "icon": "bean",
-        "count": 12,
-        "highlight": 3,
-        "label": "never popped"
+        "label": "never popped",
+        "duds": [
+          2,
+          6
+        ]
       }
     },
     {
@@ -888,33 +859,24 @@
       "narration": "One reason is a crack. Even a tiny scratch in the hull lets the steam sneak out, just like it does in rice. No pressure, no pop.",
       "visual_query": "corn kernels macro",
       "anim": {
-        "layout": "flow",
-        "icons": [
-          "hole",
-          "waves-vertical",
-          "x"
-        ],
-        "labels": [
-          "tiny crack",
-          "steam escapes",
-          "no pop"
-        ]
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "leaky_vs_sealed",
+        "icon": "hole",
+        "label": "tiny crack, no pop",
+        "mode": "crack"
       }
     },
     {
       "narration": "Another reason is that the kernel has dried out. If too much of that tiny drop of water is gone, there just isn't enough steam to burst the hull.",
       "visual_query": "dry corn kernels",
       "anim": {
-        "layout": "pair",
-        "icons": [
-          "droplet-off",
-          "flame"
-        ],
-        "connector": "not",
-        "labels": [
-          "dried out",
-          "not enough steam"
-        ]
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "leaky_vs_sealed",
+        "icon": "droplet-off",
+        "label": "dried out",
+        "mode": "dry"
       }
     },
     {
@@ -971,16 +933,12 @@
       "narration": "So an old maid isn't a lazy kernel. Most of the time, it's a kernel with a leaky jacket.",
       "visual_query": "unpopped popcorn",
       "anim": {
-        "layout": "pair",
-        "icons": [
-          "bean-off",
-          "jacket"
-        ],
-        "connector": "equals",
-        "labels": [
-          "old maid",
-          "leaky jacket"
-        ]
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "leaky_vs_sealed",
+        "icon": "bean-off",
+        "label": "a leaky jacket",
+        "mode": "crack"
       }
     },
     {
@@ -998,9 +956,12 @@
       "narration": "And people have known this trick for a very long time.",
       "visual_query": "corn cobs old",
       "anim": {
-        "layout": "hero",
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "timeline",
         "icon": "hourglass",
-        "motion": "spin"
+        "label": "a very long time",
+        "focus": "past"
       }
     },
     {
@@ -1022,32 +983,24 @@
       "narration": "And the people who lived there were already eating some of their corn as popcorn.",
       "visual_query": "peru coast",
       "anim": {
-        "layout": "pair",
-        "icons": [
-          "users",
-          "popcorn"
-        ],
-        "connector": "plus",
-        "labels": [
-          "Peru",
-          "popcorn"
-        ]
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "timeline",
+        "icon": "popcorn",
+        "label": "Peru: popcorn already",
+        "focus": "past"
       }
     },
     {
       "narration": "So long before movie theaters, people were already listening to that same little pop.",
       "visual_query": "popcorn bowl",
       "anim": {
-        "layout": "pair",
-        "icons": [
-          "history",
-          "clapperboard"
-        ],
-        "connector": "arrow",
-        "labels": [
-          "6,700 years ago",
-          "movie night"
-        ]
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "timeline",
+        "icon": "clapperboard",
+        "label": "→ movie night",
+        "focus": "full"
       }
     },
     {
@@ -1055,24 +1008,24 @@
       "visual_query": "popcorn bowl table",
       "on_screen_text": "The hidden why",
       "anim": {
-        "layout": "hero",
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "recap_chain",
         "icon": "sparkles",
-        "motion": "pulse"
+        "label": "all together"
       }
     },
     {
       "narration": "A popcorn kernel is a tiny drop of water locked inside a tough, sealed jacket.",
       "visual_query": "popcorn kernels jar",
       "anim": {
-        "layout": "pair",
-        "icons": [
-          "droplet",
-          "lock"
-        ],
-        "connector": "plus",
-        "labels": [
-          "water",
-          "sealed jacket"
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "recap_chain",
+        "icon": "droplet",
+        "label": "water + sealed jacket",
+        "steps": [
+          0
         ]
       }
     },
@@ -1080,18 +1033,14 @@
       "narration": "When you heat it, the water turns into steam, and the steam pushes until the jacket breaks at about one hundred and eighty degrees.",
       "visual_query": "popcorn popping pot",
       "anim": {
-        "layout": "flow",
-        "icons": [
-          "flame",
-          "waves-vertical",
-          "gauge",
-          "bomb"
-        ],
-        "labels": [
-          "heat",
-          "steam",
-          "push",
-          "180°C"
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "recap_chain",
+        "icon": "flame",
+        "label": "steam pushes → 180°C",
+        "steps": [
+          1,
+          2
         ]
       }
     },
@@ -1099,18 +1048,13 @@
       "narration": "Then the soft starch puffs into a foam, turns the kernel inside out, kicks off with its little leg, and lets out a pop of steam.",
       "visual_query": "popcorn jumping",
       "anim": {
-        "layout": "flow",
-        "icons": [
-          "bubbles",
-          "refresh-cw",
-          "arrow-big-up",
-          "volume-2"
-        ],
-        "labels": [
-          "foam",
-          "inside out",
-          "kick",
-          "pop"
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "recap_chain",
+        "icon": "popcorn",
+        "label": "foam, kick, pop",
+        "steps": [
+          3
         ]
       }
     },
@@ -1118,9 +1062,10 @@
       "narration": "Popcorn pops because it can keep a secret, right up until it can't.",
       "visual_query": "popcorn closeup",
       "anim": {
-        "layout": "burst",
-        "icon": "lock",
-        "to_icon": "lock-open",
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "inside_out",
+        "icon": "lock-open",
         "label": "until it can't"
       }
     },
@@ -1128,16 +1073,12 @@
       "narration": "Next time you're at the bottom of the bowl, say goodbye to the old maids. They just had leaky jackets.",
       "visual_query": "unpopped popcorn bowl",
       "anim": {
-        "layout": "pair",
-        "icons": [
-          "bean-off",
-          "cheese"
-        ],
-        "connector": "equals",
-        "labels": [
-          "old maid",
-          "leaky jacket"
-        ]
+        "layout": "custom",
+        "module": "popcorn",
+        "fn": "leaky_vs_sealed",
+        "icon": "bean-off",
+        "label": "old maids = leaky jackets",
+        "mode": "crack"
       }
     },
     {
@@ -1181,9 +1122,10 @@
         "visual_query": "popcorn popping pot",
         "on_screen_text": "Inside out?",
         "anim": {
-          "layout": "burst",
-          "icon": "bean",
-          "to_icon": "popcorn",
+          "layout": "custom",
+          "module": "popcorn",
+          "fn": "inside_out",
+          "icon": "popcorn",
           "label": "inside out!"
         }
       },
@@ -1191,26 +1133,24 @@
         "narration": "Every kernel hides a tiny drop of water, sealed inside a tough, watertight shell.",
         "visual_query": "popcorn kernels closeup",
         "anim": {
-          "layout": "pair",
-          "icons": [
-            "droplet",
-            "lock"
-          ],
-          "connector": "plus",
-          "labels": [
-            "water",
-            "sealed shell"
-          ]
+          "layout": "custom",
+          "module": "popcorn",
+          "fn": "kernel_anatomy",
+          "icon": "droplet",
+          "label": "water inside",
+          "focus": "water"
         }
       },
       {
         "narration": "Heat turns that water into steam. The steam can't escape, so the pressure keeps building.",
         "visual_query": "popcorn kernels pan",
         "anim": {
-          "layout": "meter",
-          "value": 80,
+          "layout": "custom",
+          "module": "popcorn",
+          "fn": "kernel_pressure",
           "icon": "waves-vertical",
-          "label": "pressure builds"
+          "label": "pressure builds",
+          "value": 0.85
         }
       },
       {
@@ -1232,16 +1172,12 @@
         "narration": "The soft starch puffs into foam and bursts out through the shell. Rice and regular corn can't do this, because their shells leak steam.",
         "visual_query": "popcorn bowl",
         "anim": {
-          "layout": "pair",
-          "icons": [
-            "popcorn",
-            "bowl-chopsticks"
-          ],
-          "connector": "vs",
-          "labels": [
-            "sealed",
-            "leaks steam"
-          ]
+          "layout": "custom",
+          "module": "popcorn",
+          "fn": "leaky_vs_sealed",
+          "icon": "bowl-chopsticks",
+          "label": "sealed vs leaky",
+          "mode": "rice"
         }
       },
       {
