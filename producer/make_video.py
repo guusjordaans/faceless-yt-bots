@@ -653,7 +653,7 @@ def make(script, out_dir, offline=False):
         icon = s.get("thumbnail_icon") or next((sc["anim"].get("icon") or (sc["anim"].get("icons") or [None])[0]
                                                  for sc in s["scenes"] if sc.get("anim")), "circle-help")
         photo = work / "thumb_anim.png"
-        anim_still({"layout": "hero", "icon": icon, "motion": "none"}, photo, W, H)
+        anim_still({"layout": "hero", "icon": icon, "motion": "none"}, photo, W, H, thumb=True)
         make_thumbnail(s.get("thumbnail_text", s["title"]), photo, out / "thumbnail.jpg")
         thumb_id = None
     elif not is_short:

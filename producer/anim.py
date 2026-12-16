@@ -262,7 +262,7 @@ class Painter:
             c.rectangle(x - bw / 2, base - h, bw, h)
             c.fill()
             val = v * g
-            txt = (f"{val:,.0f}" if v >= 10 or v == int(v) else f"{val:.1f}") + unit
+            txt = (f"{val:,.0f}" if v == int(v) else f"{val:,.1f}") + unit
             self.label(c, txt, x, base - h - 24, 54, alpha=min(g * 2, 1))
             self.label(c, b.get("label", ""), x, base + (70 if not self.short else 56), 44 if not self.short else 38, MUTED)
 
@@ -293,9 +293,19 @@ def render_anim_scene(anim, audio, secs, out, W, H, FPS, seed=0):
         raise RuntimeError(f"anim render failed for {out}")
 
 
-def still(anim, out, W, H, t=3.0):
-    """One frame as PNG (used for thumbnails)."""
+def still(anim, out, W, H, t=3.0, thumb=False):
+    """One frame as PNG (used for thumbnails: icon big on the right, clear of the title text)."""
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
     ctx = cairo.Context(surf)
-    Painter(W, H, 7).frame(ctx, anim, t, t + 1)
+    p = Painter(W, H, 7)
+    if thumb:
+        p.background(ctx, t)
+        ctx.translate(W * 0.24, H * 0.08)
+        ctx.translate(W / 2, H * 0.42)
+        ctx.scale(1.35, 1.35)
+        ctx.translate(-W / 2, -H * 0.42)
+        p.disc(ctx, W / 2, H * 0.42, H * 0.25, 1)
+        p.icon(ctx, anim.get("icon", "circle-help"), W / 2, H * 0.42, H * 0.25 * 1.15, color=YELLOW)
+    else:
+        p.frame(ctx, anim, t, t + 1)
     surf.write_to_png(str(out))
