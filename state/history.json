@@ -62,20 +62,21 @@
     {
       "id": "20261217-why-popcorn-pops",
       "title": "Why Does Popcorn Pop? (It Turns Itself Inside Out)",
-      "status": "rendered",
-      "scheduled_for": "2026-12-17",
+      "status": "queued",
+      "scheduled_for": "2026-12-18",
       "pillar": "Everyday mysteries",
       "created": "2026-12-16",
       "has_short": true,
       "script_check": "APPROVED",
       "release_tag": "video-20261217-why-popcorn-pops",
-      "rendered_at": "2026-12-16T10:27Z"
+      "rendered_at": "2026-12-16T10:27Z",
+      "video_check": "REJECTED 16-12 v6 (bioscooplogo, Gallo), opnieuw renderen"
     },
     {
       "id": "20261218-why-sky-is-blue",
       "title": "Why Is the Sky Blue and Not Violet?",
       "status": "video_approved",
-      "scheduled_for": "2026-12-18",
+      "scheduled_for": "2026-12-17",
       "pillar": "Everyday mysteries",
       "created": "2026-12-16",
       "has_short": true,

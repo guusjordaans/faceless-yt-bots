@@ -132,7 +132,7 @@ BLOCK = {"logo", "brand", "coca", "cola", "pepsi", "advertising", "advertisement
          "disaster", "fire", "smoke", "explosion", "christmas", "xmas", "santa", "jesus", "christ", "religion",
          "religious", "church", "bible", "god", "valentine", "valentines", "illustration", "generated", "render",
          "cartoon", "lettering", "typography", "font", "logo", "brand", "advertisement", "2020", "2021", "2022",
-         "2023", "2024", "2025", "2026", "beko", "taurus", "samsung", "lg", "whirlpool", "bosch", "philips"}
+         "2023", "2024", "2025", "2026", "beko", "taurus", "samsung", "lg", "whirlpool", "bosch", "philips", "olive", "bottle", "couple", "sofa", "couch"}
 BODY = {"eye", "hand", "finger", "face", "skin", "ear", "nose", "mouth", "head", "arm", "leg", "foot", "feet"}
 PERSON = {"human", "person", "woman", "man", "girl", "boy", "people", "child", "kid"}
 BLOCK_PHRASES = ("green screen", "chroma key", "coca-cola", "logo", "new year", "happy new", "ai generated", "ai-generated")
@@ -154,6 +154,17 @@ def brightness(path):
     return sum(vals) / len(vals) if vals else 128.0
 
 
+def _ocr_lang():
+    try:
+        langs = subprocess.run(["tesseract", "--list-langs"], capture_output=True, text=True).stdout.split()
+        return "eng+rus" if "rus" in langs else "eng"
+    except Exception:
+        return "eng"
+
+
+OCR_LANG = _ocr_lang() if shutil.which("tesseract") else "eng"
+
+
 def has_text(path):
     """True when OCR finds real words in a clip (brand logos, labels, signs, foreign captions).
     Lesson from the popcorn video check: tags don't reveal a Nutella jar or a cinema logo."""
@@ -168,7 +179,7 @@ def has_text(path):
                             "-vf", "scale=1920:-1", str(img)], capture_output=True, timeout=30)
             if not img.exists():
                 continue
-            out = subprocess.run(["tesseract", str(img), "-", "--psm", "11"], capture_output=True,
+            out = subprocess.run(["tesseract", str(img), "-", "-l", OCR_LANG, "--psm", "11"], capture_output=True,
                                  text=True, timeout=30).stdout
             try:  # only real words count: OCR reads fake "words" in textures like popcorn
                 from wordfreq import zipf_frequency as zf
