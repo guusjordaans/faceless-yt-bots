@@ -15,49 +15,53 @@
       "created": "2026-12-15",
       "title": "Why Do You Get More Static Shocks in Winter?",
       "topic": "Why do you get more static shocks in winter? (humidity, not cold)",
-      "status": "upload_private",
+      "status": "archived",
       "pillar": "everyday-mysteries",
       "scheduled_for": null,
       "notes": "Besluit Guus 16-12: onderwerp te lastig. Uploaden als PRIVÉ, niet publiceren.",
       "has_short": true,
       "rendered_at": "2026-12-16T01:39Z",
-      "release_tag": "video-20261215-winter-static-shocks"
+      "release_tag": "video-20261215-winter-static-shocks",
+      "note": "16-12 Guus: niet uploaden (te lastig onderwerp)"
     },
     {
       "id": "20261215-mirrors-left-right",
       "title": "Why Mirrors Seem to Flip Left and Right, But Not Up and Down",
-      "status": "upload_private",
+      "status": "archived",
       "scheduled_for": null,
       "pillar": "Everyday mysteries",
       "created": "2026-12-16",
       "has_short": true,
       "rendered_at": "2026-12-16T01:19Z",
       "release_tag": "video-20261215-mirrors-left-right",
-      "notes": "Besluit Guus 16-12: onderwerp te lastig. Uploaden als PRIVÉ, niet publiceren."
+      "notes": "Besluit Guus 16-12: onderwerp te lastig. Uploaden als PRIVÉ, niet publiceren.",
+      "note": "16-12 Guus: niet uploaden (te lastig onderwerp)"
     },
     {
       "id": "20261215-phone-battery-cold",
       "title": "Why Your Phone Dies in the Cold (The Battery Isn't Empty)",
-      "status": "upload_private",
+      "status": "archived",
       "scheduled_for": null,
       "pillar": "Everyday mysteries",
       "created": "2026-12-16",
       "has_short": true,
       "rendered_at": "2026-12-16T01:58Z",
       "release_tag": "video-20261215-phone-battery-cold",
-      "notes": "Besluit Guus 16-12: onderwerp te lastig. Uploaden als PRIVÉ, niet publiceren."
+      "notes": "Besluit Guus 16-12: onderwerp te lastig. Uploaden als PRIVÉ, niet publiceren.",
+      "note": "16-12 Guus: niet uploaden (te lastig onderwerp)"
     },
     {
       "id": "20261215-why-ocean-salty",
       "title": "Why Is the Ocean Salty When Rivers Aren't?",
-      "status": "upload_private",
+      "status": "archived",
       "scheduled_for": null,
       "pillar": "Everyday mysteries",
       "created": "2026-12-16",
       "has_short": true,
       "rendered_at": "2026-12-16T00:57Z",
       "release_tag": "video-20261215-why-ocean-salty",
-      "notes": "Besluit Guus 16-12: onderwerp te lastig. Uploaden als PRIVÉ, niet publiceren."
+      "notes": "Besluit Guus 16-12: onderwerp te lastig. Uploaden als PRIVÉ, niet publiceren.",
+      "note": "16-12 Guus: niet uploaden (te lastig onderwerp)"
     },
     {
       "id": "20261217-why-popcorn-pops",
