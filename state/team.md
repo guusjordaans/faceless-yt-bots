@@ -23,10 +23,10 @@ Guus (eigenaar)
 | 4 Scriptschrijver | `agents/04-scriptschrijver.md` | Teamdag |
 | 5 Controleur | `agents/05-controleur.md` | Teamdag (deel A: script, deel B: video) |
 | 6 Maker | `agents/06-maker.md` | GitHub Actions, na elk nieuw script |
-| 7 Uploader | `agents/07-uploader.md` | Uploadrun ma–vr 18:47; maandag ook kanaalbeheer |
+| 7 Uploader | `agents/07-uploader.md` | Uploadruns dagelijks 09:47/13:47/17:47/22:47 (inplannen); maandag ook kanaalbeheer |
 
 ## Samenwerken
 Alle bots behalve de uploader draaien samen in één sessie: de **teamdag** (dagelijks 21:13). Ze geven elkaar output door en laten berichten achter op `state/board.md`.
 
 ## Beschikbare momenten voor nieuwe bots
-Teamdag (dagelijks 21:13; op zondag na de manager) · uploadrun (ma–vr 18:47, met browser op de Mac).
+Teamdag (dagelijks 21:13; op zondag na de manager) · uploadrun (4× per dag, met browser op de Mac).

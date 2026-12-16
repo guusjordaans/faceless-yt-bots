@@ -32,7 +32,7 @@ Zeven bots die samen een Engelstalig uitlegkanaal runnen: **5× per week een vid
 |---|---|---|
 | Elke dag 21:13 | **Teamdag** (cloud): operationeel manager + trends, concurrenten, scriptschrijver, controleur; op zondag eerst de manager | Weekplanning, videocontrole, scripts, en de enige melding van de dag (zondag: weekrapport) |
 | Direct daarna | Maker (GitHub Actions) | Video van 10 min + Short + thumbnail |
-| Ma–vr 18:47 | Uploader (Mac) | Goedgekeurde video + Short van vandaag live; op maandag ook kanaalbeheer |
+| 4× per dag | Uploader (Mac) | Goedgekeurde video's vooraf uploaden en inplannen (video 17:00, Short 17:30); op maandag ook kanaalbeheer |
 
 **Voorsprong:** op elk moment zijn de video's voor vandaag + de 2 uploaddagen daarna gemaakt en goedgekeurd, en de scripts voor 5 uploaddagen vooruit.
 

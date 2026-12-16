@@ -4,11 +4,11 @@ Kanaal: **Hidden Why** · @exdailyplained · Studio: `https://studio.youtube.com
 De ingebouwde browser is daar al ingelogd. Zie je een inlogscherm, stop dan en meld dat Guus opnieuw moet inloggen. Vul nooit zelf wachtwoorden of codes in.
 
 ## Deel A — Vooruit uploaden en inplannen (elke run, meerdere keren per dag)
-Video's worden **vooraf geüpload en ingepland** op hun uploaddag om 18:47 (Europe/Amsterdam). Daardoor hoeft de laptop niet op een vast tijdstip aan te staan: elke run die wél draait, zet alles klaar wat er klaar kan staan.
+Video's worden **vooraf geüpload en ingepland** op hun uploaddag: lange video om **17:00**, Short om **17:30** (Europe/Amsterdam). Daardoor hoeft de laptop niet op een vast tijdstip aan te staan: elke run die wél draait, zet alles klaar wat er klaar kan staan.
 
 1. Lees `https://raw.githubusercontent.com/guusjordaans/faceless-yt-bots/upload-files/index.json` (geen cache). `pending` bevat de eerstvolgende goedgekeurde video's (`video_approved`), gesorteerd op `scheduled_for`. Leeg? Klaar met deel A.
 2. Neem elke video uit `pending` die in `state/history.json` nog **niet** de status `scheduled` of `uploaded` heeft, oudste eerst (maximaal 2 per run). Lees per video `<id>/manifest.json` van dezelfde branch.
-3. **Publicatiemoment:** `scheduled_for` om 18:47 Amsterdamse tijd. Ligt dat moment al in het verleden of binnen 15 minuten (de upload is te laat), publiceer dan direct als **Public**.
+3. **Publicatiemoment:** lange video op `scheduled_for` om 17:00, Short om 17:30 (Amsterdamse tijd). Ligt dat moment al in het verleden of binnen 15 minuten (de upload is te laat), publiceer dan direct als **Public**.
 4. **Lange video uploaden:**
    a. Open `https://studio.youtube.com/channel/UC26bgtlJLkEbLI7gJxFp8LA/videos/upload?d=ud`.
    b. Zet het bestand in het uploadveld met snippet 1 (`video.mp4`).
@@ -17,11 +17,13 @@ Video's worden **vooraf geüpload en ingepland** op hun uploaddag om 18:47 (Euro
    e. Opties met snippet 2: `VIDEO_MADE_FOR_KIDS_NOT_MFK`, en na "Meer tonen" `VIDEO_HAS_ALTERED_CONTENT_NO` (echte stockbeelden en een neutrale AI-stem, geen echte persoon of nagemaakte gebeurtenis; de AI-melding staat in de beschrijving).
    f. Tags: typ `metadata.tags` gescheiden door komma's, met een komma aan het eind.
    g. 3× **Volgende**. Bij **Controles**: alles anders dan "Geen problemen gevonden" → niet publiceren of inplannen, opslaan als Privé, status `failed` met de melding, en een `ALARM`.
-   h. **Zichtbaarheid:** kies **Inplannen** (Schedule) en stel de datum (`scheduled_for`) en de tijd **18:47** in. Controleer de tijdzone; die moet Amsterdam (CET) zijn. Klik op **Inplannen**. Bij stap 3 (te laat) kies je in plaats daarvan `PUBLIC` en klik je op Publiceren. Noteer de videolink: die werkt al, en wordt zichtbaar zodra de video live gaat.
-5. **Short** (als `files` een `short.mp4` heeft): dezelfde stappen met `short.mp4` en `short_metadata`, zonder thumbnail. Zet onderaan de beschrijving: `Full video: <link van de lange video>`. Plan hem in op **dezelfde dag om 18:52**, zodat hij net na de lange video komt.
+   h. **Zichtbaarheid:** kies **Inplannen** (Schedule) en stel de datum (`scheduled_for`) en de tijd **17:00** in. Controleer de tijdzone; die moet Amsterdam (CET) zijn. Klik op **Inplannen**. Bij stap 3 (te laat) kies je in plaats daarvan `PUBLIC` en klik je op Publiceren. Noteer de videolink: die werkt al, en wordt zichtbaar zodra de video live gaat.
+5. **Short** (als `files` een `short.mp4` heeft): dezelfde stappen met `short.mp4` en `short_metadata`, zonder thumbnail. Zet onderaan de beschrijving: `Full video: <link van de lange video>`. Plan hem in op **dezelfde dag om 17:30**.
+   **Knop naar de lange video:** zet na het uploaden van de Short bij **Gerelateerde video** (Related video, te vinden in Studio → Content → de Short → Details, rechterkolom) de lange video van dezelfde dag. Kijkers zien dan onder de Short een klikbare link met afspeelknop naar de volledige video. Kun je de lange video daar nog niet kiezen omdat hij ingepland en dus nog privé is? Zet dan in `state/manager_log.md`: `TODO related video <short_url> → <youtube_url>`. De eerste uploadrun na 17:00 op die dag stelt hem alsnog in.
 6. Werk `state/history.json` bij: status `scheduled` (of `uploaded` als hij direct live ging), `publish_at` (ISO met tijdzone), `youtube_url` en `short_url`. Commit en push. De makerbot haalt de video daarna van de uploadbranch.
-7. **Controle van eerder ingeplande video's:** staat een video met status `scheduled` en een `publish_at` in het verleden echt live? Kijk op `https://www.youtube.com/@exdailyplained/videos`. Zo ja: status `uploaded`. Zo nee: `ALARM`.
-8. Schrijf één regel in `state/manager_log.md` (met links; problemen met `ALARM:` vooraan). Stuur Guus zelf **geen** bericht.
+7. **Openstaande TODO's:** verwerk alle `TODO related video`-regels waarvan de lange video al live staat, en streep ze door.
+8. **Controle van eerder ingeplande video's:** staat een video met status `scheduled` en een `publish_at` in het verleden echt live? Kijk op `https://www.youtube.com/@exdailyplained/videos`. Zo ja: status `uploaded`. Zo nee: `ALARM`.
+9. Schrijf één regel in `state/manager_log.md` (met links; problemen met `ALARM:` vooraan). Stuur Guus zelf **geen** bericht.
 
 ### Snippet 1 — bestand van GitHub in een uploadveld zetten
 ```js
