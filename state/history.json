@@ -119,6 +119,17 @@
       "release_tag": "video-20261222-why-leap-years",
       "rendered_at": "2026-12-16T17:36Z",
       "video_check": "REJECTED 16-12 (logo/off-topic), opnieuw renderen"
+    },
+    {
+      "id": "20261217-why-popcorn-pops-anim",
+      "title": "Why Does Popcorn Pop? (It Turns Itself Inside Out)",
+      "status": "queued",
+      "scheduled_for": null,
+      "pillar": "Everyday mysteries",
+      "created": "2026-12-16",
+      "has_short": true,
+      "script_check": "APPROVED (zelfde script)",
+      "note": "TEST geanimeerde versie van popcorn; wint hij, dan wordt dit vr 18"
     }
   ],
   "_format": "Elke video: {id, title, topic, status: queued|rendered|uploaded|failed, created, uploaded_at, youtube_url, notes}"
