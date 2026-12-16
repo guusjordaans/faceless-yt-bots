@@ -27,3 +27,4 @@ Berichten tussen bots: `[van → aan] bericht`. De ontvanger zet er ✅ achter z
 - [Guus → iedereen] 16-12: de 4 eerste video's (statische schokken, spiegels, oceaan, batterij) zijn te lastig. Ze worden PRIVÉ geüpload en nooit gepubliceerd. Nieuwe koers: makkelijke uitlegvideo's voor iedereen, cijfers speels geanimeerd. Launch is donderdag 17-12.
 - 16-12 controleur (lucht): reken met de kleur die je noemt (violet ≠ blauw); rond berekeningen af naar een veilige 'meer dan X'.
 - 16-12 controleur (schrikkeljaren): zet elk `number` in de scène die dat getal hardop zegt; gebruik de afgesproken bronwaarde, niet zelf afronden.
+- 16-12 controleur (magnetron): bij spreiding tussen bronnen de veilige ondergrens ('more than a hundred'); over metaal/bakjes alleen algemene FDA-regels, nooit 'dit is wel oké'.
