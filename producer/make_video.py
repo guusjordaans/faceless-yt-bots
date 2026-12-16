@@ -606,7 +606,7 @@ def make(script, out_dir, offline=False):
         secs = speech + PAD
         part = work / f"s{i:03d}.mp4"
         if animated and sc.get("anim"):  # own motion graphics: no stock footage at all
-            render_anim_scene(sc["anim"], audio, secs, part, W, H, FPS, seed=i)
+            render_anim_scene({"layout": "backdrop"} if sc.get("number") else sc["anim"], audio, secs, part, W, H, FPS, seed=i)
             anim_scenes += 1
             secs = duration(part)
             timeline.append((t, speech, sc))

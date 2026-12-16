@@ -6,6 +6,10 @@ A scene gets an `anim` object (written by the scriptwriter):
   {"layout": "flow", "icons": ["flame", "thermometer", "popcorn"], "labels": ["heat", "180°C", "pop"]}
   {"layout": "grid", "icon": "popcorn", "count": 12, "highlight": 3, "label": "3 out of 12"}
   {"layout": "bars", "bars": [{"label": "pop", "value": 96}, {"label": "dud", "value": 4}], "unit": "%"}
+  {"layout": "meter", "value": 90, "icon": "gauge", "label": "10x air pressure"}   (needle swings to value 0-100)
+  {"layout": "burst", "icon": "bean", "to_icon": "popcorn", "label": "pop!"}       (swells, shakes, explodes, new icon)
+  {"layout": "rise", "value": 85, "icon": "flame", "label": "180°C"}              (column fills up like a thermometer)
+  {"layout": "backdrop"}   (only the moving background: used under big animated numbers)
 Icons are Lucide icons (ISC licence, producer/icons). motion: float | pulse | spin | shake | rise | grow | none.
 Colours: Ink #0B0F17, Panel #161D2B, Yellow #FFD23F, White #F5F7FA, Muted #8B95A8.
 """
@@ -170,6 +174,9 @@ class Painter:
     def center_y(self):
         return self.H * (0.31 if self.short else 0.42)
 
+    def lay_backdrop(self, c, a, t, dur):
+        pass
+
     def lay_hero(self, c, a, t, dur):
         W, H = self.W, self.H
         cy = self.center_y()
@@ -235,15 +242,16 @@ class Painter:
         cell = min(area_w / cols, area_h / rows)
         x0 = W / 2 - cell * cols / 2 + cell / 2
         y0 = self.center_y() - cell * rows / 2 + cell / 2 - (0 if not self.short else H * 0.03)
-        per = min(0.12, (dur * 0.5) / n)
+        per = min(0.12, (dur * 0.4) / n)
+        t_hl = min(n * per + 0.3, dur * 0.55)
         for k in range(n):
             x = x0 + (k % cols) * cell
             y = y0 + (k // cols) * cell
             pop = ease_out_back((t - k * per) / 0.35)
-            on = k < hl and t > n * per + 0.3
+            on = k < hl and t > t_hl
             dx, dy, sc, ang = self.motion("pulse" if on else "none", t, k)
             self.icon(c, a.get("icon", "circle"), x, y, cell * 0.72, pop * sc, color=YELLOW if on else MUTED if hl else WHITE)
-        self.label(c, a.get("label", ""), W / 2, y0 + rows * cell + 40, 60, alpha=ease_out((t - n * per - 0.3) / 0.4), box=True)
+        self.label(c, a.get("label", ""), W / 2, y0 + rows * cell + 40, 60, alpha=ease_out((t - t_hl) / 0.4), box=True)
 
     def lay_bars(self, c, a, t, dur):
         W, H = self.W, self.H
@@ -265,6 +273,91 @@ class Painter:
             txt = (f"{val:,.0f}" if v == int(v) else f"{val:,.1f}") + unit
             self.label(c, txt, x, base - h - 24, 54, alpha=min(g * 2, 1))
             self.label(c, b.get("label", ""), x, base + (70 if not self.short else 56), 44 if not self.short else 38, MUTED)
+
+
+def _lay_meter(self, c, a, t, dur):
+    """Gauge whose needle swings up to `value` (0-100 of the dial), e.g. pressure or temperature."""
+    W, H = self.W, self.H
+    cx, cy = W / 2, self.center_y() + (H * 0.08 if not self.short else W * 0.12)
+    r = H * 0.28 if not self.short else W * 0.36
+    prog = ease_out((t - 0.2) / 1.6)
+    v = max(0.0, min(float(a.get("value", 80)), 100.0)) / 100
+    c.set_line_cap(cairo.LINE_CAP_ROUND)
+    c.set_line_width(r * 0.12)
+    c.set_source_rgb(*rgb("#1B2436"))
+    c.arc(cx, cy, r, math.pi, 2 * math.pi)
+    c.stroke()
+    c.set_source_rgb(*rgb(YELLOW))
+    c.arc(cx, cy, r, math.pi, math.pi + math.pi * v * prog)
+    c.stroke()
+    ang = math.pi + math.pi * v * prog + 0.02 * math.sin(t * 9) * (prog > 0.95)
+    c.set_line_width(r * 0.045)
+    c.set_source_rgb(*rgb(WHITE))
+    c.move_to(cx, cy)
+    c.line_to(cx + math.cos(ang) * r * 0.82, cy + math.sin(ang) * r * 0.82)
+    c.stroke()
+    c.arc(cx, cy, r * 0.07, 0, 2 * math.pi)
+    c.fill()
+    if a.get("icon"):
+        self.icon(c, a["icon"], cx, cy - r * 0.45, r * 0.35, ease_out_back(t / 0.5), color=MUTED)
+    self.label(c, a.get("label", ""), cx, cy + r * 0.32 + 30, 60 if not self.short else 48,
+               alpha=ease_out((t - 1.2) / 0.4), box=True)
+
+
+def _lay_burst(self, c, a, t, dur):
+    """Icon swells, shakes, then bursts: particles fly out and a second icon pops in."""
+    W, H = self.W, self.H
+    cx, cy = W / 2, self.center_y()
+    r = H * 0.2 if not self.short else W * 0.2
+    tb = min(1.4, dur * 0.4)  # moment of the burst
+    rnd = random.Random(3)
+    if t < tb:
+        sw = 0.7 + 0.45 * (t / tb) ** 2
+        sh = 8 * (t / tb) ** 3 * math.sin(t * 45)
+        self.icon(c, a.get("icon", "bean"), cx + sh, cy, r * 1.1, sw, 0.05 * math.sin(t * 40) * (t / tb))
+    else:
+        k = t - tb
+        for i in range(26):
+            ang = rnd.uniform(0, 2 * math.pi)
+            sp = rnd.uniform(0.6, 1.3) * r * 2.2
+            d = sp * ease_out(k / 0.8)
+            c.set_source_rgba(*rgb(YELLOW if i % 3 else WHITE), max(0, 1 - k / 1.4))
+            c.arc(cx + math.cos(ang) * d, cy + math.sin(ang) * d, 9 * max(0.2, 1 - k / 1.4), 0, 2 * math.pi)
+            c.fill()
+        self.disc(c, cx, cy, r * min(ease_out_back(k / 0.45), 1.05), min(k / 0.6, 1))
+        self.icon(c, a.get("to_icon", a.get("icon", "popcorn")), cx, cy, r * 1.15, ease_out_back(k / 0.45), color=YELLOW)
+    self.label(c, a.get("label", ""), cx, cy + r + 90, 64 if not self.short else 54, alpha=ease_out((t - tb - 0.3) / 0.4),
+               box=True)
+
+
+def _lay_rise(self, c, a, t, dur):
+    """Thermometer-style column that fills up to `value` percent with a label: heating, growing, filling."""
+    W, H = self.W, self.H
+    cx = W / 2
+    top, bot = (H * 0.12, H * 0.68) if not self.short else (H * 0.08, H * 0.44)
+    w = H * 0.07 if not self.short else W * 0.1
+    v = max(0.0, min(float(a.get("value", 80)), 100.0)) / 100
+    prog = ease_out((t - 0.2) / 1.8)
+    c.set_source_rgb(*rgb("#1B2436"))
+    c.rectangle(cx - w / 2, top, w, bot - top)
+    c.fill()
+    c.arc(cx, bot + w * 0.6, w, 0, 2 * math.pi)
+    c.fill()
+    lvl = bot - (bot - top) * v * prog
+    c.set_source_rgb(*rgb(YELLOW))
+    c.rectangle(cx - w * 0.3, lvl, w * 0.6, bot - lvl + w * 0.3)
+    c.fill()
+    c.arc(cx, bot + w * 0.6, w * 0.75, 0, 2 * math.pi)
+    c.fill()
+    if a.get("icon"):
+        self.icon(c, a["icon"], cx + w * 2.6, lvl, w * 2.2, ease_out_back(t / 0.5), color=WHITE)
+    self.label(c, a.get("label", ""), cx - w * 3.2 if not self.short else cx, lvl + 20 if not self.short else bot + w * 2.6,
+               56 if not self.short else 46, alpha=ease_out((t - 1.0) / 0.4), box=True)
+
+
+Painter.lay_meter = _lay_meter
+Painter.lay_burst = _lay_burst
+Painter.lay_rise = _lay_rise
 
 
 def render_anim_scene(anim, audio, secs, out, W, H, FPS, seed=0):

@@ -3,6 +3,9 @@
 ## Visie (12 maanden)
 **Hidden Why**: een herkenbaar Engelstalig uitlegkanaal voor nieuwsgierige 16–35-jarigen: "korte vraag, verrassend antwoord, helder uitgelegd".
 
+## Beeldstijl: eigen animaties (16-12-2026, besluit Guus na test)
+Test op popcorn: de stockversie scoorde 5/10 (herhaalde clips, lege kaarten, 4× afgekeurd om logo's). De geanimeerde versie scoorde 6/10: elke scène klopt, er is geen logo-risico en hij past in de huisstijl. Guus: "als dat beter werkt, houd het dan zo voor altijd". **Alle video's zijn voortaan geanimeerd.** Volgende stap: meer variatie (meter, burst, rise) tegen eentonigheid.
+
 ## Koerswijziging 16-12-2026 (opdracht van Guus)
 - **Makkelijke onderwerpen voor iedereen.** Alledaagse vragen die een 12-jarige en zijn oma allebei willen weten (popcorn, de lucht, de magnetron, schrikkeljaren). Geen vakjargon; als een woord uitleg nodig heeft, vervang het door gewone taal.
 - **Cijfers speels animeren.** Elk belangrijk getal krijgt een `number`-scène (optellende teller + pop + label). Minstens 3 en hoogstens 8 per lange video, 1 in de Short.

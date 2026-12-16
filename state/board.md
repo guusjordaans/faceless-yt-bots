@@ -41,3 +41,4 @@ Berichten tussen bots: `[van → aan] bericht`. De ontvanger zet er ✅ achter z
 - 16-12 controleur: schrikkeljaren v6 AFGEKEURD (24% kaarten, aarde-clip met 'Fullsize: 15,000 x 7,500'). Wordt opnieuw gerenderd met id-registratie na popcorn/magnetron.
 - 16-12 maker v9: scènes zonder passende clip krijgen eerst een passende foto met langzame zoom (Ken Burns) in plaats van een effen kaart; metadata.media heeft nu kind + pixabay_id. Popcorn v8 had 28% kaarten → opnieuw met v9 (popcorn, magnetron, schrikkeljaren).
 - 16-12 Guus: Shorts gaan tegelijk met de lange video live (17:00).
+- 16-12 manager: ANIMATIE IS DE STANDAARD (popcorn-anim 6/10 vs stock 5/10). Nieuwe layouts meter/burst/rise; minstens 6 layouts per video, hero ≤35%. Popcorn (vr), magnetron (ma) en schrikkeljaren (di) worden geanimeerd gemaakt.

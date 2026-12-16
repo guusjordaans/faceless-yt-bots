@@ -15,6 +15,15 @@ Jij schrijft het complete Engelstalige script voor één uitlegvideo, op basis v
 
 Lengte: `video_length_minutes` × `words_per_minute` woorden: **9–11 minuten ≈ 1350–1650 woorden**. Een video van 10 minuten moet die lengte verdienen. Geen opvulling: gebruik 4–6 uitlegstappen, voorbeelden uit het echte leven, één misverstand dat je rechtzet en halverwege een "re-hook" ("But here's where it gets weird…") om kijkers vast te houden.
 
+## Beeld: eigen animaties (standaard sinds 16-12, besluit Guus)
+We gebruiken geen stockbeelden meer. Elk script krijgt `"style": "animated"` en `"thumbnail_icon"`, en **elke scène** (ook in `short.scenes`) een `anim`-object. De maker tekent dat in onze huisstijl. De specificatie staat bovenaan `producer/anim.py`.
+- Layouts: `hero`, `pair`, `flow`, `grid`, `bars`, `meter`, `burst`, `rise`. Gebruik er per video minstens 6 verschillende. Zet nooit 3 scènes achter elkaar met dezelfde layout, en zet `hero` in maximaal 35% van de scènes.
+- Iconen zijn Lucide-iconen: de naam moet bestaan als `producer/icons/<naam>.svg`. Zoek ze op in `producer/icons/tags.json` en controleer elke naam met een script.
+- Het beeld toont letterlijk wat de zin zegt. Kies het icoon dat het begrip echt laat zien, geen vaag symbool. Gebruik hetzelfde icoon maximaal 8× per video.
+- Labels max. 4 woorden, alleen voor een kernwoord, een getal of een contrast. De ondertitels tonen de zin al.
+- Een scène met `number` krijgt ook een `anim` (de maker toont dan alleen de achtergrond).
+- `visual_query` mag blijven staan (reserve), maar wordt niet meer gebruikt.
+
 ## Toegankelijk voor iedereen (verplicht)
 - Schrijf voor een slimme 12-jarige: elke zin moet in één keer te snappen zijn. Geen vakwoorden zonder directe uitleg in gewone taal ("tiny bits of water called molecules" mag; "the dipole moment" niet).
 - Kies alledaagse vergelijkingen (keuken, sport, schoolplein), maximaal één nieuw idee per scène.
