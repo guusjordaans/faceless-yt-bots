@@ -15,40 +15,46 @@
       "created": "2026-12-15",
       "title": "Why Do You Get More Static Shocks in Winter?",
       "topic": "Why do you get more static shocks in winter? (humidity, not cold)",
-      "status": "queued",
+      "status": "rendered",
       "pillar": "everyday-mysteries",
       "scheduled_for": "2026-12-16",
       "notes": "Opnieuw maken met strengere beeldselectie (videocontrole 1: 25% beelden passten niet)",
       "has_short": true,
-      "rendered_at": "2026-12-15T22:55Z",
+      "rendered_at": "2026-12-16T01:06Z",
       "release_tag": "video-20261215-winter-static-shocks"
     },
     {
       "id": "20261215-mirrors-left-right",
       "title": "Why Mirrors Seem to Flip Left and Right, But Not Up and Down",
-      "status": "queued",
+      "status": "rendered",
       "scheduled_for": "2026-12-17",
       "pillar": "Everyday mysteries",
       "created": "2026-12-16",
-      "has_short": true
+      "has_short": true,
+      "rendered_at": "2026-12-16T00:35Z",
+      "release_tag": "video-20261215-mirrors-left-right"
     },
     {
       "id": "20261215-phone-battery-cold",
       "title": "Why Your Phone Dies in the Cold (The Battery Isn't Empty)",
-      "status": "queued",
+      "status": "rendered",
       "scheduled_for": "2026-12-21",
       "pillar": "Everyday mysteries",
       "created": "2026-12-16",
-      "has_short": true
+      "has_short": true,
+      "rendered_at": "2026-12-16T00:44Z",
+      "release_tag": "video-20261215-phone-battery-cold"
     },
     {
       "id": "20261215-why-ocean-salty",
       "title": "Why Is the Ocean Salty When Rivers Aren't?",
-      "status": "queued",
+      "status": "rendered",
       "scheduled_for": "2026-12-18",
       "pillar": "Everyday mysteries",
       "created": "2026-12-16",
-      "has_short": true
+      "has_short": true,
+      "rendered_at": "2026-12-16T00:57Z",
+      "release_tag": "video-20261215-why-ocean-salty"
     }
   ],
   "_format": "Elke video: {id, title, topic, status: queued|rendered|uploaded|failed, created, uploaded_at, youtube_url, notes}"
