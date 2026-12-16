@@ -14,7 +14,7 @@
     "food science"
   ],
   "thumbnail_text": "A TINY STEAM BOMB",
-  "thumbnail_query": "popcorn popping",
+  "thumbnail_query": "popcorn bowl",
   "scenes": [
     {
       "narration": "Every time you make popcorn, hundreds of tiny explosions go off in your kitchen. And you eat the pieces.",
@@ -444,5 +444,9 @@
         "visual_query": "popcorn closeup"
       }
     ]
-  }
+  },
+  "topic_queries": [
+    "popcorn",
+    "popcorn bowl"
+  ]
 }

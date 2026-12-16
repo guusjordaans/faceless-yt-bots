@@ -416,5 +416,10 @@
         "visual_query": "sunset sky"
       }
     ]
-  }
+  },
+  "topic_queries": [
+    "blue sky",
+    "sky clouds",
+    "sunset sky"
+  ]
 }

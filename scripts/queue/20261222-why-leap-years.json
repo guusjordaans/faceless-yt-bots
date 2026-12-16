@@ -433,5 +433,10 @@
         "visual_query": "sunrise over field"
       }
     ]
-  }
+  },
+  "topic_queries": [
+    "calendar",
+    "earth planet",
+    "sunrise"
+  ]
 }

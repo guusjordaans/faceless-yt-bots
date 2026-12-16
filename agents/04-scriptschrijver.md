@@ -58,6 +58,7 @@ Geef elke scène met een belangrijk getal een `number`-veld; de maker laat het g
 - 50–90 scènes; elke `narration` 1–3 zinnen (ca. 6–15 seconden). Korte scènes = vaker een nieuw beeld = betere kijkduur.
 - `visual_query`: 2–5 Engelse zoekwoorden voor een **stockvideo** die letterlijk laat zien wat er gezegd wordt (concreet en filmbaar: "finger touching doorknob", "feet walking on carpet", "ocean waves aerial"). Geen metaforen, sfeerwoorden of abstracte begrippen ("real culprit", "dream", "question mark") en geen merknamen. De maker gebruikt alleen beelden waarvan de tags een woord met je query delen; anders komt er een effen kaart. Wissel af; niet 5× dezelfde query.
 - `on_screen_text`: optioneel, max. 6 woorden, alleen bij kernbegrippen, getallen of stapnummers.
+- `topic_queries`: 1–3 korte zoektermen voor het onderwerp zelf ("popcorn", "microwave oven"). Vindt een scène geen passend beeld, dan pakt de maker een clip van het onderwerp in plaats van een effen kaart. Het hoofdwoord moet ook in `thumbnail_query` staan, zodat de thumbnail echt het onderwerp toont.
 - `thumbnail_text`: max. 4 woorden in de Hidden Why-stijl (`branding/BRAND.md`): de laatste woorden komen op het gele "onthul"-blok, dus zet daar het sterkste woord. Ook: groot en nieuwsgierig makend, en wat de video ook echt waarmaakt.
 - Titel: max. 70 tekens, geen hoofdletters-schreeuwen, geen beloftes die de video niet nakomt.
 - Vervang `{ai_disclosure}` door de tekst uit `config/channel.json`.

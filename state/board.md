@@ -29,3 +29,4 @@ Berichten tussen bots: `[van → aan] bericht`. De ontvanger zet er ✅ achter z
 - 16-12 controleur (schrikkeljaren): zet elk `number` in de scène die dat getal hardop zegt; gebruik de afgesproken bronwaarde, niet zelf afronden.
 - 16-12 controleur (magnetron): bij spreiding tussen bronnen de veilige ondergrens ('more than a hundred'); over metaal/bakjes alleen algemene FDA-regels, nooit 'dit is wel oké'.
 - 16-12 controleur (popcorn): check tussen welke twee momenten een gemeten tijd ligt; gewone woorden i.p.v. 'parch'/'archaeologist'.
+- 16-12 maker (na afkeur popcorn: 31% kaarten, verkeerde clips): onderwerp-pool als vangnet i.p.v. effen kaart, kaarten nu in huisstijl (ink + '?'), onderwerpwoord verplicht in clip- en thumbnailtags, extra blokwoorden (labels/merken/spuiten), Short-ondertitels wijken uit bij cijferanimatie.

@@ -24,8 +24,7 @@ PAD = 0.35  # seconds of silence after each scene
 PIXABAY_KEY = os.environ.get("PIXABAY_API_KEY", "").strip()
 CACHE = ROOT / ".cache"
 
-PALETTES = [("#0f2027", "#2c5364"), ("#1a1a2e", "#16213e"), ("#232526", "#414345"),
-            ("#141e30", "#243b55"), ("#0b3d3a", "#1f6f68"), ("#2b1d3a", "#4a2f63")]
+PALETTES = [("#0B0F17", "#161D2B"), ("#0B0F17", "#1B2436"), ("#10151F", "#161D2B")]  # Hidden Why ink/panel
 
 
 def run(cmd):
@@ -127,7 +126,8 @@ BLOCK = {"logo", "brand", "coca", "cola", "pepsi", "advertising", "advertisement
          "gun", "protest", "politic", "flag", "church", "religion", "bikini", "lingerie", "greenscreen",
          "chroma", "horror", "scary", "ghost", "halloween", "zombie", "creepy", "blood", "skull",
          "makita", "dewalt", "bosch", "spyder", "tesla", "chatgpt", "openai", "google", "facebook",
-         "instagram", "tiktok", "youtube", "amazon", "microsoft", "netflix"}
+         "instagram", "tiktok", "youtube", "amazon", "microsoft", "netflix", "gallo", "heinz", "nutella",
+         "kellogg", "label", "packaging", "product", "injector", "syringe", "needle"}
 BLOCK_PHRASES = ("green screen", "chroma key", "coca-cola", "logo")
 
 
@@ -147,7 +147,7 @@ def brightness(path):
     return sum(vals) / len(vals) if vals else 128.0
 
 
-def find_clip(query, min_secs, used, offline):
+def find_clip(query, min_secs, used, offline, must=frozenset()):
     """Return a local path to a stock video that really matches the query, or None.
 
     A clip only counts when its Pixabay tags share at least one meaningful word with the
@@ -179,6 +179,9 @@ def find_clip(query, min_secs, used, offline):
             if tags & BLOCK or any(b in v.get("tags", "").lower() for b in BLOCK_PHRASES):
                 continue
             overlap = len(want & tags)
+            need = must & want  # topic word in the query (e.g. "popcorn") must really be in the tags
+            if need and not need <= tags:
+                continue
             if overlap < min(len(want), 2):  # 1-2 word query: all words; longer: at least 2
                 continue
             score = (overlap, v.get("duration", 0) >= min_secs)
@@ -197,36 +200,46 @@ def find_clip(query, min_secs, used, offline):
             continue
         used.add(v["id"])
         return path
-    print(f"  no matching clip for '{query}' -> fallback card")
+    print(f"  no matching clip for '{query}' -> topic pool")
     return None
-    words = query.split()
-    tries = list(dict.fromkeys([query, " ".join(words[:2]), words[0]]))
-    for q in tries:
+
+
+def topic_pool(queries, used, offline, n=14):
+    """On-topic clips (tags must contain every word of a topic query) used when a scene's own
+    query finds nothing: a related shot of the subject beats a plain card (video check 16-12)."""
+    pool = []
+    if offline or not PIXABAY_KEY:
+        return pool
+    for q in queries:
+        want = _words(q)
         try:
-            data = _get("https://pixabay.com/api/videos/",
-                        {"q": q[:100], "video_type": "film", "safesearch": "true",
-                         "min_width": 1280, "per_page": 20})
+            data = _get("https://pixabay.com/api/videos/", {"q": q[:100], "video_type": "film",
+                        "safesearch": "true", "min_width": 1280, "per_page": 40})
         except Exception as e:
-            print(f"  Pixabay error for '{q}': {e}")
+            print(f"  Pixabay error for pool '{q}': {e}")
             continue
-        vids = [v for v in data.get("hits", []) if v["id"] not in used]
-        # prefer clips long enough, so they don't loop visibly
-        vids.sort(key=lambda v: v.get("duration", 0) < min_secs)
-        for v in vids:
-            # 'medium' is ~1920x1080 and always present; 'large' (4K) is too heavy
+        for v in data.get("hits", []):
             f = v.get("videos", {}).get("medium") or {}
-            if not f.get("url") or f.get("width", 0) <= f.get("height", 0):
+            tags = _words(v.get("tags", ""))
+            if v["id"] in used or not f.get("url") or f.get("width", 0) <= f.get("height", 0):
+                continue
+            if tags & BLOCK or any(b in v.get("tags", "").lower() for b in BLOCK_PHRASES) or not want <= tags:
                 continue
             try:
                 path = download(f["url"], ".mp4")
-                used.add(v["id"])
-                return path
-            except Exception as e:
-                print(f"  download failed: {e}")
-    return None
+            except Exception:
+                continue
+            if brightness(path) < 45:
+                continue
+            used.add(v["id"])
+            pool.append(path)
+            if len(pool) >= n:
+                return pool
+    print(f"  topic pool: {len(pool)} clips for {queries}")
+    return pool
 
 
-def find_photo(query, offline):
+def find_photo(query, offline, must=frozenset()):
     if offline or not PIXABAY_KEY:
         return None
     try:
@@ -236,6 +249,8 @@ def find_photo(query, offline):
         want = _words(query)
         for h in data.get("hits", []):
             tags = _words(h.get("tags", ""))
+            if must and not (must & want) <= tags:
+                continue
             if len(want & tags) >= min(len(want), 2) and not tags & BLOCK:
                 return download(h["largeImageURL"], ".jpg")
     except Exception as e:
@@ -244,18 +259,30 @@ def find_photo(query, offline):
 
 
 # ---------------------------------------------------------------- scenes
-def render_scene(i, clip, audio, secs, out):
+def render_scene(i, clip, audio, secs, out, offset=0.0):
     fade = f"fade=t=in:st=0:d=0.3,fade=t=out:st={max(0, secs - 0.3):.2f}:d=0.3"
     if clip:
-        vin = ["-stream_loop", "-1", "-i", str(clip)]
+        vin = ["-stream_loop", "-1", "-ss", f"{offset:.2f}", "-i", str(clip)]
         vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1,fps={FPS},"
               f"eq=brightness=-0.06:saturation=0.92,{fade},format=yuv420p")
     else:  # calm animated gradient fallback
         c0, c1 = PALETTES[i % len(PALETTES)]
         vin = ["-f", "lavfi", "-i", f"gradients=s={W}x{H}:c0={c0}:c1={c1}:speed=0.008:r={FPS}"]
         vf = f"setsar=1,{fade},format=yuv420p"
-    run(["ffmpeg", "-y", *vin, "-i", str(audio), "-t", f"{secs:.3f}",
-         "-map", "0:v", "-map", "1:a", "-vf", vf, "-af", f"apad=whole_dur={secs:.3f}",
+        logo = ROOT / "branding" / "watermerk_150.png"
+        if logo.exists():  # branded card: ink gradient + faint Hidden Why "?" badge
+            vin += ["-loop", "1", "-i", str(logo)]
+            vf = (f"[0:v]setsar=1[bg];[2:v]scale={int(min(W, H) * 0.28)}:-1,format=rgba,colorchannelmixer=aa=0.18[lg];"
+                  f"[bg][lg]overlay=(W-w)/2:(H-h)/2-{int(H * 0.06)}:shortest=1,{fade},format=yuv420p")
+    vin_audio = vin[:]
+    if clip is None and "-loop" in vin:  # audio must be input 1: reorder (bg, audio, logo)
+        bg, lg = vin[:4], vin[4:]
+        vin_audio = bg + ["-i", str(audio)] + lg
+        vf_flag = ["-filter_complex", vf + "[v]", "-map", "[v]", "-map", "1:a"]
+    else:
+        vin_audio = vin + ["-i", str(audio)]
+        vf_flag = ["-map", "0:v", "-map", "1:a", "-vf", vf]
+    run(["ffmpeg", "-y", *vin_audio, "-t", f"{secs:.3f}", *vf_flag, "-af", f"apad=whole_dur={secs:.3f}",
          "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-r", str(FPS),
          "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", str(out)])
 
@@ -314,7 +341,7 @@ def number_events(n, start, speech):
     pre, suf = n.get("prefix", ""), n.get("suffix", "")
     label = (n.get("label") or "").strip()
     cx = W // 2
-    cy = int(H * (0.44 if W > H else 0.40))
+    cy = int(H * (0.44 if W > H else 0.36))
     ly = cy + int(H * (0.15 if W > H else 0.09))
     t0 = start + 0.25
     t_end = start + max(3.2, min(5.0, speech + PAD - 0.2))
@@ -358,9 +385,11 @@ def build_ass(timeline, path):
         chunks = chunk_words(scene["narration"], 4 if H > W else 7)
         total_chars = sum(len(c) for c in chunks) or 1
         t = start
+        # in Shorts the captions sit mid-screen: move them down while a big number is shown
+        cpos = f"\\an5\\pos({W // 2},{int(H * 0.74)})" if scene.get("number") and H > W else ""
         for c in chunks:
             d = speech * len(c) / total_chars
-            lines.append(f"Dialogue: 4,{ts(t)},{ts(t + d)},Caption,,0,0,0,,{{\\fad(80,60)}}{esc(c)}")
+            lines.append(f"Dialogue: 4,{ts(t)},{ts(t + d)},Caption,,0,0,0,,{{{cpos}\\fad(80,60)}}{esc(c)}")
             t += d
         if scene.get("number"):
             lines.extend(number_events(scene["number"], start, speech))
@@ -443,18 +472,29 @@ def make(script, out_dir, offline=False):
         shutil.rmtree(work)
     work.mkdir(parents=True)
     used, timeline, parts, t = set(), [], [], 0.0
+    topic_scenes = 0  # scenes that got a generic on-topic clip from the pool
     fallbacks = 0  # scenes without a stock clip (gradient background); the video check looks at this
     random.seed(s["id"])
+    topics = s.get("topic_queries") or [s.get("thumbnail_query", s["title"]).split()[0]]
+    must = frozenset(w for q in topics for w in _words(q))
+    pool = topic_pool(topics, used, offline)
+    pool_i = 0
     for i, sc in enumerate(s["scenes"]):
         print(f"[{i + 1}/{len(s['scenes'])}] {sc['narration'][:60]}...")
         audio = work / f"a{i:03d}.mp3"
         make_voice(sc["narration"], audio, cfg, offline)
         speech = duration(audio)
         secs = speech + PAD
-        clip = find_clip(sc.get("visual_query", s["title"]), secs, used, offline)
+        clip = find_clip(sc.get("visual_query", s["title"]), secs, used, offline, must)
+        offset = 0.0
+        if clip is None and pool:
+            clip = pool[pool_i % len(pool)]
+            offset = (pool_i // len(pool)) * 4.0 % 8.0  # reuse starts later in the clip
+            pool_i += 1
+            topic_scenes += 1
         fallbacks += clip is None
         part = work / f"s{i:03d}.mp4"
-        render_scene(i, clip, audio, secs, part)
+        render_scene(i, clip, audio, secs, part, offset)
         secs = duration(part)
         timeline.append((t, speech, sc))
         parts.append(part)
@@ -471,7 +511,14 @@ def make(script, out_dir, offline=False):
          "-pix_fmt", "yuv420p",
          "-c:a", "copy", "-movflags", "+faststart", str(out / f"{name}.mp4")])
     if not is_short:
-        photo = find_photo(s.get("thumbnail_query", s["title"]), offline)
+        photo = find_photo(s.get("thumbnail_query", s["title"]), offline, must)
+        if photo is None and pool:
+            cand = work / "thumbsrc_pool.jpg"
+            try:
+                run(["ffmpeg", "-y", "-ss", "2", "-i", str(pool[0]), "-frames:v", "1", str(cand)])
+                photo = cand
+            except Exception:
+                pass
         if photo is None:  # use a real frame from the video instead of an empty background
             for frac in (0.3, 0.5, 0.15, 0.7):
                 cand = work / f"thumbsrc_{int(frac * 100)}.jpg"
@@ -491,7 +538,7 @@ def make(script, out_dir, offline=False):
         desc = "#Shorts\n" + desc
     meta = {"id": s["id"], "format": "short" if is_short else "long", "title": s["title"][:100],
             "description": desc[:4900], "tags": s.get("tags", [])[:15], "duration_seconds": round(t, 1),
-            "scenes": len(s["scenes"]), "fallback_scenes": fallbacks}
+            "scenes": len(s["scenes"]), "fallback_scenes": fallbacks, "topic_pool_scenes": topic_scenes}
     if is_short and t > 60:
         print(f"WARNING: short is {t:.0f}s (target 30s)")
     meta_name = "short_metadata.json" if is_short else "metadata.json"

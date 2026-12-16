@@ -397,5 +397,9 @@
         "on_screen_text": "Full video"
       }
     ]
-  }
+  },
+  "topic_queries": [
+    "microwave",
+    "microwave oven"
+  ]
 }
