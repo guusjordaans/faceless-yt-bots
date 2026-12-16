@@ -129,10 +129,13 @@ BLOCK = {"logo", "brand", "coca", "cola", "pepsi", "advertising", "advertisement
          "instagram", "tiktok", "youtube", "amazon", "microsoft", "netflix", "gallo", "heinz", "nutella",
          "kellogg", "label", "packaging", "product", "injector", "syringe", "needle", "jar", "meat",
          "schnitzel", "steak", "poster", "fly", "insect", "bug", "spider", "tornado", "storm", "hurricane",
-         "disaster", "fire", "smoke", "explosion"}
+         "disaster", "fire", "smoke", "explosion", "christmas", "xmas", "santa", "jesus", "christ", "religion",
+         "religious", "church", "bible", "god", "valentine", "valentines", "illustration", "generated", "render",
+         "cartoon", "lettering", "typography", "font", "logo", "brand", "advertisement", "2020", "2021", "2022",
+         "2023", "2024", "2025", "2026", "beko", "taurus", "samsung", "lg", "whirlpool", "bosch", "philips"}
 BODY = {"eye", "hand", "finger", "face", "skin", "ear", "nose", "mouth", "head", "arm", "leg", "foot", "feet"}
 PERSON = {"human", "person", "woman", "man", "girl", "boy", "people", "child", "kid"}
-BLOCK_PHRASES = ("green screen", "chroma key", "coca-cola", "logo")
+BLOCK_PHRASES = ("green screen", "chroma key", "coca-cola", "logo", "new year", "happy new", "ai generated", "ai-generated")
 
 
 def brightness(path):
@@ -157,11 +160,12 @@ def has_text(path):
     if not shutil.which("tesseract"):
         return False
     hits = 0
-    for ss in ("0.8", "2.5", "4.5"):
+    still = str(path).lower().endswith((".jpg", ".jpeg", ".png"))
+    for ss in (("0",) if still else ("0.5", "1.8", "3.2", "4.6", "6.5")):
         img = Path(str(path) + f".ocr{ss}.png")
         try:
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", ss, "-i", str(path), "-frames:v", "1",
-                            "-vf", "scale=1280:-1", str(img)], capture_output=True, timeout=30)
+            subprocess.run(["ffmpeg", "-v", "error", "-y", *([] if still else ["-ss", ss]), "-i", str(path), "-frames:v", "1",
+                            "-vf", "scale=1920:-1", str(img)], capture_output=True, timeout=30)
             if not img.exists():
                 continue
             out = subprocess.run(["tesseract", str(img), "-", "--psm", "11"], capture_output=True,
@@ -292,8 +296,14 @@ def find_photo(query, offline, must=frozenset()):
             tags = _words(h.get("tags", ""))
             if must and not (must & want) <= tags:
                 continue
+            if any(b in h.get("tags", "").lower() for b in BLOCK_PHRASES):
+                continue
             if len(want & tags) >= min(len(want), 2) and not tags & BLOCK:
-                return download(h["largeImageURL"], ".jpg")
+                path = download(h["largeImageURL"], ".jpg")
+                if has_text(path):  # "beko" on the oven, "14 FEBRUARY" blocks
+                    print("  text/logo in thumbnail photo, skipped")
+                    continue
+                return path
     except Exception as e:
         print(f"  Pixabay photo error: {e}")
     return None
@@ -529,7 +539,7 @@ def make(script, out_dir, offline=False):
         secs = speech + PAD
         clip = find_clip(sc.get("visual_query", s["title"]), secs, used, offline, must)
         offset = 0.0
-        if clip is None and pool and pool_i < (2 if len(pool) >= 20 else 3 if len(pool) >= 12 else 4) * len(pool) and not (prev_pool and len(pool) == 1):
+        if clip is None and pool and pool_i < (2 if len(pool) >= 12 else 3) * len(pool) and not (prev_pool and len(pool) == 1):
             # each pool clip max 2x per video, never the same one twice in a row
             clip = pool[pool_i % len(pool)]
             offset = (0.0, 5.0, 10.0, 2.5)[(pool_i // len(pool)) % 4]  # second use starts later in the clip

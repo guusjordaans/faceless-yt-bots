@@ -14,7 +14,7 @@
     "how things work"
   ],
   "thumbnail_text": "2100 GETS SKIPPED",
-  "thumbnail_query": "calendar february",
+  "thumbnail_query": "calendar page",
   "scenes": [
     {
       "narration": "Every four years, February gets one extra day. Nobody asks for it. It just shows up, like a cousin who never calls ahead.",
@@ -436,7 +436,7 @@
   },
   "topic_queries": [
     "calendar",
-    "earth planet",
-    "sunrise"
+    "planet earth",
+    "earth orbit"
   ]
 }
