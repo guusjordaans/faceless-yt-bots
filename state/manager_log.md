@@ -14,3 +14,4 @@ De managerbot schrijft hier elke run een korte notitie: wat hij besloot, welke b
   TODO related video https://youtube.com/shorts/WrGN0ro84EM → https://youtu.be/V2ojYL0BRbk (na verificatie en na 17:00 op 17-12)
 - 2026-12-16 19:30 [uploader] Op verzoek van Guus de beschrijving van https://youtu.be/V2ojYL0BRbk vervangen door een korte tekst ("Today you'll find out … Thanks for watching!"), zonder bronnen en zonder AI-vermelding.
 - 2026-12-16 19:50 [uploader] Op verzoek van Guus de AI-zin uit de kanaalbeschrijving gehaald (Studio + branding/BRAND.md). Op de openbare Over-pagina kan de oude tekst nog even zichtbaar zijn door caching.
+- 2026-12-16 19:25 [uploader] Short "Why Isn't the Sky Purple?" (https://youtube.com/shorts/WrGN0ro84EM) verzet van 17:30 naar do 17-12 17:00 (GMT+1), tegelijk met https://youtu.be/V2ojYL0BRbk, volgens besluit Guus 16-12. Geen nieuwe video's in pending; TODO gerelateerde video blijft staan tot na 17:00 op 17-12 (en kanaalverificatie).
