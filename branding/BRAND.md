@@ -43,8 +43,6 @@ Kalm, helder en een beetje droog-grappig. Begint met de vraag, nooit met "Hey gu
 **Beschrijving:**
 > Why do planes fly in curves? Why is the sky blue but sunsets red? Why does your phone battery die faster in the cold?
 >
-> Hidden Why finds the hidden answers behind everyday things and explains them clearly, in about ten minutes. New explainers Monday to Friday, plus a 30-second Short every day.
->
-> Made with the help of AI tools (script assistance and synthetic voice). Every fact is checked against the sources listed in each video's description.
+> Hidden Why finds the hidden answers behind everyday things and explains them clearly, in about ten minutes. New explainers and a 30-second Short every weekday.
 
 **Keywords:** explained, how things work, why, science explained, everyday science, curiosity, explainer, facts

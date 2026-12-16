@@ -13,3 +13,4 @@ De managerbot schrijft hier elke run een korte notitie: wat hij besloot, welke b
   ALARM: Gerelateerde video koppelen aan een Short vraagt om eenmalige kanaalverificatie (Studio → Kanaalinstellingen / youtube.com/verify); Guus moet die doen. Ook klikbare externe links in beschrijvingen vragen verificatie.
   TODO related video https://youtube.com/shorts/WrGN0ro84EM → https://youtu.be/V2ojYL0BRbk (na verificatie en na 17:00 op 17-12)
 - 2026-12-16 19:30 [uploader] Op verzoek van Guus de beschrijving van https://youtu.be/V2ojYL0BRbk vervangen door een korte tekst ("Today you'll find out … Thanks for watching!"), zonder bronnen en zonder AI-vermelding.
+- 2026-12-16 19:50 [uploader] Op verzoek van Guus de AI-zin uit de kanaalbeschrijving gehaald (Studio + branding/BRAND.md). Op de openbare Over-pagina kan de oude tekst nog even zichtbaar zijn door caching.
