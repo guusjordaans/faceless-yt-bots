@@ -7,3 +7,5 @@ De managerbot schrijft hier elke run een korte notitie: wat hij besloot, welke b
   Schema: wo ⚠️ queued | do ❌ leeg | vr ❌ leeg | ma ❌ leeg | di ❌ leeg
 - 2026-12-16 01:15 [manager + team-agents] Scripts do 17 (spiegels) en ma 21 (batterij) geschreven, door de controleur goedgekeurd en in de queue. Vr 18 (oceaan) ligt bij de controleur. Videocontrole van wo 16 loopt.
   Schema: wo ⏳ rendered | do ✅ queued | vr ⏳ script in controle | ma ✅ queued | di ❌ leeg
+- 2026-12-16 02:50 [manager + team-agents] Launchbuffer staat: wo 16 (statische schokken), do 17 (spiegels) en vr 18 (oceaan) zijn gemaakt en goedgekeurd (video_approved). Ma 21 (batterij) wordt opnieuw gemaakt (logo's); videocontrole bij de teamdag van 14:13. Inplannen op YouTube gebeurt bij de eerste uploadrun waarin de laptop aan staat (09:47/13:47).
+  Schema: wo ✅ | do ✅ | vr ✅ | ma ⏳ rendered-opnieuw | di ❌ leeg
