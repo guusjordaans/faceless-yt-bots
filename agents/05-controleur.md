@@ -45,7 +45,9 @@ FEEDBACK:
    - Geluid aanwezig: `mean_volume` tussen −30 en −14 dB (volumedetect), geen stille stukken langer dan 2 s (`silencedetect=n=-45dB:d=2`).
    - `fallback_scenes` in `metadata.json` is maximaal 20% van `scenes` (tijdelijk door de manager verhoogd van 15%; streefwaarde < 10%). Meer → afkeuren met "te weinig stockbeelden": de `visual_query`'s moeten concreter. Een huisstijlkaart is beter dan een verkeerd beeld.
 3. **Visueel:** haal 8 frames verspreid over de lange video, 3 uit de Short en de thumbnail op, en bekijk ze zelf (Read):
-   - Passen de beelden bij het onderwerp? Geen watermerken van anderen, logo's van merken in beeld, herkenbare personen in een vreemde context of ongepaste beelden.
+   - Passen de beelden bij het onderwerp? Geen watermerken van anderen, herkenbare personen in een vreemde context of ongepaste beelden.
+   - **Logo's (besluit manager 16-12):** afkeuren bij een logo of merknaam die opvalt: groot, scherp, midden in beeld, het onderwerp van het shot, of tekst die je meteen leest (verpakking, fles, reclame, bord, ondertitel in een andere taal). Een klein, bijkomstig merkje op een apparaat (bijv. een paar letters op een ovendeur) dat je pas ziet als je inzoomt, is **geen** afkeurgrond; noteer het als zwak punt.
+   - **Blokkeerlijst:** keur je af om een bepaalde clip of foto, zoek dan in `metadata.json` → `media` (scene, start, end, pixabay_video_id) welke clip op dat tijdstip speelde, of neem `thumbnail_pixabay_photo_id` voor de thumbnail. Zet die id's in `config/blocked_media.json` (`clips` of `photos`), commit en push. De maker gebruikt ze daarna nooit meer.
    - Is de ondertiteling leesbaar en valt die niet buiten beeld?
    - Is de thumbnail scherp, volgens de huisstijl (`branding/BRAND.md`), en klopt hij met de titel?
 4. **Metadata:** titel ≤ 100 tekens, AI-melding en bronnen in de beschrijving, Short-titel bevat #Shorts.

@@ -165,6 +165,19 @@ def _ocr_lang():
 OCR_LANG = _ocr_lang() if shutil.which("tesseract") else "eng"
 
 
+def _blocked():
+    """Pixabay clip/photo ids the video check rejected (logos it saw that OCR missed)."""
+    try:
+        b = json.loads((ROOT / "config" / "blocked_media.json").read_text())
+        return {int(x) for x in b.get("clips", []) + b.get("photos", [])}
+    except Exception:
+        return set()
+
+
+BLOCKED_IDS = _blocked()
+MEDIA_ID = {}  # local path -> Pixabay id, so metadata can say which clip played where
+
+
 def has_text(path):
     """True when OCR finds real words in a clip (brand logos, labels, signs, foreign captions).
     Lesson from the popcorn video check: tags don't reveal a Nutella jar or a cinema logo."""
@@ -221,7 +234,7 @@ def find_clip(query, min_secs, used, offline, must=frozenset()):
             print(f"  Pixabay error for '{q}': {e}")
             continue
         for v in data.get("hits", []):
-            if v["id"] in used:
+            if v["id"] in used or v["id"] in BLOCKED_IDS:
                 continue
             f = v.get("videos", {}).get("medium") or {}
             if not f.get("url") or f.get("width", 0) <= f.get("height", 0):
@@ -255,6 +268,7 @@ def find_clip(query, min_secs, used, offline, must=frozenset()):
             print(f"  text/logo in clip {v['id']}, skipped")
             continue
         used.add(v["id"])
+        MEDIA_ID[str(path)] = v["id"]
         return path
     print(f"  no matching clip for '{query}' -> topic pool")
     return None
@@ -277,7 +291,7 @@ def topic_pool(queries, used, offline, n=30):
         for v in data.get("hits", []):
             f = v.get("videos", {}).get("medium") or {}
             tags = _words(v.get("tags", ""))
-            if v["id"] in used or not f.get("url") or f.get("width", 0) <= f.get("height", 0):
+            if v["id"] in used or v["id"] in BLOCKED_IDS or not f.get("url") or f.get("width", 0) <= f.get("height", 0):
                 continue
             if tags & BLOCK or any(b in v.get("tags", "").lower() for b in BLOCK_PHRASES) or not want <= tags:
                 continue
@@ -288,6 +302,7 @@ def topic_pool(queries, used, offline, n=30):
             if brightness(path) < 45 or has_text(path):
                 continue
             used.add(v["id"])
+            MEDIA_ID[str(path)] = v["id"]
             pool.append(path)
             if len(pool) >= n:
                 return pool
@@ -304,6 +319,8 @@ def find_photo(query, offline, must=frozenset()):
                      "safesearch": "true", "min_width": 1280, "per_page": 20})
         want = _words(query)
         for h in data.get("hits", []):
+            if h.get("id") in BLOCKED_IDS:
+                continue
             tags = _words(h.get("tags", ""))
             if must and not (must & want) <= tags:
                 continue
@@ -314,6 +331,7 @@ def find_photo(query, offline, must=frozenset()):
                 if has_text(path):  # "beko" on the oven, "14 FEBRUARY" blocks
                     print("  text/logo in thumbnail photo, skipped")
                     continue
+                MEDIA_ID[str(path)] = h.get("id")
                 return path
     except Exception as e:
         print(f"  Pixabay photo error: {e}")
@@ -534,6 +552,7 @@ def make(script, out_dir, offline=False):
         shutil.rmtree(work)
     work.mkdir(parents=True)
     used, timeline, parts, t = set(), [], [], 0.0
+    media = []
     topic_scenes = 0  # scenes that got a generic on-topic clip from the pool
     fallbacks = 0  # scenes without a stock clip (gradient background); the video check looks at this
     random.seed(s["id"])
@@ -562,6 +581,9 @@ def make(script, out_dir, offline=False):
         render_scene(i, clip, audio, secs, part, offset)
         secs = duration(part)
         timeline.append((t, speech, sc))
+        media.append({"scene": i + 1, "start": round(t, 1), "end": round(t + secs, 1),
+                      "pixabay_video_id": MEDIA_ID.get(str(clip)) if clip else None,
+                      "kind": "pool" if clip is not None and clip in pool else ("clip" if clip else "card")})
         parts.append(part)
         t += secs
     concat = work / "list.txt"
@@ -594,6 +616,7 @@ def make(script, out_dir, offline=False):
                 except Exception:
                     continue
         make_thumbnail(s.get("thumbnail_text", s["title"]), photo, out / "thumbnail.jpg")
+        thumb_id = MEDIA_ID.get(str(photo))
     desc = s["description"].replace("{ai_disclosure}", cfg.get("ai_disclosure", ""))
     if "pixabay" not in desc.lower():
         desc += "\n\nStock footage and images: Pixabay (pixabay.com)"
@@ -603,7 +626,10 @@ def make(script, out_dir, offline=False):
         desc = "#Shorts\n" + desc
     meta = {"id": s["id"], "format": "short" if is_short else "long", "title": s["title"][:100],
             "description": desc[:4900], "tags": s.get("tags", [])[:15], "duration_seconds": round(t, 1),
-            "scenes": len(s["scenes"]), "fallback_scenes": fallbacks, "topic_pool_scenes": topic_scenes}
+            "scenes": len(s["scenes"]), "fallback_scenes": fallbacks, "topic_pool_scenes": topic_scenes,
+            "media": media}
+    if not is_short:
+        meta["thumbnail_pixabay_photo_id"] = thumb_id
     if is_short and t > 60:
         print(f"WARNING: short is {t:.0f}s (target 30s)")
     meta_name = "short_metadata.json" if is_short else "metadata.json"
