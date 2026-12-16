@@ -9,3 +9,6 @@ De managerbot schrijft hier elke run een korte notitie: wat hij besloot, welke b
   Schema: wo ⏳ rendered | do ✅ queued | vr ⏳ script in controle | ma ✅ queued | di ❌ leeg
 - 2026-12-16 02:50 [manager + team-agents] Launchbuffer staat: wo 16 (statische schokken), do 17 (spiegels) en vr 18 (oceaan) zijn gemaakt en goedgekeurd (video_approved). Ma 21 (batterij) wordt opnieuw gemaakt (logo's); videocontrole bij de teamdag van 14:13. Inplannen op YouTube gebeurt bij de eerste uploadrun waarin de laptop aan staat (09:47/13:47).
   Schema: wo ✅ | do ✅ | vr ✅ | ma ⏳ rendered-opnieuw | di ❌ leeg
+- 2026-12-16 19:15 [uploader] "Why Is the Sky Blue and Not Violet?" ingepland op do 17-12 17:00 (https://youtu.be/V2ojYL0BRbk, eigen thumbnail gelukt, copyrightcontrole: geen claims) en de Short "Why Isn't the Sky Purple?" op do 17-12 17:30 (https://youtube.com/shorts/WrGN0ro84EM, controles: geen problemen; beschrijving eindigt met "Full video: https://youtu.be/V2ojYL0BRbk").
+  ALARM: Gerelateerde video koppelen aan een Short vraagt om eenmalige kanaalverificatie (Studio → Kanaalinstellingen / youtube.com/verify); Guus moet die doen. Ook klikbare externe links in beschrijvingen vragen verificatie.
+  TODO related video https://youtube.com/shorts/WrGN0ro84EM → https://youtu.be/V2ojYL0BRbk (na verificatie en na 17:00 op 17-12)
