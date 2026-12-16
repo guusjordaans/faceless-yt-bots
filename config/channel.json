@@ -13,13 +13,13 @@
   "words_per_minute": 150,
   "uploads_per_week": 7,
   "upload_days": [
-    "mon",
-    "tue",
-    "wed",
-    "thu",
-    "fri",
-    "sat",
-    "sun"
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday",
+    "saturday",
+    "sunday"
   ],
   "upload_time_local": "17:00",
   "timezone": "Europe/Amsterdam",

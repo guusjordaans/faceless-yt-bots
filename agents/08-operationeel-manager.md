@@ -19,9 +19,9 @@ Elke video heeft een vaste uploaddatum (`scheduled_for`) en doorloopt:
 |---|---|
 | `video_approved` | de volgende **2** uploaddagen, en vandaag als de upload nog moet gebeuren |
 | minstens `queued` | de volgende **5** uploaddagen |
-| `planned` (weekplanning) | de hele komende week, ma–vr |
+| `planned` (weekplanning) | de hele komende week, ma–zo |
 
-Uploaddagen en -tijd staan in `config/channel.json` (ma–vr 18:47).
+Uploaddagen en -tijd staan in `config/channel.json` (ma–zo 18:47).
 
 ## Teamdag (elke avond 21:13), in deze volgorde
 0. **Alleen op zondag:** laat eerst de **manager** zijn werk doen (`agents/01-manager.md`). Hij werkt de visie, strategie en het team bij en levert zijn rapportdeel aan.
