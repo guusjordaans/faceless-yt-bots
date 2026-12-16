@@ -63,7 +63,7 @@ def main():
     sh("git", "init", "-q", "-b", BRANCH, cwd=work)
     sh("git", "add", "-A", cwd=work)
     sh("git", "-c", "user.name=maker-bot", "-c", "user.email=maker-bot@users.noreply.github.com",
-       "commit", "-qm", f"Pending uploads: {', '.join(index) or 'none'}", cwd=work)
+       "commit", "-qm", f"Pending uploads: {', '.join(i['id'] for i in index) or 'none'}", cwd=work)
     sh("git", "push", "-f", f"https://x-access-token:{token}@github.com/{repo}.git", f"{BRANCH}:{BRANCH}",
        cwd=work)
     print("Pending uploads:", index)
