@@ -56,7 +56,8 @@ def main():
             meta = make(s, out)
             files = [out / "video.mp4", out / "thumbnail.jpg", out / "metadata.json"]
             if s.get("short"):  # the 30-second vertical Short that goes with this video
-                short = {"id": vid, "format": "short", **s["short"]}
+                short = {"id": vid, "format": "short", "topic_queries": s.get("topic_queries"),
+                         "thumbnail_query": s.get("thumbnail_query", ""), **s["short"]}
                 make(short, out)
                 files += [out / "short.mp4", out / "short_metadata.json"]
             tag = f"video-{vid}"

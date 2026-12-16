@@ -127,7 +127,8 @@ BLOCK = {"logo", "brand", "coca", "cola", "pepsi", "advertising", "advertisement
          "chroma", "horror", "scary", "ghost", "halloween", "zombie", "creepy", "blood", "skull",
          "makita", "dewalt", "bosch", "spyder", "tesla", "chatgpt", "openai", "google", "facebook",
          "instagram", "tiktok", "youtube", "amazon", "microsoft", "netflix", "gallo", "heinz", "nutella",
-         "kellogg", "label", "packaging", "product", "injector", "syringe", "needle"}
+         "kellogg", "label", "packaging", "product", "injector", "syringe", "needle", "cinema", "movie",
+         "theater", "theatre", "film", "jar", "meat", "schnitzel", "steak", "text", "sign", "poster"}
 BLOCK_PHRASES = ("green screen", "chroma key", "coca-cola", "logo")
 
 
@@ -145,6 +146,30 @@ def brightness(path):
         except Exception:
             pass
     return sum(vals) / len(vals) if vals else 128.0
+
+
+def has_text(path):
+    """True when OCR finds real words in a clip (brand logos, labels, signs, foreign captions).
+    Lesson from the popcorn video check: tags don't reveal a Nutella jar or a cinema logo."""
+    if not shutil.which("tesseract"):
+        return False
+    hits = 0
+    for ss in ("0.8", "2.5", "4.5"):
+        img = Path(str(path) + f".ocr{ss}.png")
+        try:
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", ss, "-i", str(path), "-frames:v", "1",
+                            "-vf", "scale=1280:-1", str(img)], capture_output=True, timeout=30)
+            if not img.exists():
+                continue
+            out = subprocess.run(["tesseract", str(img), "-", "--psm", "11"], capture_output=True,
+                                 text=True, timeout=30).stdout
+            words = [w for w in re.findall(r"[A-Za-zЀ-ӿ]{3,}", out) if not w.isupper() or len(w) > 3]
+            hits = max(hits, len(words))
+        except Exception:
+            pass
+        finally:
+            img.unlink(missing_ok=True)
+    return hits >= 2
 
 
 def find_clip(query, min_secs, used, offline, must=frozenset()):
@@ -198,13 +223,16 @@ def find_clip(query, min_secs, used, offline, must=frozenset()):
         if brightness(path) < 45:
             print(f"  too dark, skipped clip {v['id']} for '{query}'")
             continue
+        if has_text(path):
+            print(f"  text/logo in clip {v['id']}, skipped")
+            continue
         used.add(v["id"])
         return path
     print(f"  no matching clip for '{query}' -> topic pool")
     return None
 
 
-def topic_pool(queries, used, offline, n=14):
+def topic_pool(queries, used, offline, n=24):
     """On-topic clips (tags must contain every word of a topic query) used when a scene's own
     query finds nothing: a related shot of the subject beats a plain card (video check 16-12)."""
     pool = []
@@ -229,7 +257,7 @@ def topic_pool(queries, used, offline, n=14):
                 path = download(f["url"], ".mp4")
             except Exception:
                 continue
-            if brightness(path) < 45:
+            if brightness(path) < 45 or has_text(path):
                 continue
             used.add(v["id"])
             pool.append(path)
@@ -479,6 +507,7 @@ def make(script, out_dir, offline=False):
     must = frozenset(w for q in topics for w in _words(q))
     pool = topic_pool(topics, used, offline)
     pool_i = 0
+    prev_pool = False
     for i, sc in enumerate(s["scenes"]):
         print(f"[{i + 1}/{len(s['scenes'])}] {sc['narration'][:60]}...")
         audio = work / f"a{i:03d}.mp3"
@@ -487,11 +516,13 @@ def make(script, out_dir, offline=False):
         secs = speech + PAD
         clip = find_clip(sc.get("visual_query", s["title"]), secs, used, offline, must)
         offset = 0.0
-        if clip is None and pool:
+        if clip is None and pool and pool_i < 2 * len(pool) and not (prev_pool and len(pool) == 1):
+            # each pool clip max 2x per video, never the same one twice in a row
             clip = pool[pool_i % len(pool)]
-            offset = (pool_i // len(pool)) * 4.0 % 8.0  # reuse starts later in the clip
+            offset = 5.0 if pool_i >= len(pool) else 0.0  # second use starts later in the clip
             pool_i += 1
             topic_scenes += 1
+        prev_pool = clip is not None and clip in pool
         fallbacks += clip is None
         part = work / f"s{i:03d}.mp4"
         render_scene(i, clip, audio, secs, part, offset)
