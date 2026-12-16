@@ -288,11 +288,54 @@ def esc(s):
 
 STYLES_LONG = (
     "Style: Caption,Inter,66,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,5,2,2,160,160,95,1\n"
-    "        Style: Title,Inter,78,&H003FD2FF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,1,0,3,18,0,8,160,160,80,1")
+    "        Style: Title,Inter,78,&H003FD2FF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,1,0,3,18,0,8,160,160,80,1\n"
+    "        Style: Num,Inter,210,&H003FD2FF,&H00FFFFFF,&H00170F0B,&H00000000,1,0,0,0,100,100,-2,0,1,8,0,5,40,40,0,1\n"
+    "        Style: NumLabel,Inter,66,&H00FAF7F5,&H00FFFFFF,&H00170F0B,&H00000000,1,0,0,0,100,100,1,0,1,5,0,5,80,80,0,1\n"
+    "        Style: Dim,Inter,10,&H00170F0B,&H00170F0B,&H00170F0B,&H00170F0B,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1")
 # Shorts: big centred captions (TikTok style), title higher up, clear of YouTube's own UI
 STYLES_SHORT = (
     "Style: Caption,Inter,92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,7,3,5,90,90,0,1\n"
-    "        Style: Title,Inter,82,&H003FD2FF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,1,0,3,20,0,8,90,90,300,1")
+    "        Style: Title,Inter,82,&H003FD2FF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,1,0,3,20,0,8,90,90,300,1\n"
+    "        Style: Num,Inter,170,&H003FD2FF,&H00FFFFFF,&H00170F0B,&H00000000,1,0,0,0,100,100,-2,0,1,8,0,5,30,30,0,1\n"
+    "        Style: NumLabel,Inter,70,&H00FAF7F5,&H00FFFFFF,&H00170F0B,&H00000000,1,0,0,0,100,100,1,0,1,6,0,5,60,60,0,1\n"
+    "        Style: Dim,Inter,10,&H00170F0B,&H00170F0B,&H00170F0B,&H00170F0B,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1")
+
+
+def fmt_number(v, decimals):
+    return f"{v:,.{decimals}f}"
+
+
+def number_events(n, start, speech):
+    """Playful animated number: the screen dims, the number counts up with an ease-out, pops
+    with a little bounce, and a label slides in underneath. Scene field:
+    "number": {"value": 2.45, "decimals": 2, "prefix": "", "suffix": " billion", "label": "times per second"}"""
+    value = float(n.get("value", 0))
+    dec = int(n.get("decimals", 0 if float(value).is_integer() else 1))
+    pre, suf = n.get("prefix", ""), n.get("suffix", "")
+    label = (n.get("label") or "").strip()
+    cx = W // 2
+    cy = int(H * (0.44 if W > H else 0.40))
+    ly = cy + int(H * (0.15 if W > H else 0.09))
+    t0 = start + 0.25
+    t_end = start + max(3.2, min(5.0, speech + PAD - 0.2))
+    count = 1.1  # seconds of counting
+    ev = [f"Dialogue: 2,{ts(t0 - 0.1)},{ts(t_end)},Dim,,0,0,0,,{{\\an7\\pos(0,0)\\p1\\1a&H50&\\fad(200,250)}}"
+          f"m 0 0 l {W} 0 {W} {H} 0 {H}{{\\p0}}"]
+    steps = 22
+    for i in range(steps):
+        a = t0 + count * i / steps
+        b = t0 + count * (i + 1) / steps
+        frac = 1 - (1 - (i + 1) / steps) ** 3  # ease-out cubic
+        scale = 70 + 30 * frac
+        ev.append(f"Dialogue: 3,{ts(a)},{ts(b)},Num,,0,0,0,,{{\\an5\\pos({cx},{cy})\\fscx{scale:.0f}\\fscy{scale:.0f}}}"
+                  f"{esc(pre + fmt_number(value * frac, dec) + suf)}")
+    final = esc(pre + fmt_number(value, dec) + suf)
+    ev.append(f"Dialogue: 3,{ts(t0 + count)},{ts(t_end)},Num,,0,0,0,,{{\\an5\\pos({cx},{cy})\\fad(0,250)"
+              f"\\t(0,110,\\fscx118\\fscy118)\\t(110,260,\\fscx100\\fscy100)}}{final}")
+    if label:
+        ev.append(f"Dialogue: 3,{ts(t0 + count * 0.6)},{ts(t_end)},NumLabel,,0,0,0,,"
+                  f"{{\\an5\\move({cx},{ly + 40},{cx},{ly},0,300)\\fad(250,250)}}{esc(label.upper())}")
+    return ev
 
 
 def build_ass(timeline, path):
@@ -317,8 +360,11 @@ def build_ass(timeline, path):
         t = start
         for c in chunks:
             d = speech * len(c) / total_chars
-            lines.append(f"Dialogue: 0,{ts(t)},{ts(t + d)},Caption,,0,0,0,,{{\\fad(80,60)}}{esc(c)}")
+            lines.append(f"Dialogue: 4,{ts(t)},{ts(t + d)},Caption,,0,0,0,,{{\\fad(80,60)}}{esc(c)}")
             t += d
+        if scene.get("number"):
+            lines.extend(number_events(scene["number"], start, speech))
+            continue
         ost = (scene.get("on_screen_text") or "").strip()
         if ost:
             end = start + min(4.0, speech + PAD)
