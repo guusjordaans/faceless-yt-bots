@@ -42,7 +42,7 @@ FEEDBACK:
 2. **Technisch** (met ffprobe/ffmpeg):
    - Lange video 9–11 min, 1920×1080; Short 25–40 s, 1080×1920.
    - Geluid aanwezig: `mean_volume` tussen −30 en −14 dB (volumedetect), geen stille stukken langer dan 2 s (`silencedetect=n=-45dB:d=2`).
-   - `fallback_scenes` in `metadata.json` is maximaal 15% van `scenes`. Meer → afkeuren met "te weinig stockbeelden": de `visual_query`'s moeten concreter.
+   - `fallback_scenes` in `metadata.json` is maximaal 20% van `scenes` (tijdelijk door de manager verhoogd van 15%; streefwaarde < 10%). Meer → afkeuren met "te weinig stockbeelden": de `visual_query`'s moeten concreter. Een huisstijlkaart is beter dan een verkeerd beeld.
 3. **Visueel:** haal 8 frames verspreid over de lange video, 3 uit de Short en de thumbnail op, en bekijk ze zelf (Read):
    - Passen de beelden bij het onderwerp? Geen watermerken van anderen, logo's van merken in beeld, herkenbare personen in een vreemde context of ongepaste beelden.
    - Is de ondertiteling leesbaar en valt die niet buiten beeld?
