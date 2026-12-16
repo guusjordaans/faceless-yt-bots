@@ -18,6 +18,9 @@ import sys
 import textwrap
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).parent))
+from anim import render_anim_scene, still as anim_still  # noqa: E402
+
 def short_description(text, is_short=False):
     """Besluit Guus 16-12: korte beschrijving, geen bronnen, geen AI-melding, eindigt met 'Thanks for watching!'."""
     text = text.replace("{ai_disclosure}", "")
@@ -493,7 +496,11 @@ def build_ass(timeline, path):
         total_chars = sum(len(c) for c in chunks) or 1
         t = start
         # in Shorts the captions sit mid-screen: move them down while a big number is shown
-        cpos = f"\\an5\\pos({W // 2},{int(H * 0.74)})" if scene.get("number") and H > W else ""
+        cpos = ""
+        if H > W and scene.get("number"):
+            cpos = f"\\an5\\pos({W // 2},{int(H * 0.74)})"
+        elif H > W and scene.get("anim"):  # animated Shorts: graphics on top, captions below them
+            cpos = f"\\an5\\pos({W // 2},{int(H * 0.66)})"
         for c in chunks:
             d = speech * len(c) / total_chars
             lines.append(f"Dialogue: 4,{ts(t)},{ts(t + d)},Caption,,0,0,0,,{{{cpos}\\fad(80,60)}}{esc(c)}")
@@ -501,7 +508,7 @@ def build_ass(timeline, path):
         if scene.get("number"):
             lines.extend(number_events(scene["number"], start, speech))
             continue
-        ost = (scene.get("on_screen_text") or "").strip()
+        ost = "" if scene.get("anim") else (scene.get("on_screen_text") or "").strip()  # anim shows its own label
         if ost:
             end = start + min(4.0, speech + PAD)
             lines.append(f"Dialogue: 1,{ts(start + 0.15)},{ts(end)},Title,,0,0,0,,"
@@ -586,7 +593,9 @@ def make(script, out_dir, offline=False):
     random.seed(s["id"])
     topics = s.get("topic_queries") or [s.get("thumbnail_query", s["title"]).split()[0]]
     must = frozenset(w for q in topics for w in _words(q))
-    pool = topic_pool(topics, used, offline)
+    animated = s.get("style") == "animated"
+    anim_scenes = 0
+    pool = [] if animated and all(sc.get("anim") for sc in s["scenes"]) else topic_pool(topics, used, offline)
     pool_i = 0
     prev_pool = False
     for i, sc in enumerate(s["scenes"]):
@@ -595,6 +604,17 @@ def make(script, out_dir, offline=False):
         make_voice(sc["narration"], audio, cfg, offline)
         speech = duration(audio)
         secs = speech + PAD
+        part = work / f"s{i:03d}.mp4"
+        if animated and sc.get("anim"):  # own motion graphics: no stock footage at all
+            render_anim_scene(sc["anim"], audio, secs, part, W, H, FPS, seed=i)
+            anim_scenes += 1
+            secs = duration(part)
+            timeline.append((t, speech, sc))
+            media.append({"scene": i + 1, "start": round(t, 1), "end": round(t + secs, 1), "kind": "anim",
+                          "pixabay_id": None})
+            parts.append(part)
+            t += secs
+            continue
         clip = find_clip(sc.get("visual_query", s["title"]), secs, used, offline, must)
         offset = 0.0
         if clip is None and pool and pool_i < (2 if len(pool) >= 12 else 3) * len(pool) and not (prev_pool and len(pool) == 1):
@@ -629,7 +649,14 @@ def make(script, out_dir, offline=False):
          "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-maxrate", "3500k", "-bufsize", "7000k",
          "-pix_fmt", "yuv420p",
          "-c:a", "copy", "-movflags", "+faststart", str(out / f"{name}.mp4")])
-    if not is_short:
+    if not is_short and animated:  # thumbnail from our own artwork
+        icon = s.get("thumbnail_icon") or next((sc["anim"].get("icon") or (sc["anim"].get("icons") or [None])[0]
+                                                 for sc in s["scenes"] if sc.get("anim")), "circle-help")
+        photo = work / "thumb_anim.png"
+        anim_still({"layout": "hero", "icon": icon, "motion": "none"}, photo, W, H)
+        make_thumbnail(s.get("thumbnail_text", s["title"]), photo, out / "thumbnail.jpg")
+        thumb_id = None
+    elif not is_short:
         photo = find_photo(s.get("thumbnail_query", s["title"]), offline, must)
         if photo is None and pool:
             cand = work / "thumbsrc_pool.jpg"
@@ -652,7 +679,7 @@ def make(script, out_dir, offline=False):
     desc = short_description(s["description"], is_short)
     meta = {"id": s["id"], "format": "short" if is_short else "long", "title": s["title"][:100],
             "description": desc[:4900], "tags": s.get("tags", [])[:15], "duration_seconds": round(t, 1),
-            "scenes": len(s["scenes"]), "fallback_scenes": fallbacks, "topic_pool_scenes": topic_scenes, "photo_scenes": photo_scenes,
+            "scenes": len(s["scenes"]), "fallback_scenes": fallbacks, "topic_pool_scenes": topic_scenes, "photo_scenes": photo_scenes, "anim_scenes": anim_scenes,
             "media": media}
     if not is_short:
         meta["thumbnail_pixabay_photo_id"] = thumb_id
