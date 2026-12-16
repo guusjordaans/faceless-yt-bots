@@ -62,12 +62,14 @@
     {
       "id": "20261217-why-popcorn-pops",
       "title": "Why Does Popcorn Pop? (It Turns Itself Inside Out)",
-      "status": "queued",
+      "status": "rendered",
       "scheduled_for": "2026-12-17",
       "pillar": "Everyday mysteries",
       "created": "2026-12-16",
       "has_short": true,
-      "script_check": "APPROVED"
+      "script_check": "APPROVED",
+      "release_tag": "video-20261217-why-popcorn-pops",
+      "rendered_at": "2026-12-16T10:27Z"
     },
     {
       "id": "20261218-why-sky-is-blue",
@@ -85,22 +87,26 @@
     {
       "id": "20261221-how-microwave-works",
       "title": "How Does a Microwave Actually Heat Your Food?",
-      "status": "queued",
+      "status": "rendered",
       "scheduled_for": "2026-12-21",
       "pillar": "How everyday things work",
       "created": "2026-12-16",
       "has_short": true,
-      "script_check": "APPROVED"
+      "script_check": "APPROVED",
+      "release_tag": "video-20261221-how-microwave-works",
+      "rendered_at": "2026-12-16T10:44Z"
     },
     {
       "id": "20261222-why-leap-years",
       "title": "Why Do We Have Leap Years? (It's Not Just Every 4)",
-      "status": "queued",
+      "status": "rendered",
       "scheduled_for": "2026-12-22",
       "pillar": "Everyday mysteries",
       "created": "2026-12-16",
       "has_short": true,
-      "script_check": "APPROVED"
+      "script_check": "APPROVED",
+      "release_tag": "video-20261222-why-leap-years",
+      "rendered_at": "2026-12-16T11:13Z"
     }
   ],
   "_format": "Elke video: {id, title, topic, status: queued|rendered|uploaded|failed, created, uploaded_at, youtube_url, notes}"
