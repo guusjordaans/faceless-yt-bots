@@ -30,7 +30,7 @@ def main():
     hist = json.loads((ROOT / "state" / "history.json").read_text())
     pending = [v for v in hist["videos"] if v.get("status") == "video_approved" and v.get("release_tag")]
     pending.sort(key=lambda v: v.get("scheduled_for", "9999"))
-    pending = pending[:2]  # only the next 2 uploads: keeps each force-push well under GitHub's size limits
+    pending = pending[:3]  # only the next 3 uploads: keeps each force-push well under GitHub's size limits
     work = ROOT / "out" / "upload-branch"
     if work.exists():
         shutil.rmtree(work)
