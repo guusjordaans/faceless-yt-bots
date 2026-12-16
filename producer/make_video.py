@@ -120,6 +120,15 @@ def _words(text):
     return out
 
 
+# clips with these tags are never used: brands/logos, people in unrelated news contexts
+BLOCK = {"logo", "brand", "coca", "cola", "pepsi", "advertising", "advertisement", "porsche", "mercedes", "bmw",
+         "audi", "ferrari", "apple", "iphone", "samsung", "nike", "adidas", "mcdonald", "starbucks", "covid",
+         "coronavirus", "pandemic", "mask", "military", "soldier", "army", "navy", "police", "war", "weapon",
+         "gun", "protest", "politic", "flag", "church", "religion", "bikini", "lingerie", "greenscreen",
+         "chroma", "horror", "scary", "ghost", "halloween", "zombie", "creepy", "blood", "skull"}
+BLOCK_PHRASES = ("green screen", "chroma key", "coca-cola", "logo")
+
+
 def find_clip(query, min_secs, used, offline):
     """Return a local path to a stock video that really matches the query, or None.
 
@@ -148,14 +157,16 @@ def find_clip(query, min_secs, used, offline):
             f = v.get("videos", {}).get("medium") or {}
             if not f.get("url") or f.get("width", 0) <= f.get("height", 0):
                 continue
-            overlap = len(want & _words(v.get("tags", "")))
-            if overlap == 0:
+            tags = _words(v.get("tags", ""))
+            if tags & BLOCK or any(b in v.get("tags", "").lower() for b in BLOCK_PHRASES):
+                continue
+            overlap = len(want & tags)
+            if overlap < min(len(want), 2):  # 1-2 word query: all words; longer: at least 2
                 continue
             score = (overlap, v.get("duration", 0) >= min_secs)
             if best is None or score > best[0]:
                 best = (score, v, f)
-        need = 2 if len(want) >= 3 else 1
-        if best and best[0][0] >= need:
+        if best:
             break
     if not best:
         print(f"  no matching clip for '{query}' -> fallback card")
@@ -390,11 +401,22 @@ def make(script, out_dir, offline=False):
          "-pix_fmt", "yuv420p",
          "-c:a", "copy", "-movflags", "+faststart", str(out / f"{name}.mp4")])
     if not is_short:
-        make_thumbnail(s.get("thumbnail_text", s["title"]),
-                       find_photo(s.get("thumbnail_query", s["title"]), offline), out / "thumbnail.jpg")
+        photo = find_photo(s.get("thumbnail_query", s["title"]), offline)
+        if photo is None:  # use a real frame from the video instead of an empty background
+            for frac in (0.3, 0.5, 0.15, 0.7):
+                cand = work / f"thumbsrc_{int(frac * 100)}.jpg"
+                try:
+                    run(["ffmpeg", "-y", "-ss", f"{t * frac:.1f}", "-i", str(joined), "-frames:v", "1", str(cand)])
+                    photo = cand
+                    break
+                except Exception:
+                    continue
+        make_thumbnail(s.get("thumbnail_text", s["title"]), photo, out / "thumbnail.jpg")
     desc = s["description"].replace("{ai_disclosure}", cfg.get("ai_disclosure", ""))
     if "pixabay" not in desc.lower():
         desc += "\n\nStock footage and images: Pixabay (pixabay.com)"
+    if is_short:
+        desc = desc.replace("the sources listed above", "the sources listed in the full video")
     if is_short and "#shorts" not in desc.lower():
         desc = "#Shorts\n" + desc
     meta = {"id": s["id"], "format": "short" if is_short else "long", "title": s["title"][:100],

@@ -428,17 +428,17 @@
       },
       {
         "narration": "Walking on carpet in humid air builds about fifteen hundred volts. In dry winter air, around thirty-five thousand.",
-        "visual_query": "feet walking carpet",
+        "visual_query": "person walking on carpet",
         "on_screen_text": "35,000 volts"
       },
       {
         "narration": "But you only feel a spark above roughly three thousand volts. So humid summer stays silent, and dry winter bites.",
-        "visual_query": "spark close up dark",
+        "visual_query": "static electricity spark",
         "on_screen_text": "Feel at 3,000"
       },
       {
         "narration": "The real cause isn't the cold. It's the dry, heated air indoors. Full breakdown on the channel.",
-        "visual_query": "radiator warm room",
+        "visual_query": "radiator heater room",
         "on_screen_text": "Dry air"
       }
     ]

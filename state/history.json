@@ -15,10 +15,10 @@
       "created": "2026-12-15",
       "title": "Why Do You Get More Static Shocks in Winter?",
       "topic": "Why do you get more static shocks in winter? (humidity, not cold)",
-      "status": "rendered",
+      "status": "queued",
       "pillar": "everyday-mysteries",
       "scheduled_for": "2026-12-16",
-      "notes": "Opnieuw maken met strengere beeldselectie (videocontrole 1: 25% beelden passten niet)",
+      "notes": "Lange video goedgekeurd, Short afgekeurd (strand/masker/green screen) -> opnieuw met strengere selectie",
       "has_short": true,
       "rendered_at": "2026-12-16T01:06Z",
       "release_tag": "video-20261215-winter-static-shocks"
@@ -37,24 +37,26 @@
     {
       "id": "20261215-phone-battery-cold",
       "title": "Why Your Phone Dies in the Cold (The Battery Isn't Empty)",
-      "status": "rendered",
+      "status": "queued",
       "scheduled_for": "2026-12-21",
       "pillar": "Everyday mysteries",
       "created": "2026-12-16",
       "has_short": true,
       "rendered_at": "2026-12-16T00:44Z",
-      "release_tag": "video-20261215-phone-battery-cold"
+      "release_tag": "video-20261215-phone-battery-cold",
+      "notes": "Afgekeurd: Coca-Cola-logo, Porsche, ~25% off-topic -> opnieuw met strengere selectie"
     },
     {
       "id": "20261215-why-ocean-salty",
       "title": "Why Is the Ocean Salty When Rivers Aren't?",
-      "status": "rendered",
+      "status": "video_approved",
       "scheduled_for": "2026-12-18",
       "pillar": "Everyday mysteries",
       "created": "2026-12-16",
       "has_short": true,
       "rendered_at": "2026-12-16T00:57Z",
-      "release_tag": "video-20261215-why-ocean-salty"
+      "release_tag": "video-20261215-why-ocean-salty",
+      "notes": "Videocontrole goedgekeurd (8/10 beelden passend)"
     }
   ],
   "_format": "Elke video: {id, title, topic, status: queued|rendered|uploaded|failed, created, uploaded_at, youtube_url, notes}"
