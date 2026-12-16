@@ -1,7 +1,10 @@
 {
  "clips": [
   784,
-  76254
+  76254,
+  68056,
+  200250,
+  43341
  ],
  "photos": [],
  "_note": "Pixabay-ids die de controleur afkeurde (logo/tekst/off-topic). De controleur voegt ze toe via metadata.media / thumbnail_pixabay_photo_id."
