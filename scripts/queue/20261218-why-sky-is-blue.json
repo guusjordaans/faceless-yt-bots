@@ -1,0 +1,420 @@
+{
+  "id": "20261218-why-sky-is-blue",
+  "title": "Why Is the Sky Blue and Not Violet?",
+  "description": "Sunlight isn't blue and air is see-through, so why is the sky blue? We follow sunlight from the Sun to your eyes, find out why the sky isn't violet, why sunsets turn orange and red, and why Mars has orange days and blue sunsets.\n\nSources:\n- https://spaceplace.nasa.gov/blue-sky/\n- https://scijinks.gov/about/k-12-education/atmosphere/why-the-sky-blue\n- https://www.rmg.co.uk/stories/space-astronomy/why-sky-blue\n- https://www.scientificamerican.com/article/why-is-the-sky-blue\n- https://www.jpl.nasa.gov/news/nasas-curiosity-rover-views-serene-sundown-on-mars/\n- https://howthingsfly.si.edu/ask-an-explainer/how-long-does-it-take-light-sun-get-earth\n- https://scied.ucar.edu/learning-zone/air-quality/whats-in-the-air\n- https://aty.sdsu.edu/explain/extinction/airmass/intro.html\n\nFootage: Pixabay.\n\nThis video was produced with the help of AI tools (script assistance and synthetic voice). All facts were checked against the sources listed above.",
+  "tags": [
+    "why is the sky blue",
+    "sky",
+    "sunset",
+    "light",
+    "science explained",
+    "everyday science",
+    "mars",
+    "explained",
+    "how things work"
+  ],
+  "thumbnail_text": "AIR BOUNCES BLUE",
+  "thumbnail_query": "blue sky clouds",
+  "scenes": [
+    {
+      "narration": "Look up on a clear day and the sky is blue. Obviously. You have known that since you could point at things.",
+      "visual_query": "clear blue sky"
+    },
+    {
+      "narration": "But here is the odd part. Sunlight is not blue. Air is see-through. And space, just above us, is pitch black.",
+      "visual_query": "sun rays clouds"
+    },
+    {
+      "narration": "So where does all that blue actually come from? Nobody is up there painting it.",
+      "visual_query": "blue sky clouds timelapse",
+      "on_screen_text": "Where does blue come from?"
+    },
+    {
+      "narration": "Today we will find out. And along the way, we will answer three bonus questions that most grown-ups cannot.",
+      "visual_query": "white clouds sky"
+    },
+    {
+      "narration": "Why the sky is not purple. Why sunsets turn orange and red. And why on Mars, it works the other way around.",
+      "visual_query": "sunset sky orange"
+    },
+    {
+      "narration": "The answer starts with the Sun itself, about one hundred and fifty million kilometers away.",
+      "visual_query": "sun space",
+      "number": {
+        "value": 150,
+        "suffix": " million km",
+        "label": "distance to the Sun"
+      }
+    },
+    {
+      "narration": "Light from the Sun is fast, but that is still a long trip. It takes about eight minutes to get here.",
+      "visual_query": "sun solar surface",
+      "number": {
+        "value": 8,
+        "suffix": " min",
+        "label": "sunlight's trip to Earth"
+      }
+    },
+    {
+      "narration": "So the sunshine on your face right now left the Sun around eight minutes ago. It has been travelling the whole time you were making toast.",
+      "visual_query": "sunlight window kitchen"
+    },
+    {
+      "narration": "Step one. Sunlight looks white or a little yellow, but it is secretly every color mixed together.",
+      "visual_query": "sunlight through trees",
+      "on_screen_text": "Step 1: White light"
+    },
+    {
+      "narration": "You can prove this with a simple glass prism. Shine sunlight through it, and the white splits into a rainbow.",
+      "visual_query": "glass prism rainbow light"
+    },
+    {
+      "narration": "Red, orange, yellow, green, blue and violet. They were all hiding inside that ordinary white light.",
+      "visual_query": "rainbow light spectrum"
+    },
+    {
+      "narration": "A real rainbow in the sky is the same trick. Raindrops do the job of the prism.",
+      "visual_query": "rainbow sky rain"
+    },
+    {
+      "narration": "So when sunlight reaches us, it carries every color at once. The question is what happens to those colors on the way down.",
+      "visual_query": "sunbeam clouds"
+    },
+    {
+      "narration": "Step two. Light travels as waves, a bit like ripples moving across a pond.",
+      "visual_query": "water ripples pond",
+      "on_screen_text": "Step 2: Light is a wave"
+    },
+    {
+      "narration": "And each color has its own wave size. Red light makes long, lazy waves. Blue and violet make short, choppy ones.",
+      "visual_query": "ocean waves"
+    },
+    {
+      "narration": "These waves are unbelievably small. A blue light wave is so tiny that you could line up more than a hundred of them across the width of one human hair.",
+      "visual_query": "human hair macro",
+      "number": {
+        "value": 100,
+        "suffix": "+",
+        "label": "blue waves per hair"
+      }
+    },
+    {
+      "narration": "Remember that difference between long waves and short waves. It is going to decide the color of the whole sky.",
+      "visual_query": "waves beach"
+    },
+    {
+      "narration": "Step three. Air is not empty. It is made of tiny bits called molecules, far too small to see.",
+      "visual_query": "air dust particles light",
+      "on_screen_text": "Step 3: Air bounces light"
+    },
+    {
+      "narration": "Most of the air you breathe is a gas called nitrogen. It makes up about seventy-eight percent of every breath.",
+      "visual_query": "breath cold air",
+      "number": {
+        "value": 78,
+        "suffix": "%",
+        "label": "of air is nitrogen"
+      }
+    },
+    {
+      "narration": "Most of the rest is oxygen, the part your body actually wants. There is also a pinch of other gases.",
+      "visual_query": "forest morning mist"
+    },
+    {
+      "narration": "Now, these air molecules are much, much smaller than the light waves passing by.",
+      "visual_query": "dust particles sunbeam"
+    },
+    {
+      "narration": "When sunlight bumps into them, a little of it gets knocked off course and sent flying in a new direction. Scientists call this scattering.",
+      "visual_query": "sunlight rays fog",
+      "on_screen_text": "Scattering = bouncing"
+    },
+    {
+      "narration": "Think of it as light getting bounced around, like a ball in a pinball machine, except the machine is the size of the sky.",
+      "visual_query": "light rays sky"
+    },
+    {
+      "narration": "And here is the key. Tiny air molecules are much better at bouncing short waves than long waves.",
+      "visual_query": "sun rays through clouds"
+    },
+    {
+      "narration": "Blue light gets scattered about five times as much as red light. Same sunlight, same air, very different treatment.",
+      "visual_query": "blue sky",
+      "number": {
+        "value": 5,
+        "suffix": "×",
+        "label": "blue bounced vs red"
+      }
+    },
+    {
+      "narration": "Red, orange and yellow mostly sail straight through the air, like a big truck rolling over gravel.",
+      "visual_query": "gravel road"
+    },
+    {
+      "narration": "Blue gets bounced left, right, up and down, all across the sky.",
+      "visual_query": "blue sky clouds"
+    },
+    {
+      "narration": "So when you look at any patch of sky, away from the Sun, you are seeing blue light that was bounced toward your eyes from up there.",
+      "visual_query": "looking up sky"
+    },
+    {
+      "narration": "That is why the whole sky glows blue, from every direction at once. The blue is not painted on. It is sunlight that took the scenic route.",
+      "visual_query": "sky panorama blue"
+    },
+    {
+      "narration": "A British scientist called Lord Rayleigh worked out the math behind this more than a hundred and fifty years ago. So it is often called Rayleigh scattering.",
+      "visual_query": "old books library",
+      "on_screen_text": "Rayleigh scattering"
+    },
+    {
+      "narration": "You do not need the math. Just remember: small waves get bounced more, and blue waves are small.",
+      "visual_query": "blue sky sun"
+    },
+    {
+      "narration": "But here is where it gets weird. Violet light has even shorter waves than blue.",
+      "visual_query": "purple flowers field",
+      "on_screen_text": "So why not violet?"
+    },
+    {
+      "narration": "That means violet should get bounced around even more. So, by that logic, the sky should be purple.",
+      "visual_query": "lavender field sky"
+    },
+    {
+      "narration": "It is not. You have never looked up and said, what a lovely purple afternoon. So what is going on?",
+      "visual_query": "purple sky"
+    },
+    {
+      "narration": "Reason number one. The Sun simply sends us less violet light than blue light. There is less of it to start with.",
+      "visual_query": "sun shining"
+    },
+    {
+      "narration": "Reason number two. Some of the violet gets soaked up high in the air before it ever reaches the lower sky.",
+      "visual_query": "earth atmosphere from space"
+    },
+    {
+      "narration": "Reason number three is you. Or rather, your eyes. They are much more sensitive to blue than to violet.",
+      "visual_query": "eye macro"
+    },
+    {
+      "narration": "So the sky really does send a bit of violet your way. Your eyes just mostly shrug at it and see blue.",
+      "visual_query": "blue sky white clouds"
+    },
+    {
+      "narration": "Put those three together, and blue wins. The sky is blue partly because of physics, and partly because of the way you are built.",
+      "visual_query": "summer sky clouds"
+    },
+    {
+      "narration": "Here is a small thing you can check yourself. Look straight up, then look down toward the horizon.",
+      "visual_query": "horizon field sky"
+    },
+    {
+      "narration": "Straight up, the blue is deep. Near the horizon, it fades into a pale, almost white blue.",
+      "visual_query": "horizon sea sky"
+    },
+    {
+      "narration": "That is because light from near the horizon has crossed much more air to reach you. The blue gets bounced so many times that the colors mix and wash out.",
+      "visual_query": "hazy horizon landscape"
+    },
+    {
+      "narration": "Step four. Sunsets. This is where the same idea paints the sky orange and red.",
+      "visual_query": "sunset sky clouds",
+      "on_screen_text": "Step 4: Sunsets"
+    },
+    {
+      "narration": "At noon, the Sun is high above you. Its light takes a short path straight down through the air, so very little gets scattered, and the Sun looks almost white.",
+      "visual_query": "sun noon sky"
+    },
+    {
+      "narration": "But in the evening, the Sun sits low. Now its light has to travel sideways through a huge slice of air.",
+      "visual_query": "sun low horizon"
+    },
+    {
+      "narration": "When the Sun is right on the horizon, its light passes through about thirty-eight times as much air as when it is straight overhead.",
+      "visual_query": "sunset horizon sea",
+      "number": {
+        "value": 38,
+        "suffix": "×",
+        "label": "more air at sunset"
+      }
+    },
+    {
+      "narration": "Along that long trip, the blue gets bounced away, again and again, until hardly any of it is left in the beam.",
+      "visual_query": "sunset clouds"
+    },
+    {
+      "narration": "What survives are the long, lazy waves. Yellow, orange and red. Those are the colors that make it to your eyes.",
+      "visual_query": "orange sunset"
+    },
+    {
+      "narration": "So a sunset is not the sky adding red. It is the sky taking blue away.",
+      "visual_query": "red sunset",
+      "on_screen_text": "Blue removed"
+    },
+    {
+      "narration": "Sunrise works exactly the same way, just in the morning, and usually with fewer people awake to see it.",
+      "visual_query": "sunrise mountains"
+    },
+    {
+      "narration": "Bigger bits floating in the air can make sunsets even more dramatic. Dust, smoke and water vapor can turn the western sky a deep, glowing red.",
+      "visual_query": "dusty sunset"
+    },
+    {
+      "narration": "Now, let us clear up a popular myth. Lots of people think the sky is blue because it reflects the ocean.",
+      "visual_query": "ocean aerial",
+      "on_screen_text": "Myth: it's the ocean"
+    },
+    {
+      "narration": "It does not. The sky is just as blue over a desert, hundreds of kilometers from any sea.",
+      "visual_query": "desert sand dunes"
+    },
+    {
+      "narration": "The sea looks blue for its own reason. Water soaks up red and orange light, so the blue is what bounces back to your eyes.",
+      "visual_query": "sea water blue"
+    },
+    {
+      "narration": "So the ocean is not coloring the sky. They are two different blues, from two different tricks of light.",
+      "visual_query": "coast sea sky"
+    },
+    {
+      "narration": "And clouds? They are made of water droplets, which are huge compared to air molecules.",
+      "visual_query": "white clouds"
+    },
+    {
+      "narration": "Big droplets bounce all the colors about equally. Mix every color back together, and you get white. That is why clouds look white.",
+      "visual_query": "cumulus clouds"
+    },
+    {
+      "narration": "Step five. What happens where there is no air at all?",
+      "visual_query": "moon surface",
+      "on_screen_text": "Step 5: Other worlds"
+    },
+    {
+      "narration": "On the Moon, there is almost no atmosphere. Nothing to bounce the light around. So the sky on the Moon is black, even in the middle of the day.",
+      "visual_query": "moon craters"
+    },
+    {
+      "narration": "Which tells us something neat. Our blue sky only exists because of the thin layer of air wrapped around our planet.",
+      "visual_query": "earth from space"
+    },
+    {
+      "narration": "Now let us go to Mars. Mars does have air, but it is extremely thin. Its air is less than one percent as thick as ours.",
+      "visual_query": "mars planet",
+      "number": {
+        "value": 1,
+        "prefix": "<",
+        "suffix": "%",
+        "label": "Mars air vs Earth's"
+      }
+    },
+    {
+      "narration": "That thin air is mostly carbon dioxide, and it is filled with very fine, rusty red dust.",
+      "visual_query": "red desert dust"
+    },
+    {
+      "narration": "During the day, all that dust gives the Martian sky a hazy butterscotch color, a sort of yellowish orange.",
+      "visual_query": "red rock desert"
+    },
+    {
+      "narration": "And at sunset, Mars flips the script. The sky around the setting Sun turns blue.",
+      "visual_query": "mars surface",
+      "on_screen_text": "Blue sunsets on Mars"
+    },
+    {
+      "narration": "In twenty fifteen, a NASA rover called Curiosity photographed one of these blue Martian sunsets.",
+      "visual_query": "mars landscape"
+    },
+    {
+      "narration": "The reason is the dust. Its grains are just the right size to let blue light slip through a little more easily, and to keep that blue close to the Sun.",
+      "visual_query": "dust particles light"
+    },
+    {
+      "narration": "Meanwhile, yellow and red light get spread across the rest of the sky. So Mars has orange days and blue sunsets. The exact opposite of us.",
+      "visual_query": "orange sky"
+    },
+    {
+      "narration": "So, let us put it all together.",
+      "visual_query": "blue sky clouds sun"
+    },
+    {
+      "narration": "Sunlight is every color mixed together. Tiny bits of air bounce the short blue waves all over the sky, far more than the long red ones.",
+      "visual_query": "sunlight sky"
+    },
+    {
+      "narration": "Violet loses out because there is less of it, some gets soaked up, and our eyes prefer blue.",
+      "visual_query": "blue sky field"
+    },
+    {
+      "narration": "At sunset, the light crosses so much air that the blue is bounced away, and only the warm colors are left.",
+      "visual_query": "sunset field"
+    },
+    {
+      "narration": "In one sentence: the sky is blue because air bounces blue sunlight around more than any other color we can easily see.",
+      "visual_query": "clear sky",
+      "on_screen_text": "Air bounces blue"
+    },
+    {
+      "narration": "Next time someone asks why the sky is blue, you can give them the whole story, including the purple plot twist.",
+      "visual_query": "sky clouds timelapse"
+    },
+    {
+      "narration": "Here is a question for the comments. Which would you rather watch, an orange sunset on Earth or a blue one on Mars?",
+      "visual_query": "sunset ocean"
+    },
+    {
+      "narration": "And if you like finding the hidden why behind everyday things, subscribe. There is a lot more sky where this came from.",
+      "visual_query": "sunrise clouds"
+    }
+  ],
+  "sources": [
+    "https://spaceplace.nasa.gov/blue-sky/",
+    "https://scijinks.gov/about/k-12-education/atmosphere/why-the-sky-blue",
+    "https://www.rmg.co.uk/stories/space-astronomy/why-sky-blue",
+    "https://www.scientificamerican.com/article/why-is-the-sky-blue",
+    "https://www.jpl.nasa.gov/news/nasas-curiosity-rover-views-serene-sundown-on-mars/",
+    "https://howthingsfly.si.edu/ask-an-explainer/how-long-does-it-take-light-sun-get-earth",
+    "https://scied.ucar.edu/learning-zone/air-quality/whats-in-the-air",
+    "https://aty.sdsu.edu/explain/extinction/airmass/intro.html"
+  ],
+  "short": {
+    "title": "Why Isn't the Sky Purple? #Shorts",
+    "description": "Violet light scatters even more than blue, so why is the sky blue? Three quick reasons. Full video with sources on the channel.\n\nFootage: Pixabay.\n\nThis video was produced with the help of AI tools (script assistance and synthetic voice). All facts were checked against the sources listed in the full video.",
+    "tags": [
+      "shorts",
+      "why is the sky blue",
+      "science",
+      "explained",
+      "sky"
+    ],
+    "scenes": [
+      {
+        "narration": "Violet light gets bounced around by air even more than blue. So why isn't the sky purple?",
+        "visual_query": "blue sky clouds",
+        "on_screen_text": "Why not purple?"
+      },
+      {
+        "narration": "Sunlight holds every color. Tiny bits of air scatter the short blue waves about five times more than red ones.",
+        "visual_query": "sun rays clouds",
+        "number": {
+          "value": 5,
+          "suffix": "×",
+          "label": "blue bounced vs red"
+        }
+      },
+      {
+        "narration": "Violet should win. But the Sun sends us less violet, and some gets soaked up high in the air.",
+        "visual_query": "sun sky",
+        "on_screen_text": "Less violet"
+      },
+      {
+        "narration": "And your eyes are much better at seeing blue. So blue wins.",
+        "visual_query": "eye macro",
+        "on_screen_text": "Blue wins"
+      },
+      {
+        "narration": "Why sunsets turn red, and why Mars does it backwards? Full breakdown on the channel.",
+        "visual_query": "sunset sky"
+      }
+    ]
+  }
+}

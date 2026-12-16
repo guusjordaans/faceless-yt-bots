@@ -1,0 +1,437 @@
+{
+  "id": "20261222-why-leap-years",
+  "title": "Why Do We Have Leap Years? (It's Not Just Every 4)",
+  "description": "A year isn't exactly 365 days, and that tiny leftover is why February sometimes gets a 29th. We follow the story from Rome's 445-day 'year of confusion' and Julius Caesar's leap day to the pope who deleted ten days in 1582, and the century rule that means 1900 had no leap day, 2000 did, and 2100 won't. Plus: what happens if you're born on February 29.\n\nSources:\n- https://aa.usno.navy.mil/faq/leap_years\n- https://www.rmg.co.uk/discover/explore/which-years-are-leap-years-and-can-you-have-leap-seconds\n- https://www.scientificamerican.com/article/why-do-we-have-a-leap-year-anyway/\n- https://www.sites.hps.cam.ac.uk/starry/calendar.html\n- https://robinfo.oma.be/en/astro-info/calendar/the-roman-and-julian-calendars/\n- https://www.bu.edu/articles/2024/leap-year-babies-celebrate-rare-birthday\n\nFootage: Pixabay.\n\nThis video was produced with the help of AI tools (script assistance and synthetic voice). All facts were checked against the sources listed above.",
+  "tags": [
+    "leap year",
+    "explained",
+    "calendar",
+    "february 29",
+    "why",
+    "gregorian calendar",
+    "julius caesar",
+    "everyday science",
+    "how things work"
+  ],
+  "thumbnail_text": "2100 GETS SKIPPED",
+  "thumbnail_query": "calendar february",
+  "scenes": [
+    {
+      "narration": "Every four years, February gets one extra day. Nobody asks for it. It just shows up, like a cousin who never calls ahead.",
+      "visual_query": "wall calendar february",
+      "on_screen_text": "February 29"
+    },
+    {
+      "narration": "But here is the strange part. Some years that should get a leap day simply don't. The year 1900 skipped it. And the year 2100 will skip it too.",
+      "visual_query": "calendar pages turning",
+      "on_screen_text": "1900: no leap day"
+    },
+    {
+      "narration": "So who decides this? And why does our calendar need a spare day at all?",
+      "visual_query": "old calendar on desk"
+    },
+    {
+      "narration": "The answer involves the Sun, a Roman general, a pope who deleted ten days, and about five million people with a very awkward birthday.",
+      "visual_query": "sun rising over field"
+    },
+    {
+      "narration": "Let's start with a simple question. How long is a year, really?",
+      "visual_query": "sunrise over hills"
+    },
+    {
+      "narration": "You probably learned that a year has three hundred and sixty-five days. That's what the calendar on your fridge says.",
+      "visual_query": "calendar on fridge"
+    },
+    {
+      "narration": "But a year is not really a number on paper. It's a trip. It's the time our planet takes to travel once around the Sun.",
+      "visual_query": "earth orbit sun",
+      "on_screen_text": "One trip around the Sun"
+    },
+    {
+      "narration": "And more exactly, it's the time from one start of spring to the next. That's the year that matters for the seasons.",
+      "visual_query": "spring flowers blooming"
+    },
+    {
+      "narration": "Astronomers, the people who measure the sky for a living, have timed that trip very carefully.",
+      "visual_query": "telescope night sky"
+    },
+    {
+      "narration": "It takes about three hundred and sixty-five point two four days. Not three hundred and sixty-five. A little bit more.",
+      "visual_query": "planet earth space",
+      "number": {
+        "value": 365.24,
+        "decimals": 2,
+        "prefix": "~",
+        "suffix": " days",
+        "label": "one real year"
+      }
+    },
+    {
+      "narration": "That little bit, point two four of a day, is almost a quarter of a day. That's nearly six extra hours, every single year.",
+      "visual_query": "clock ticking",
+      "on_screen_text": "Almost 6 hours"
+    },
+    {
+      "narration": "Think of it like a school bus that's supposed to arrive at eight o'clock, but always shows up six hours late. On day one, that's a problem. After a few years, it's chaos.",
+      "visual_query": "school bus road"
+    },
+    {
+      "narration": "So what happens if you ignore those six hours? Let's try it.",
+      "visual_query": "hourglass sand"
+    },
+    {
+      "narration": "After one year, your calendar is a quarter of a day behind the Sun. Nobody notices. You're still eating breakfast.",
+      "visual_query": "breakfast table morning"
+    },
+    {
+      "narration": "After four years, you're a whole day behind. Still not a big deal. Spring starts one day later than the calendar says.",
+      "visual_query": "spring tree blossoms"
+    },
+    {
+      "narration": "But the error keeps piling up, like dirty socks under a bed. And it never goes away on its own.",
+      "visual_query": "socks on floor"
+    },
+    {
+      "narration": "After one hundred years, the calendar is about twenty-four days off.",
+      "visual_query": "calendar pages",
+      "number": {
+        "value": 24,
+        "suffix": " days",
+        "label": "off every century"
+      }
+    },
+    {
+      "narration": "That means the first day of spring would land somewhere in the middle of April instead of around the twentieth of March.",
+      "visual_query": "tulips spring garden"
+    },
+    {
+      "narration": "Keep going for roughly seven hundred and fifty years, and things get truly silly.",
+      "visual_query": "old clock tower"
+    },
+    {
+      "narration": "The calendar would say December, but it would be the middle of summer in places like Europe and North America.",
+      "visual_query": "summer beach sun",
+      "on_screen_text": "December... in summer?"
+    },
+    {
+      "narration": "Kids would be building sandcastles at Christmas. Farmers would plant seeds at exactly the wrong time.",
+      "visual_query": "sandcastle beach"
+    },
+    {
+      "narration": "And for most of history, a big job of the calendar was not birthdays or holidays. It was farming. Knowing when to plant and when to harvest.",
+      "visual_query": "farmer planting seeds"
+    },
+    {
+      "narration": "So a calendar that slowly drifts away from the seasons isn't just annoying. It's a calendar that stops doing its job.",
+      "visual_query": "wheat field harvest"
+    },
+    {
+      "narration": "People figured this out a very long time ago. And one of the messiest calendars in history belonged to ancient Rome.",
+      "visual_query": "roman ruins"
+    },
+    {
+      "narration": "The old Roman year was only three hundred and fifty-five days long. That's ten days short, every year.",
+      "visual_query": "ancient roman columns"
+    },
+    {
+      "narration": "To fix it, Roman priests were supposed to add an extra month now and then, to pull the calendar back in line with the seasons.",
+      "visual_query": "roman temple ruins"
+    },
+    {
+      "narration": "Supposed to. Sometimes they forgot. And sometimes they added the extra month, or left it out, to help their friends stay in power longer.",
+      "visual_query": "roman forum ruins"
+    },
+    {
+      "narration": "Imagine if your teacher could make the school year longer whenever they liked a certain student. That's roughly how it worked.",
+      "visual_query": "school classroom desks"
+    },
+    {
+      "narration": "By the time Julius Caesar was in charge, the calendar was a mess. It was badly out of step with the seasons.",
+      "visual_query": "julius caesar statue"
+    },
+    {
+      "narration": "So in the year forty-six before Christ, Caesar did something bold. He made that year extra long, to catch the calendar up all at once.",
+      "visual_query": "colosseum rome"
+    },
+    {
+      "narration": "That one year lasted four hundred and forty-five days. That's eighty days longer than a normal year, like getting almost three bonus months. It's been nicknamed the year of confusion.",
+      "visual_query": "ancient rome ruins",
+      "number": {
+        "value": 445,
+        "suffix": " days",
+        "label": "the longest year"
+      }
+    },
+    {
+      "narration": "You can imagine people trying to remember when their rent was due.",
+      "visual_query": "old coins"
+    },
+    {
+      "narration": "Then Caesar set up a new system. Twelve months with fixed lengths, and three hundred and sixty-five days in a normal year.",
+      "visual_query": "stone calendar"
+    },
+    {
+      "narration": "And here's the clever bit. Every fourth year would get one extra day, to soak up those six leftover hours.",
+      "visual_query": "calendar february leap",
+      "on_screen_text": "+1 day every 4 years"
+    },
+    {
+      "narration": "Four times six hours is twenty-four hours. One whole day. It fits together like puzzle pieces.",
+      "visual_query": "puzzle pieces"
+    },
+    {
+      "narration": "Caesar put that extra day in February. The Romans did it in an odd way, by counting one day in late February twice.",
+      "visual_query": "february calendar"
+    },
+    {
+      "narration": "Today we simply call it February the twenty-ninth. Much easier.",
+      "visual_query": "calendar date 29"
+    },
+    {
+      "narration": "Problem solved, right? Well, here's where it gets weird.",
+      "visual_query": "sundial shadow"
+    },
+    {
+      "narration": "Remember, a year isn't three hundred and sixty-five and a quarter days. It's three hundred and sixty-five point two four.",
+      "visual_query": "earth from space"
+    },
+    {
+      "narration": "A quarter would be point two five. The real year is just a tiny bit shorter than Caesar's calendar thought.",
+      "visual_query": "measuring tape"
+    },
+    {
+      "narration": "How much shorter? About eleven minutes a year. That's it.",
+      "visual_query": "stopwatch",
+      "number": {
+        "value": 11,
+        "suffix": " min",
+        "label": "too long each year"
+      }
+    },
+    {
+      "narration": "Eleven minutes is nothing. It's about three songs. It's the time it takes to boil some pasta.",
+      "visual_query": "boiling pasta pot"
+    },
+    {
+      "narration": "But the calendar kept every one of those eleven minutes, year after year, and stacked them up.",
+      "visual_query": "stacked coins"
+    },
+    {
+      "narration": "It's like a bathtub tap that drips one drop a minute. You don't notice it today. But leave it for a few centuries, and you've got a flood.",
+      "visual_query": "dripping tap water"
+    },
+    {
+      "narration": "After about a hundred and thirty years, those minutes added up to a full day. After many centuries, more than a week.",
+      "visual_query": "old church clock"
+    },
+    {
+      "narration": "By the fifteen hundreds, the calendar was about ten days out of step. The real start of spring was showing up about ten days too early on the calendar.",
+      "visual_query": "spring meadow flowers"
+    },
+    {
+      "narration": "And that was a real headache for the church, because the date of Easter depends on the start of spring.",
+      "visual_query": "old church"
+    },
+    {
+      "narration": "So in fifteen eighty-two, Pope Gregory the Thirteenth announced a fix. It came in two parts.",
+      "visual_query": "vatican city"
+    },
+    {
+      "narration": "Part one was a quick reset. He simply deleted ten days from the calendar.",
+      "visual_query": "calendar pages torn",
+      "number": {
+        "value": 10,
+        "suffix": " days",
+        "label": "deleted overnight"
+      }
+    },
+    {
+      "narration": "In the places that followed the new rule, people went to bed on the fourth of October, and the next morning it was the fifteenth.",
+      "visual_query": "bedroom bed morning"
+    },
+    {
+      "narration": "No birthdays in between. No homework due. Ten days, just gone.",
+      "visual_query": "empty bedroom"
+    },
+    {
+      "narration": "Not every country joined in right away. Britain waited until seventeen fifty-two. By then it had to skip eleven days.",
+      "visual_query": "london old buildings",
+      "on_screen_text": "Britain: 11 days skipped"
+    },
+    {
+      "narration": "Part two was the clever part. A new rule, so the calendar would stop drifting in the first place.",
+      "visual_query": "notebook pencil writing"
+    },
+    {
+      "narration": "The rule goes like this. A year is a leap year if you can divide it by four. That part is still Caesar's idea.",
+      "visual_query": "calendar 2024"
+    },
+    {
+      "narration": "But years that end in double zero are different. Those century years skip the leap day, unless you can also divide them by four hundred.",
+      "visual_query": "calendar year numbers",
+      "on_screen_text": "Century years: skip"
+    },
+    {
+      "narration": "So seventeen hundred, eighteen hundred and nineteen hundred had no February the twenty-ninth.",
+      "visual_query": "old pocket watch"
+    },
+    {
+      "narration": "But the year two thousand could be divided by four hundred. So it got its leap day after all.",
+      "visual_query": "fireworks night sky",
+      "on_screen_text": "2000: leap year"
+    },
+    {
+      "narration": "Why all this fuss? Because skipping three leap days every four hundred years takes away almost exactly those extra eleven minutes.",
+      "visual_query": "scale balance"
+    },
+    {
+      "narration": "Over four hundred years, you get ninety-seven leap days instead of one hundred. And the average year comes out at three hundred and sixty-five point two four two five days.",
+      "visual_query": "abacus counting",
+      "on_screen_text": "97 leap days / 400 years"
+    },
+    {
+      "narration": "That's almost exactly the real year. The difference is less than half a minute per year.",
+      "visual_query": "stopwatch timer"
+    },
+    {
+      "narration": "So how long until our calendar drifts by one whole day again? Roughly three thousand two hundred years.",
+      "visual_query": "ancient pyramids",
+      "number": {
+        "value": 3200,
+        "suffix": " years",
+        "label": "to drift one day"
+      }
+    },
+    {
+      "narration": "That's not your problem. Or your grandkids' problem. Or their grandkids' problem.",
+      "visual_query": "grandparents garden"
+    },
+    {
+      "narration": "Some people have suggested skipping one more leap day, a few thousand years from now. But nobody has decided that yet. There's time.",
+      "visual_query": "night sky stars"
+    },
+    {
+      "narration": "And that brings us back to the big misunderstanding. Most people think a leap year comes every four years, no matter what.",
+      "visual_query": "calendar wall"
+    },
+    {
+      "narration": "That's almost true. But the year twenty-one hundred will be a normal year, with no February the twenty-ninth.",
+      "visual_query": "february calendar page",
+      "on_screen_text": "2100: no leap day"
+    },
+    {
+      "narration": "So if you're alive then, you'll have a fun fact to share at the dinner table. And it'll be the first skip since nineteen hundred.",
+      "visual_query": "family dinner table"
+    },
+    {
+      "narration": "Now, what about the people who were born on February the twenty-ninth? They're sometimes called leaplings.",
+      "visual_query": "birthday cake candles",
+      "on_screen_text": "Leaplings"
+    },
+    {
+      "narration": "A normal four-year stretch has one thousand four hundred and sixty-one days. Only one of them is a leap day.",
+      "visual_query": "baby feet blanket"
+    },
+    {
+      "narration": "So the chance of being born on February the twenty-ninth is about one in one thousand four hundred and sixty-one.",
+      "visual_query": "newborn baby hand",
+      "number": {
+        "value": 1461,
+        "prefix": "1 in ",
+        "label": "chance of leap birthday"
+      }
+    },
+    {
+      "narration": "Even so, there are about five million leaplings around the world.",
+      "visual_query": "crowd street city",
+      "on_screen_text": "~5 million leaplings"
+    },
+    {
+      "narration": "In most years, their birthday doesn't show up on the calendar at all. Many of them celebrate on February the twenty-eighth or on the first of March instead.",
+      "visual_query": "birthday party balloons"
+    },
+    {
+      "narration": "Some like to joke that they're only a quarter of their real age. A leapling who turns twenty has only had five real birthdays.",
+      "visual_query": "birthday candles number",
+      "on_screen_text": "20 years, 5 birthdays"
+    },
+    {
+      "narration": "Don't worry, they still get older every year. The calendar just doesn't make it official.",
+      "visual_query": "cupcake candle"
+    },
+    {
+      "narration": "So let's put it all together.",
+      "visual_query": "sunset over sea"
+    },
+    {
+      "narration": "A year is about three hundred and sixty-five and a quarter days, so every four years we add a day to catch up with the Sun.",
+      "visual_query": "earth sun space"
+    },
+    {
+      "narration": "Caesar's quarter was slightly too much, so we skip the leap day in most century years. That's why nineteen hundred had none, two thousand had one, and twenty-one hundred won't.",
+      "visual_query": "desk calendar"
+    },
+    {
+      "narration": "In one sentence, leap years exist because the Earth doesn't care about our nice round numbers, so our calendar has to keep tiptoeing back in step with it.",
+      "visual_query": "sunrise over earth"
+    },
+    {
+      "narration": "And here's a question for the comments. Do you know anyone born on February the twenty-ninth, and when do they celebrate?",
+      "visual_query": "birthday cake"
+    },
+    {
+      "narration": "If you like finding the hidden why behind everyday things, subscribe. We'll be here, every weekday, right on time. Unlike the Roman calendar.",
+      "visual_query": "sunset clouds sky"
+    }
+  ],
+  "sources": [
+    "https://aa.usno.navy.mil/faq/leap_years",
+    "https://www.rmg.co.uk/discover/explore/which-years-are-leap-years-and-can-you-have-leap-seconds",
+    "https://www.scientificamerican.com/article/why-do-we-have-a-leap-year-anyway/",
+    "https://www.sites.hps.cam.ac.uk/starry/calendar.html",
+    "https://robinfo.oma.be/en/astro-info/calendar/the-roman-and-julian-calendars/",
+    "https://www.bu.edu/articles/2024/leap-year-babies-celebrate-rare-birthday"
+  ],
+  "short": {
+    "title": "Why 2100 Won't Be a Leap Year #Shorts",
+    "description": "Every four years we add a leap day... except when we don't. Here's why 2100 will skip February 29.\n\nFootage: Pixabay.\n\nThis video was produced with the help of AI tools (script assistance and synthetic voice). All facts were checked against the sources listed above.",
+    "tags": [
+      "shorts",
+      "explained",
+      "leap year",
+      "calendar",
+      "february 29",
+      "science"
+    ],
+    "scenes": [
+      {
+        "narration": "The year twenty-one hundred won't be a leap year. Here's why.",
+        "visual_query": "february calendar page",
+        "on_screen_text": "No Feb 29?"
+      },
+      {
+        "narration": "A year is about three hundred and sixty-five and a quarter days, so Julius Caesar added one extra day every four years.",
+        "visual_query": "earth orbit sun",
+        "on_screen_text": "+1 day"
+      },
+      {
+        "narration": "But that quarter is a bit too much. The calendar ran about eleven minutes too long every year.",
+        "visual_query": "stopwatch",
+        "number": {
+          "value": 11,
+          "suffix": " min",
+          "label": "too long per year"
+        }
+      },
+      {
+        "narration": "So most century years skip the leap day. Nineteen hundred skipped it, two thousand didn't, and twenty-one hundred will.",
+        "visual_query": "calendar pages",
+        "on_screen_text": "Skip!"
+      },
+      {
+        "narration": "Full breakdown on the channel.",
+        "visual_query": "sunrise over field"
+      }
+    ]
+  }
+}

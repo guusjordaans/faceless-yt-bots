@@ -1,0 +1,448 @@
+{
+  "id": "20261217-why-popcorn-pops",
+  "title": "Why Does Popcorn Pop? (It Turns Itself Inside Out)",
+  "description": "Why does a rock-hard popcorn kernel suddenly explode into a fluffy white snack? We follow one kernel from the bag to the bowl: the hidden drop of water, the steam pressure, the 180°C breaking point, the little starch 'leg' that makes it jump, and why some kernels never pop.\n\nSources:\n- Virot & Ponomarenko (2015), Journal of the Royal Society Interface: popping at ~180°C (96% at 180°C vs 34% at 170°C), ~10 bar pressure, the starch 'leg', jump and somersault, the pop sound starting just after the hull bursts (from escaping steam), kernel about twice as wide: https://pmc.ncbi.nlm.nih.gov/articles/PMC4345489/\n- Popcorn Board: 13.5–14% water, steam and pressure, the hull, sweet/dent/flint corn don't pop, the 'leg': https://www.popcorn.org/All-About-Popcorn/What-Makes-Popcorn-Pop\n- Indiana Public Media, A Moment of Science (2019): porous hulls of rice, wheat and regular corn; cracks let steam escape: https://www.ipm.org/show/amomentofscience/2019-09-13/why-popcorn-pops-grains\n- Purdue University via ScienceDaily (2005): 'old maids', 4% to 47% unpopped across 14 varieties, ordered cellulose in the hull: https://www.sciencedaily.com/releases/2005/04/050415112829.htm\n- Smithsonian (2012): corn cobs from about 6,700 to 3,000 years ago from coastal Peru, eaten partly as popcorn: https://insider.si.edu/2012/01/ancient-popcorn-discovered-in-peru\n- Iowa State University Extension: 13–14.5% moisture, store kernels in airtight containers: https://yardandgarden.extension.iastate.edu/faq/what-proper-way-harvest-and-store-popcorn\n\nFootage: Pixabay.\n\nThis video was produced with the help of AI tools (script assistance and synthetic voice). All facts were checked against the sources listed above.",
+  "tags": [
+    "explained",
+    "popcorn",
+    "why does popcorn pop",
+    "kitchen science",
+    "everyday science",
+    "how things work",
+    "science for kids",
+    "steam",
+    "food science"
+  ],
+  "thumbnail_text": "A TINY STEAM BOMB",
+  "thumbnail_query": "popcorn popping",
+  "scenes": [
+    {
+      "narration": "Every time you make popcorn, hundreds of tiny explosions go off in your kitchen. And you eat the pieces.",
+      "visual_query": "popcorn popping pot",
+      "on_screen_text": "Tiny explosions?"
+    },
+    {
+      "narration": "Each one of those little white clouds was, a few seconds earlier, a hard yellow seed you could break a tooth on.",
+      "visual_query": "popcorn kernels closeup"
+    },
+    {
+      "narration": "So what actually happens in that moment? Why does a hard seed suddenly burst into something soft and fluffy?",
+      "visual_query": "popcorn kernels pan"
+    },
+    {
+      "narration": "And why can't you do the same trick with a grain of rice, or a kernel of the sweet corn you eat on the cob?",
+      "visual_query": "rice grains bowl"
+    },
+    {
+      "narration": "In the next few minutes, we'll follow one single kernel from the bag to the bowl.",
+      "visual_query": "corn kernels hand"
+    },
+    {
+      "narration": "You'll find out what is hiding inside it, why it jumps, where the pop sound really comes from, and why some kernels never pop at all.",
+      "visual_query": "popcorn bowl table"
+    },
+    {
+      "narration": "Spoiler: every kernel is a tiny pressure cooker. Let's open one up.",
+      "visual_query": "pressure cooker steam",
+      "on_screen_text": "A tiny pressure cooker"
+    },
+    {
+      "narration": "Step one. Let's look at what a popcorn kernel is made of.",
+      "visual_query": "corn kernels macro",
+      "on_screen_text": "Step 1: inside the kernel"
+    },
+    {
+      "narration": "Popcorn is a special kind of corn. It grows on a cob in a field, just like the corn you know.",
+      "visual_query": "corn field summer"
+    },
+    {
+      "narration": "But each kernel has three simple parts. On the outside is a hard, shiny shell called the hull.",
+      "visual_query": "corn kernels closeup"
+    },
+    {
+      "narration": "Think of it as the kernel's jacket. A very tough, very tight jacket.",
+      "visual_query": "corn cob dry"
+    },
+    {
+      "narration": "Inside the jacket is mostly starch. That's the same stuff that makes bread, pasta and potatoes filling.",
+      "visual_query": "flour bread"
+    },
+    {
+      "narration": "And mixed into that starch is something you would never guess by looking at it. Water.",
+      "visual_query": "water drop"
+    },
+    {
+      "narration": "Not a lot. A popcorn kernel is only about fourteen percent water.",
+      "visual_query": "popcorn kernels jar",
+      "number": {
+        "value": 14,
+        "suffix": "%",
+        "prefix": "~",
+        "label": "water inside"
+      }
+    },
+    {
+      "narration": "That is a tiny drop, far too small to see. But that tiny drop is the engine of the whole show.",
+      "visual_query": "water droplet macro"
+    },
+    {
+      "narration": "Popcorn experts say kernels pop best with between thirteen and a half and fourteen percent water. Not much more, and not much less.",
+      "visual_query": "corn kernels"
+    },
+    {
+      "narration": "Step two. We turn on the heat.",
+      "visual_query": "gas stove flame",
+      "on_screen_text": "Step 2: the heat"
+    },
+    {
+      "narration": "As the pan gets hot, the heat slowly soaks into the kernel. The starch warms up, and so does that hidden drop of water.",
+      "visual_query": "frying pan stove"
+    },
+    {
+      "narration": "Now, you know what happens to water when it gets hot enough. It boils and turns into steam.",
+      "visual_query": "boiling water pot"
+    },
+    {
+      "narration": "Steam is water that has spread out into a gas. And a gas wants a lot more room than a liquid.",
+      "visual_query": "kettle steam"
+    },
+    {
+      "narration": "If you have ever seen a lid rattle on a pot of boiling water, you've watched steam pushing to get out.",
+      "visual_query": "pot lid steam"
+    },
+    {
+      "narration": "In a normal pot, the steam just escapes around the lid. Problem solved.",
+      "visual_query": "cooking pot steam"
+    },
+    {
+      "narration": "But inside a popcorn kernel, there is no lid to lift. The hull is sealed tight all the way around.",
+      "visual_query": "popcorn kernels pan"
+    },
+    {
+      "narration": "So the steam has nowhere to go. It just keeps building up, and pushing harder and harder from the inside.",
+      "visual_query": "pressure gauge"
+    },
+    {
+      "narration": "Step three. The pressure builds.",
+      "visual_query": "pressure gauge needle",
+      "on_screen_text": "Step 3: the pressure"
+    },
+    {
+      "narration": "Inside a heating kernel, the push gets to roughly ten times the normal air pressure all around you.",
+      "visual_query": "pressure cooker",
+      "number": {
+        "value": 10,
+        "suffix": "×",
+        "prefix": "~",
+        "label": "normal air pressure"
+      }
+    },
+    {
+      "narration": "That's a lot of push for something smaller than your fingernail.",
+      "visual_query": "corn kernel fingers"
+    },
+    {
+      "narration": "While all this is happening, something else changes too. The hot steam and heat soften the starch.",
+      "visual_query": "dough kneading"
+    },
+    {
+      "narration": "The hard starch turns into a soft, sticky goo, a bit like warm dough. Remember that goo. It will matter in a moment.",
+      "visual_query": "bread dough"
+    },
+    {
+      "narration": "The kernel keeps getting hotter. And the hull keeps holding on. Until it simply can't anymore.",
+      "visual_query": "popcorn kernels hot pan"
+    },
+    {
+      "narration": "Step four. The breaking point.",
+      "visual_query": "popcorn popping",
+      "on_screen_text": "Step 4: the breaking point"
+    },
+    {
+      "narration": "Scientists in France filmed popcorn with super fast cameras to find out exactly when this happens.",
+      "visual_query": "camera lens"
+    },
+    {
+      "narration": "They found that the magic number is about one hundred and eighty degrees Celsius. That's roughly three hundred and fifty degrees Fahrenheit.",
+      "visual_query": "oven thermometer",
+      "number": {
+        "value": 180,
+        "suffix": "°C",
+        "label": "the popping point"
+      }
+    },
+    {
+      "narration": "When they heated kernels to one hundred and seventy degrees, only about one in three of them popped.",
+      "visual_query": "popcorn kernels pan"
+    },
+    {
+      "narration": "But at one hundred and eighty degrees, ninety six percent of them popped. Almost every single one.",
+      "visual_query": "popcorn popping pot",
+      "number": {
+        "value": 96,
+        "suffix": "%",
+        "label": "popped at 180°C"
+      }
+    },
+    {
+      "narration": "At that point the hull finally cracks. And everything happens at once.",
+      "visual_query": "popcorn closeup"
+    },
+    {
+      "narration": "The pressure inside drops in an instant. The steam rushes out, and the soft starch goo puffs up like a balloon that suddenly has room.",
+      "visual_query": "balloon inflating"
+    },
+    {
+      "narration": "The starch blows up into a foam full of tiny air pockets. Then it cools in the air and hardens, almost right away.",
+      "visual_query": "popcorn macro"
+    },
+    {
+      "narration": "That crunchy white foam is the part you eat. In the French study, the kernels grew to about twice as wide.",
+      "visual_query": "popcorn bowl"
+    },
+    {
+      "narration": "Here is the fun bit: the kernel doesn't just crack open. It turns itself inside out.",
+      "visual_query": "popcorn white",
+      "on_screen_text": "Inside out!"
+    },
+    {
+      "narration": "The soft inside bursts through the hull and wraps around it. That's why you often find a little piece of yellow-brown shell stuck to your popcorn.",
+      "visual_query": "popcorn kernels hull"
+    },
+    {
+      "narration": "That bit of shell is the kernel's old jacket, now worn on the inside.",
+      "visual_query": "popcorn closeup"
+    },
+    {
+      "narration": "But here's where it gets weird. Popcorn doesn't just pop. It jumps.",
+      "visual_query": "popcorn jumping pan",
+      "on_screen_text": "Why does it jump?"
+    },
+    {
+      "narration": "You might think the steam blasts it into the air, like a little rocket. That's what most people guess.",
+      "visual_query": "popcorn popping"
+    },
+    {
+      "narration": "The high speed cameras showed something different. When the hull cracks, the soft starch first pushes out in one spot, like a little leg.",
+      "visual_query": "popcorn macro"
+    },
+    {
+      "narration": "That leg presses against the hot pan and squishes down, like a spring. Then it springs back, and kicks the whole kernel into the air.",
+      "visual_query": "spring metal"
+    },
+    {
+      "narration": "So popcorn jumps the same way you do. It bends its leg and pushes off the floor.",
+      "visual_query": "trampoline"
+    },
+    {
+      "narration": "The jump can be anything from a few millimeters to several centimeters high. And on the way up, the kernel often does a flip.",
+      "visual_query": "popcorn falling"
+    },
+    {
+      "narration": "The researchers compared it to a gymnast doing a somersault. Your popcorn is basically doing gymnastics in the pan.",
+      "visual_query": "gymnast somersault"
+    },
+    {
+      "narration": "And now the sound. You would think the pop is the sound of the hull cracking. It isn't.",
+      "visual_query": "popcorn pot lid",
+      "on_screen_text": "Where's the pop?"
+    },
+    {
+      "narration": "On the film, the first crack made no sound at all. The pop only started a split second later, as the hull burst wide open.",
+      "visual_query": "stopwatch"
+    },
+    {
+      "narration": "The scientists' best idea is that the sound comes from the steam itself, rushing out of the kernel all at once.",
+      "visual_query": "steam closeup"
+    },
+    {
+      "narration": "It's a bit like opening a bottle of fizzy water. The pop comes from the gas escaping, not from the bottle.",
+      "visual_query": "sparkling water bottle"
+    },
+    {
+      "narration": "They were careful to call this an idea, not a final answer. Even something as small as popcorn still has a little mystery left.",
+      "visual_query": "popcorn bowl"
+    },
+    {
+      "narration": "So why can't other grains do this? Why doesn't your rice jump out of the pan?",
+      "visual_query": "rice cooking pot",
+      "on_screen_text": "Why not rice?"
+    },
+    {
+      "narration": "Rice and wheat also have starch and a bit of water inside. The difference is the jacket.",
+      "visual_query": "wheat grains"
+    },
+    {
+      "narration": "Their outer layers are porous. That means they are full of tiny holes, like a sponge or a tea bag.",
+      "visual_query": "tea bag"
+    },
+    {
+      "narration": "When the water inside turns to steam, it just leaks out through those holes. The pressure never builds up.",
+      "visual_query": "rice grains"
+    },
+    {
+      "narration": "So instead of popping, those grains just dry out and toast. They get dry and crunchy, but they never pop.",
+      "visual_query": "toasted grains pan"
+    },
+    {
+      "narration": "Even regular corn, like the sweet corn you eat on the cob, can't do it. Its hull lets too much steam escape.",
+      "visual_query": "sweet corn cob"
+    },
+    {
+      "narration": "Popcorn's hull is different. It's thick, tight and almost watertight. It works like a lid that's screwed on until the very last moment.",
+      "visual_query": "jar lid"
+    },
+    {
+      "narration": "So the secret of popcorn isn't really the inside. It's the outside. A strong jacket that holds the steam in.",
+      "visual_query": "popcorn kernels jar"
+    },
+    {
+      "narration": "Now for the twist. What about those kernels left at the bottom of the bowl that never popped?",
+      "visual_query": "unpopped popcorn kernels",
+      "on_screen_text": "The leftovers"
+    },
+    {
+      "narration": "They have a funny old name. People call them old maids.",
+      "visual_query": "popcorn bowl bottom"
+    },
+    {
+      "narration": "Most people think they just didn't get hot enough. Sometimes that's true. But often the problem started long before you turned on the stove.",
+      "visual_query": "popcorn kernels"
+    },
+    {
+      "narration": "One reason is a crack. Even a tiny scratch in the hull lets the steam sneak out, just like it does in rice. No pressure, no pop.",
+      "visual_query": "corn kernels macro"
+    },
+    {
+      "narration": "Another reason is that the kernel has dried out. If too much of that tiny drop of water is gone, there just isn't enough steam to burst the hull.",
+      "visual_query": "dry corn kernels"
+    },
+    {
+      "narration": "And the third reason is the jacket itself. In two thousand five, food scientists at Purdue University in the United States tested fourteen kinds of popcorn.",
+      "visual_query": "corn field"
+    },
+    {
+      "narration": "Some kinds left only four percent of their kernels unpopped. The worst kind left forty seven percent. Almost half.",
+      "visual_query": "unpopped kernels",
+      "number": {
+        "value": 47,
+        "suffix": "%",
+        "label": "worst kind unpopped"
+      }
+    },
+    {
+      "narration": "The difference was in how neatly the tiny threads in the hull were lined up. The neater they were, the better the hull trapped the water inside.",
+      "visual_query": "corn kernels closeup"
+    },
+    {
+      "narration": "So an old maid isn't a lazy kernel. Most of the time, it's a kernel with a leaky jacket.",
+      "visual_query": "unpopped popcorn"
+    },
+    {
+      "narration": "That also gives you a simple kitchen tip. Keep your popcorn kernels in an airtight container, so they don't dry out.",
+      "visual_query": "glass jar kernels",
+      "on_screen_text": "Tip: keep it airtight"
+    },
+    {
+      "narration": "And people have known this trick for a very long time.",
+      "visual_query": "corn cobs old"
+    },
+    {
+      "narration": "Scientists digging along the coast of Peru found old corn cobs. Some of them are about six thousand seven hundred years old.",
+      "visual_query": "archaeology dig",
+      "number": {
+        "value": 6700,
+        "suffix": " years",
+        "label": "oldest cobs found"
+      }
+    },
+    {
+      "narration": "And the people who lived there were already eating some of their corn as popcorn.",
+      "visual_query": "peru coast"
+    },
+    {
+      "narration": "So long before movie theaters, people were already listening to that same little pop.",
+      "visual_query": "popcorn bowl"
+    },
+    {
+      "narration": "So, let's put it all together.",
+      "visual_query": "popcorn bowl table",
+      "on_screen_text": "The hidden why"
+    },
+    {
+      "narration": "A popcorn kernel is a tiny drop of water locked inside a tough, sealed jacket.",
+      "visual_query": "popcorn kernels jar"
+    },
+    {
+      "narration": "When you heat it, the water turns into steam, and the steam pushes until the jacket breaks at about one hundred and eighty degrees.",
+      "visual_query": "popcorn popping pot"
+    },
+    {
+      "narration": "Then the soft starch puffs into a foam, turns the kernel inside out, kicks off with its little leg, and lets out a pop of steam.",
+      "visual_query": "popcorn jumping"
+    },
+    {
+      "narration": "Popcorn pops because it can keep a secret, right up until it can't.",
+      "visual_query": "popcorn closeup"
+    },
+    {
+      "narration": "Next time you're at the bottom of the bowl, say goodbye to the old maids. They just had leaky jackets.",
+      "visual_query": "unpopped popcorn bowl"
+    },
+    {
+      "narration": "Here's a question for the comments: what everyday thing should we explain next? And if you'd like more hidden whys, you know where the subscribe button is.",
+      "visual_query": "popcorn bowl"
+    }
+  ],
+  "sources": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4345489/",
+    "https://www.popcorn.org/All-About-Popcorn/What-Makes-Popcorn-Pop",
+    "https://www.ipm.org/show/amomentofscience/2019-09-13/why-popcorn-pops-grains",
+    "https://www.sciencedaily.com/releases/2005/04/050415112829.htm",
+    "https://insider.si.edu/2012/01/ancient-popcorn-discovered-in-peru",
+    "https://yardandgarden.extension.iastate.edu/faq/what-proper-way-harvest-and-store-popcorn"
+  ],
+  "short": {
+    "title": "Why Does Popcorn Pop? #Shorts",
+    "description": "Every popcorn kernel is a tiny pressure cooker. Here's what happens at 180°C.\n\nSources:\n- https://pmc.ncbi.nlm.nih.gov/articles/PMC4345489/\n- https://www.popcorn.org/All-About-Popcorn/What-Makes-Popcorn-Pop\n\nFootage: Pixabay.\n\nThis video was produced with the help of AI tools (script assistance and synthetic voice). All facts were checked against the sources listed above.",
+    "tags": [
+      "shorts",
+      "explained",
+      "popcorn",
+      "kitchen science",
+      "science"
+    ],
+    "scenes": [
+      {
+        "narration": "Popcorn turns itself inside out. Here's why.",
+        "visual_query": "popcorn popping pot",
+        "on_screen_text": "Inside out?"
+      },
+      {
+        "narration": "Every kernel hides a tiny drop of water, sealed inside a tough, watertight shell.",
+        "visual_query": "popcorn kernels closeup"
+      },
+      {
+        "narration": "Heat turns that water into steam. The steam can't escape, so the pressure keeps building.",
+        "visual_query": "popcorn kernels pan"
+      },
+      {
+        "narration": "At about one hundred and eighty degrees Celsius, the shell finally cracks.",
+        "visual_query": "popcorn popping",
+        "number": {
+          "value": 180,
+          "suffix": "°C",
+          "label": "the popping point"
+        }
+      },
+      {
+        "narration": "The soft starch puffs into foam and bursts out through the shell. Rice and regular corn can't do this, because their shells leak steam.",
+        "visual_query": "popcorn bowl"
+      },
+      {
+        "narration": "Full breakdown on the channel.",
+        "visual_query": "popcorn closeup"
+      }
+    ]
+  }
+}

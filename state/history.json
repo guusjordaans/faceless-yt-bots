@@ -58,6 +58,46 @@
       "rendered_at": "2026-12-16T00:57Z",
       "release_tag": "video-20261215-why-ocean-salty",
       "notes": "Besluit Guus 16-12: onderwerp te lastig. Uploaden als PRIVÉ, niet publiceren."
+    },
+    {
+      "id": "20261217-why-popcorn-pops",
+      "title": "Why Does Popcorn Pop? (It Turns Itself Inside Out)",
+      "status": "queued",
+      "scheduled_for": "2026-12-17",
+      "pillar": "Everyday mysteries",
+      "created": "2026-12-16",
+      "has_short": true,
+      "script_check": "APPROVED"
+    },
+    {
+      "id": "20261218-why-sky-is-blue",
+      "title": "Why Is the Sky Blue and Not Violet?",
+      "status": "queued",
+      "scheduled_for": "2026-12-18",
+      "pillar": "Everyday mysteries",
+      "created": "2026-12-16",
+      "has_short": true,
+      "script_check": "APPROVED"
+    },
+    {
+      "id": "20261221-how-microwave-works",
+      "title": "How Does a Microwave Actually Heat Your Food?",
+      "status": "queued",
+      "scheduled_for": "2026-12-21",
+      "pillar": "How everyday things work",
+      "created": "2026-12-16",
+      "has_short": true,
+      "script_check": "APPROVED"
+    },
+    {
+      "id": "20261222-why-leap-years",
+      "title": "Why Do We Have Leap Years? (It's Not Just Every 4)",
+      "status": "queued",
+      "scheduled_for": "2026-12-22",
+      "pillar": "Everyday mysteries",
+      "created": "2026-12-16",
+      "has_short": true,
+      "script_check": "APPROVED"
     }
   ],
   "_format": "Elke video: {id, title, topic, status: queued|rendered|uploaded|failed, created, uploaded_at, youtube_url, notes}"
