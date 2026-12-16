@@ -129,6 +129,22 @@ BLOCK = {"logo", "brand", "coca", "cola", "pepsi", "advertising", "advertisement
 BLOCK_PHRASES = ("green screen", "chroma key", "coca-cola", "logo")
 
 
+def brightness(path):
+    """Average luma (0-255) of three frames of a clip; dark clips make unreadable B-roll."""
+    vals = []
+    for ss in ("1", "3", "5"):
+        try:
+            out = subprocess.run(["ffmpeg", "-ss", ss, "-i", str(path), "-frames:v", "1", "-vf",
+                                  "scale=64:-1,signalstats,metadata=print:key=lavfi.signalstats.YAVG",
+                                  "-f", "null", "-"], capture_output=True, text=True).stderr
+            m = re.findall(r"YAVG=([0-9.]+)", out)
+            if m:
+                vals.append(float(m[-1]))
+        except Exception:
+            pass
+    return sum(vals) / len(vals) if vals else 128.0
+
+
 def find_clip(query, min_secs, used, offline):
     """Return a local path to a stock video that really matches the query, or None.
 
@@ -142,7 +158,7 @@ def find_clip(query, min_secs, used, offline):
         return None
     words = query.split()
     tries = list(dict.fromkeys([query, " ".join(words[:3]), " ".join(words[:2])]))
-    best = None
+    cands = []
     for q in tries:
         try:
             data = _get("https://pixabay.com/api/videos/",
@@ -164,20 +180,23 @@ def find_clip(query, min_secs, used, offline):
             if overlap < min(len(want), 2):  # 1-2 word query: all words; longer: at least 2
                 continue
             score = (overlap, v.get("duration", 0) >= min_secs)
-            if best is None or score > best[0]:
-                best = (score, v, f)
-        if best:
+            cands.append((score, v, f))
+        if cands:
             break
-    if not best:
-        print(f"  no matching clip for '{query}' -> fallback card")
-        return None
-    try:
-        path = download(best[2]["url"], ".mp4")
-        used.add(best[1]["id"])
+    cands.sort(key=lambda c: c[0], reverse=True)
+    for score, v, f in cands[:6]:
+        try:
+            path = download(f["url"], ".mp4")
+        except Exception as e:
+            print(f"  download failed: {e}")
+            continue
+        if brightness(path) < 45:
+            print(f"  too dark, skipped clip {v['id']} for '{query}'")
+            continue
+        used.add(v["id"])
         return path
-    except Exception as e:
-        print(f"  download failed: {e}")
-        return None
+    print(f"  no matching clip for '{query}' -> fallback card")
+    return None
     words = query.split()
     tries = list(dict.fromkeys([query, " ".join(words[:2]), words[0]]))
     for q in tries:
@@ -211,9 +230,12 @@ def find_photo(query, offline):
     try:
         data = _get("https://pixabay.com/api/",
                     {"q": query[:100], "image_type": "photo", "orientation": "horizontal",
-                     "safesearch": "true", "min_width": 1280, "per_page": 5})
-        if data.get("hits"):
-            return download(data["hits"][0]["largeImageURL"], ".jpg")
+                     "safesearch": "true", "min_width": 1280, "per_page": 20})
+        want = _words(query)
+        for h in data.get("hits", []):
+            tags = _words(h.get("tags", ""))
+            if len(want & tags) >= min(len(want), 2) and not tags & BLOCK:
+                return download(h["largeImageURL"], ".jpg")
     except Exception as e:
         print(f"  Pixabay photo error: {e}")
     return None
