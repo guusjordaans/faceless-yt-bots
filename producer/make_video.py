@@ -127,8 +127,11 @@ BLOCK = {"logo", "brand", "coca", "cola", "pepsi", "advertising", "advertisement
          "chroma", "horror", "scary", "ghost", "halloween", "zombie", "creepy", "blood", "skull",
          "makita", "dewalt", "bosch", "spyder", "tesla", "chatgpt", "openai", "google", "facebook",
          "instagram", "tiktok", "youtube", "amazon", "microsoft", "netflix", "gallo", "heinz", "nutella",
-         "kellogg", "label", "packaging", "product", "injector", "syringe", "needle", "cinema", "movie",
-         "theater", "theatre", "film", "jar", "meat", "schnitzel", "steak", "text", "sign", "poster"}
+         "kellogg", "label", "packaging", "product", "injector", "syringe", "needle", "jar", "meat",
+         "schnitzel", "steak", "poster", "fly", "insect", "bug", "spider", "tornado", "storm", "hurricane",
+         "disaster", "fire", "smoke", "explosion"}
+BODY = {"eye", "hand", "finger", "face", "skin", "ear", "nose", "mouth", "head", "arm", "leg", "foot", "feet"}
+PERSON = {"human", "person", "woman", "man", "girl", "boy", "people", "child", "kid"}
 BLOCK_PHRASES = ("green screen", "chroma key", "coca-cola", "logo")
 
 
@@ -163,7 +166,15 @@ def has_text(path):
                 continue
             out = subprocess.run(["tesseract", str(img), "-", "--psm", "11"], capture_output=True,
                                  text=True, timeout=30).stdout
-            words = [w for w in re.findall(r"[A-Za-zЀ-ӿ]{3,}", out) if not w.isupper() or len(w) > 3]
+            try:  # only real words count: OCR reads fake "words" in textures like popcorn
+                from wordfreq import zipf_frequency as zf
+                words = [w for w in re.findall(r"[A-Za-z]{4,}", out)
+                         if zf(w.lower(), "en") >= 3.5 or (len(w) >= 5 and zf(w.lower(), "en") >= 2.5)]
+                words += re.findall(r"[\u0400-\u04FF]{4,}", out)  # Cyrillic text (foreign ads)
+                if words:
+                    words *= 2
+            except ImportError:
+                words = [w for w in re.findall(r"[A-Za-z\u0400-\u04FF]{3,}", out) if not w.isupper() or len(w) > 3]
             hits = max(hits, len(words))
         except Exception:
             pass
@@ -206,6 +217,8 @@ def find_clip(query, min_secs, used, offline, must=frozenset()):
             overlap = len(want & tags)
             need = must & want  # topic word in the query (e.g. "popcorn") must really be in the tags
             if need and not need <= tags:
+                continue
+            if want & BODY and not tags & PERSON:  # "eye macro" must not become a housefly
                 continue
             if overlap < min(len(want), 2):  # 1-2 word query: all words; longer: at least 2
                 continue
@@ -516,10 +529,10 @@ def make(script, out_dir, offline=False):
         secs = speech + PAD
         clip = find_clip(sc.get("visual_query", s["title"]), secs, used, offline, must)
         offset = 0.0
-        if clip is None and pool and pool_i < 2 * len(pool) and not (prev_pool and len(pool) == 1):
+        if clip is None and pool and pool_i < (2 if len(pool) >= 12 else 3) * len(pool) and not (prev_pool and len(pool) == 1):
             # each pool clip max 2x per video, never the same one twice in a row
             clip = pool[pool_i % len(pool)]
-            offset = 5.0 if pool_i >= len(pool) else 0.0  # second use starts later in the clip
+            offset = 5.0 * ((pool_i // len(pool)) % 2)  # second use starts later in the clip
             pool_i += 1
             topic_scenes += 1
         prev_pool = clip is not None and clip in pool
