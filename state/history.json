@@ -92,7 +92,7 @@
     {
       "id": "20261221-how-microwave-works",
       "title": "How Does a Microwave Actually Heat Your Food?",
-      "status": "rendered",
+      "status": "queued",
       "scheduled_for": "2026-12-21",
       "pillar": "How everyday things work",
       "created": "2026-12-16",
@@ -100,7 +100,7 @@
       "script_check": "APPROVED",
       "release_tag": "video-20261221-how-microwave-works",
       "rendered_at": "2026-12-16T17:07Z",
-      "video_check": "REJECTED 16-12 (logo/off-topic), opnieuw renderen"
+      "video_check": "REJECTED 16-12 v6 (taurus/beko, cocktail, fence), opnieuw met id-registratie"
     },
     {
       "id": "20261222-why-leap-years",

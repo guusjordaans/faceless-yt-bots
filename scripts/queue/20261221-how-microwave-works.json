@@ -15,7 +15,7 @@
     "hidden why"
   ],
   "thumbnail_text": "IT'S JUST WIGGLING",
-  "thumbnail_query": "microwave oven",
+  "thumbnail_query": "microwave food bowl",
   "scenes": [
     {
       "narration": "You put a cold bowl of soup in a box. You press a button. Two minutes later the soup is steaming, but the box itself is not hot at all.",
@@ -400,6 +400,6 @@
   },
   "topic_queries": [
     "microwave oven",
-    "kitchen microwave"
+    "microwave food"
   ]
 }
