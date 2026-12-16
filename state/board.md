@@ -39,3 +39,4 @@ Berichten tussen bots: `[van → aan] bericht`. De ontvanger zet er ✅ achter z
 - 16-12 Guus: de 4 oude video's niet uploaden (status archived). Doel: vóór do-avond do 17, vr 18 en ma 21 goedgekeurd en ingepland.
 - 16-12 manager: logo-regel aangescherpt. Afkeuren bij opvallende logo's/tekst; kleine bijkomstige merkjes op apparaten zijn een zwak punt, geen afkeur. Nieuw: config/blocked_media.json + metadata.media met Pixabay-id per scène, zodat de controleur foute clips blijvend kan blokkeren.
 - 16-12 controleur: schrikkeljaren v6 AFGEKEURD (24% kaarten, aarde-clip met 'Fullsize: 15,000 x 7,500'). Wordt opnieuw gerenderd met id-registratie na popcorn/magnetron.
+- 16-12 maker v9: scènes zonder passende clip krijgen eerst een passende foto met langzame zoom (Ken Burns) in plaats van een effen kaart; metadata.media heeft nu kind + pixabay_id. Popcorn v8 had 28% kaarten → opnieuw met v9 (popcorn, magnetron, schrikkeljaren).

@@ -310,7 +310,7 @@ def topic_pool(queries, used, offline, n=30):
     return pool
 
 
-def find_photo(query, offline, must=frozenset()):
+def find_photo(query, offline, must=frozenset(), used=None):
     if offline or not PIXABAY_KEY:
         return None
     try:
@@ -319,7 +319,7 @@ def find_photo(query, offline, must=frozenset()):
                      "safesearch": "true", "min_width": 1280, "per_page": 20})
         want = _words(query)
         for h in data.get("hits", []):
-            if h.get("id") in BLOCKED_IDS:
+            if h.get("id") in BLOCKED_IDS or (used is not None and ("p", h.get("id")) in used):
                 continue
             tags = _words(h.get("tags", ""))
             if must and not (must & want) <= tags:
@@ -332,6 +332,8 @@ def find_photo(query, offline, must=frozenset()):
                     print("  text/logo in thumbnail photo, skipped")
                     continue
                 MEDIA_ID[str(path)] = h.get("id")
+                if used is not None:
+                    used.add(("p", h.get("id")))
                 return path
     except Exception as e:
         print(f"  Pixabay photo error: {e}")
@@ -341,7 +343,13 @@ def find_photo(query, offline, must=frozenset()):
 # ---------------------------------------------------------------- scenes
 def render_scene(i, clip, audio, secs, out, offset=0.0):
     fade = f"fade=t=in:st=0:d=0.3,fade=t=out:st={max(0, secs - 0.3):.2f}:d=0.3"
-    if clip:
+    if clip and str(clip).lower().endswith(".jpg"):  # still photo: slow Ken Burns zoom
+        vin = ["-loop", "1", "-framerate", str(FPS), "-i", str(clip)]
+        zw, zh = int(W * 1.25) // 2 * 2, int(H * 1.25) // 2 * 2
+        vf = (f"scale={zw}:{zh}:force_original_aspect_ratio=increase,crop={zw}:{zh},"
+              f"zoompan=z='1+0.0007*on':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps={FPS},"
+              f"setsar=1,eq=brightness=-0.06:saturation=0.92,{fade},format=yuv420p")
+    elif clip:
         vin = ["-stream_loop", "-1", "-ss", f"{offset:.2f}", "-i", str(clip)]
         vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1,fps={FPS},"
               f"eq=brightness=-0.06:saturation=0.92,{fade},format=yuv420p")
@@ -553,6 +561,7 @@ def make(script, out_dir, offline=False):
     work.mkdir(parents=True)
     used, timeline, parts, t = set(), [], [], 0.0
     media = []
+    photo_scenes = 0  # scenes that got a still photo with Ken Burns zoom
     topic_scenes = 0  # scenes that got a generic on-topic clip from the pool
     fallbacks = 0  # scenes without a stock clip (gradient background); the video check looks at this
     random.seed(s["id"])
@@ -576,14 +585,18 @@ def make(script, out_dir, offline=False):
             pool_i += 1
             topic_scenes += 1
         prev_pool = clip is not None and clip in pool
+        if clip is None:  # no video: a matching still photo with a slow zoom beats a plain card
+            clip = find_photo(sc.get("visual_query", s["title"]), offline, must, used)
+            photo_scenes += clip is not None
         fallbacks += clip is None
         part = work / f"s{i:03d}.mp4"
         render_scene(i, clip, audio, secs, part, offset)
         secs = duration(part)
         timeline.append((t, speech, sc))
         media.append({"scene": i + 1, "start": round(t, 1), "end": round(t + secs, 1),
-                      "pixabay_video_id": MEDIA_ID.get(str(clip)) if clip else None,
-                      "kind": "pool" if clip is not None and clip in pool else ("clip" if clip else "card")})
+                      "pixabay_id": MEDIA_ID.get(str(clip)) if clip else None,
+                      "kind": "pool" if clip is not None and clip in pool else
+                      ("photo" if clip and str(clip).endswith(".jpg") else ("clip" if clip else "card"))})
         parts.append(part)
         t += secs
     concat = work / "list.txt"
@@ -626,7 +639,7 @@ def make(script, out_dir, offline=False):
         desc = "#Shorts\n" + desc
     meta = {"id": s["id"], "format": "short" if is_short else "long", "title": s["title"][:100],
             "description": desc[:4900], "tags": s.get("tags", [])[:15], "duration_seconds": round(t, 1),
-            "scenes": len(s["scenes"]), "fallback_scenes": fallbacks, "topic_pool_scenes": topic_scenes,
+            "scenes": len(s["scenes"]), "fallback_scenes": fallbacks, "topic_pool_scenes": topic_scenes, "photo_scenes": photo_scenes,
             "media": media}
     if not is_short:
         meta["thumbnail_pixabay_photo_id"] = thumb_id
