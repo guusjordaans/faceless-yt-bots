@@ -29,7 +29,8 @@ def sh(*cmd, cwd=None, check=True):
 def main():
     hist = json.loads((ROOT / "state" / "history.json").read_text())
     pending = [v for v in hist["videos"] if v.get("status") in ("video_approved", "upload_private") and v.get("release_tag")]
-    pending.sort(key=lambda v: (v.get("status") != "upload_private", v.get("scheduled_for") or "9999"))
+    # ingeplande (openbare) video's eerst: de launch mag nooit wachten op privé-archiefvideo's
+    pending.sort(key=lambda v: (v.get("status") == "upload_private", v.get("scheduled_for") or "9999"))
     pending = pending[:4]  # only the next 3 uploads: keeps each force-push well under GitHub's size limits
     work = ROOT / "out" / "upload-branch"
     if work.exists():
