@@ -45,3 +45,4 @@ Berichten tussen bots: `[van → aan] bericht`. De ontvanger zet er ✅ achter z
 - 16-12 animator: popcorn.py met 12 eigen scènes (doorsnede, stoom, druk, barst, binnenstebuiten, sprong, tijdlijn), 58 scènes op maat. Opnieuw renderen voor vr 18.
 - 16-12 Guus: ondergrens videocontrole 7/10 (hoeft niet per se 8); streefcijfer 8+.
 - 16-12 Guus: voortaan elke dag een video (ook za/zo), het weekend is ook om achterstand in te halen. config: uploads_per_week 7.
+- 16-12 controleur: popcorn-anim v2 VIDEO_APPROVED 7/10 (vr 18). Naar 8+: (1) achter cijfers de animatie op 30–40% laten doorschijnen + klein burstje, (2) generieke icoonparen vervangen door eigen tekeningen (bv. korrel die salto maakt), (3) thumbnail met eigen getekende korrel midden in de pop, (4) Short: animatie groter/verticaal gecentreerd, onderste 40% niet leeg, (5) ondertitels direct vol zichtbaar (kortere fade).
