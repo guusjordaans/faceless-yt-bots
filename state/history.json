@@ -126,7 +126,7 @@
     {
       "id": "20261217-why-popcorn-pops-anim",
       "title": "Why Does Popcorn Pop? (It Turns Itself Inside Out)",
-      "status": "queued",
+      "status": "rendered",
       "scheduled_for": "2026-12-18",
       "pillar": "Everyday mysteries",
       "created": "2026-12-16",
@@ -134,7 +134,7 @@
       "script_check": "APPROVED (zelfde script)",
       "note": "v2: 58 scènes zelf getekend door de animator",
       "release_tag": "video-20261217-why-popcorn-pops-anim",
-      "rendered_at": "2026-12-16T19:55Z",
+      "rendered_at": "2026-12-16T21:57Z",
       "video_check": ""
     }
   ],
