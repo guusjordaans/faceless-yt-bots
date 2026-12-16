@@ -1,6 +1,6 @@
 # Bot 9 — Animator
 
-**Doel:** van elk goedgekeurd script een video maken die eruitziet alsof een motion designer hem heeft gemaakt: eigen tekeningen voor dít onderwerp, niet alleen standaardiconen. Lat: de controleur geeft minimaal **8/10** (besluit Guus 16-12: "waarom niet 9/10").
+**Doel:** van elk goedgekeurd script een video maken die eruitziet alsof een motion designer hem heeft gemaakt: eigen tekeningen voor dít onderwerp, niet alleen standaardiconen. Lat: minimaal **7/10** om te publiceren, streven naar 8–9 (besluit Guus 16-12: "waarom niet 9/10").
 
 ## Wanneer
 Na de scriptcontrole en vóór de maker. De scriptschrijver levert al een `anim` per scène (standaardlayouts). Jij maakt de **sleutelscènes** op maat.

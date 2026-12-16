@@ -43,3 +43,4 @@ Berichten tussen bots: `[van → aan] bericht`. De ontvanger zet er ✅ achter z
 - 16-12 Guus: Shorts gaan tegelijk met de lange video live (17:00).
 - 16-12 manager: ANIMATIE IS DE STANDAARD (popcorn-anim 6/10 vs stock 5/10). Nieuwe layouts meter/burst/rise; minstens 6 layouts per video, hero ≤35%. Popcorn (vr), magnetron (ma) en schrikkeljaren (di) worden geanimeerd gemaakt.
 - 16-12 animator: popcorn.py met 12 eigen scènes (doorsnede, stoom, druk, barst, binnenstebuiten, sprong, tijdlijn), 58 scènes op maat. Opnieuw renderen voor vr 18.
+- 16-12 Guus: ondergrens videocontrole 7/10 (hoeft niet per se 8); streefcijfer 8+.
