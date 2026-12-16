@@ -3,7 +3,10 @@
 ## Visie (12 maanden)
 **Hidden Why**: een herkenbaar Engelstalig uitlegkanaal voor nieuwsgierige 16–35-jarigen: "korte vraag, verrassend antwoord, helder uitgelegd".
 
-## Beeldstijl: eigen animaties (16-12-2026, besluit Guus na test)
+## Beeldstijl: animatie afgewisseld met echte beelden (16-12-2026 avond, besluit Guus)
+Guus: "ik wil dat je in de video's animaties afwisselt met een beetje plaatjes en video's vanaf nu". **Vanaf nu: ca. 70% eigen animatie, 30% echt beeld** (half stockvideo, half foto's met langzame zoom). Uitleg, mechanisme en getallen altijd geanimeerd; echt beeld voor herkenbare momenten uit het echte leven, letterlijk passend bij de zin, nooit meer dan 2 achter elkaar. Dit vervangt "alle video's geanimeerd" hieronder.
+
+## Beeldstijl: eigen animaties (16-12-2026, besluit Guus na test — vervangen door de regel hierboven)
 Test op popcorn: de stockversie scoorde 5/10 (herhaalde clips, lege kaarten, 4× afgekeurd om logo's). De geanimeerde versie scoorde 6/10: elke scène klopt, er is geen logo-risico en hij past in de huisstijl. Guus: "als dat beter werkt, houd het dan zo voor altijd". **Alle video's zijn voortaan geanimeerd.** Volgende stap: meer variatie (meter, burst, rise) tegen eentonigheid.
 
 ## Koerswijziging 16-12-2026 (opdracht van Guus)

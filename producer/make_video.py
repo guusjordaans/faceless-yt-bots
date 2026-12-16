@@ -627,7 +627,11 @@ def make(script, out_dir, offline=False):
             parts.append(part)
             t += secs
             continue
-        clip = find_clip(sc.get("visual_query", s["title"]), secs, used, offline, must)
+        want_photo = sc.get("media") == "photo"  # script asks for a still photo (Ken Burns) instead of a clip
+        clip = find_photo(sc.get("visual_query", s["title"]), offline, must, used) if want_photo else None
+        photo_scenes += clip is not None
+        if clip is None:
+            clip = find_clip(sc.get("visual_query", s["title"]), secs, used, offline, must)
         offset = 0.0
         if clip is None and pool and pool_i < (2 if len(pool) >= 12 else 3) * len(pool) and not (prev_pool and len(pool) == 1):
             # each pool clip max 2x per video, never the same one twice in a row

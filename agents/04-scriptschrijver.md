@@ -15,14 +15,25 @@ Jij schrijft het complete Engelstalige script voor één uitlegvideo, op basis v
 
 Lengte: `video_length_minutes` × `words_per_minute` woorden: **9–11 minuten ≈ 1350–1650 woorden**. Een video van 10 minuten moet die lengte verdienen. Geen opvulling: gebruik 4–6 uitlegstappen, voorbeelden uit het echte leven, één misverstand dat je rechtzet en halverwege een "re-hook" ("But here's where it gets weird…") om kijkers vast te houden.
 
-## Beeld: eigen animaties (standaard sinds 16-12, besluit Guus)
-We gebruiken geen stockbeelden meer. Elk script krijgt `"style": "animated"` en `"thumbnail_icon"`, en **elke scène** (ook in `short.scenes`) een `anim`-object. De maker tekent dat in onze huisstijl. De specificatie staat bovenaan `producer/anim.py`.
-- Layouts: `hero`, `pair`, `flow`, `grid`, `bars`, `meter`, `burst`, `rise`. Gebruik er per video minstens 6 verschillende. Zet nooit 3 scènes achter elkaar met dezelfde layout, en zet `hero` in maximaal 35% van de scènes.
+## Beeld: animaties afgewisseld met stockvideo's en foto's (besluit Guus 16-12, avond)
+De basis blijft onze eigen animatie, maar we wisselen af met echte beelden. Elk script krijgt `"style": "animated"` en `"thumbnail_icon"`. Per scène kies je:
+- **Animatie** (standaard): de scène krijgt een `anim`-object, getekend in onze huisstijl. De specificatie staat bovenaan `producer/anim.py`.
+- **Stockvideo**: géén `anim`, wel een concrete `visual_query` (zie hieronder). De maker zoekt een clip bij Pixabay.
+- **Foto**: géén `anim`, wel `"media": "photo"` en een concrete `visual_query`. De maker toont een stilstaande foto met langzame zoom.
+
+**Verhouding per lange video:** ca. **70% animatie, 30% echt beeld**, waarvan ongeveer de helft stockvideo en de helft foto (dus bij 60 scènes: ±42 animatie, ±9 video, ±9 foto). Short: 1–2 van de scènes met echt beeld, de rest animatie.
+- **Animatie** voor alles wat uitgelegd moet worden: de hook, elke "hoe werkt het"-stap, het mechanisme, getallen (`number`), de plottwist en het slot.
+- **Echt beeld** voor herkenbare momenten uit het echte leven: "you open the microwave", een zonsondergang, een veld, een stad, mensen die iets doen. Het beeld moet letterlijk tonen wat de zin zegt; geen sfeerplaatjes.
+- Nooit meer dan 2 scènes met echt beeld achter elkaar; verspreid ze over de hele video (ongeveer om de 3–4 scènes één).
+- Scènes met een `number` zijn altijd animatie.
+
+Regels voor de animaties:
+- Layouts: `hero`, `pair`, `flow`, `grid`, `bars`, `meter`, `burst`, `rise`. Gebruik er per video minstens 6 verschillende. Zet nooit 3 scènes achter elkaar met dezelfde layout, en zet `hero` in maximaal 35% van de animatiescènes.
 - Iconen zijn Lucide-iconen: de naam moet bestaan als `producer/icons/<naam>.svg`. Zoek ze op in `producer/icons/tags.json` en controleer elke naam met een script.
 - Het beeld toont letterlijk wat de zin zegt. Kies het icoon dat het begrip echt laat zien, geen vaag symbool. Gebruik hetzelfde icoon maximaal 8× per video.
 - Labels max. 4 woorden, alleen voor een kernwoord, een getal of een contrast. De ondertitels tonen de zin al.
 - Een scène met `number` krijgt ook een `anim` (de maker toont dan alleen de achtergrond).
-- `visual_query` mag blijven staan (reserve), maar wordt niet meer gebruikt.
+- Geef ook animatiescènes een `visual_query` (reserve).
 
 ## Toegankelijk voor iedereen (verplicht)
 - Schrijf voor een slimme 12-jarige: elke zin moet in één keer te snappen zijn. Geen vakwoorden zonder directe uitleg in gewone taal ("tiny bits of water called molecules" mag; "the dipole moment" niet).

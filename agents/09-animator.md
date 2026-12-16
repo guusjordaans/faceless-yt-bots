@@ -10,6 +10,7 @@ Na de scriptcontrole en vóór de maker. De scriptschrijver levert al een `anim`
 2. In het script zet je bij die scènes `"anim": {"layout": "custom", "module": "<onderwerp>", "fn": "<functie>", "icon": "<reserve-icoon>", "label": "..."}`.
 
 ## Hoeveel en welke
+- **Scènes zonder `anim` (stockvideo of `"media": "photo"`) blijven zo** (besluit Guus 16-12: animatie afwisselen met echte beelden, ca. 70/30). Zet daar geen animatie op, behalve als het beeld onmogelijk te vinden is; meld dat dan in `state/manager_log.md`.
 - Minimaal **20 scènes per lange video** op maat, waaronder: de hook (eerste 3 scènes), elke "hoe werkt het"-stap, het spannendste moment, de mythe/plottwist en het slot. Ook de Short: de hook en de kernscène.
 - Maak **6–12 verschillende functies**. Eén functie mag in meerdere scènes terugkomen met andere labels of parameters via `a`.
 - Teken **het mechanisme zelf**: een doorsnede, deeltjes die bewegen, golven, druk die oploopt, iets dat breekt, draait, groeit of stroomt, een tijdlijn, een kaart. Geen clipart: echte, simpele uitleg-tekeningen zoals in Kurzgesagt of TED-Ed, maar dan in onze vlakke stijl (Ink-achtergrond, Panel-vlakken, gele accenten, witte lijnen).
