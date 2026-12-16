@@ -245,7 +245,7 @@ def find_clip(query, min_secs, used, offline, must=frozenset()):
     return None
 
 
-def topic_pool(queries, used, offline, n=24):
+def topic_pool(queries, used, offline, n=30):
     """On-topic clips (tags must contain every word of a topic query) used when a scene's own
     query finds nothing: a related shot of the subject beats a plain card (video check 16-12)."""
     pool = []
@@ -529,10 +529,10 @@ def make(script, out_dir, offline=False):
         secs = speech + PAD
         clip = find_clip(sc.get("visual_query", s["title"]), secs, used, offline, must)
         offset = 0.0
-        if clip is None and pool and pool_i < (2 if len(pool) >= 12 else 3) * len(pool) and not (prev_pool and len(pool) == 1):
+        if clip is None and pool and pool_i < (2 if len(pool) >= 20 else 3 if len(pool) >= 12 else 4) * len(pool) and not (prev_pool and len(pool) == 1):
             # each pool clip max 2x per video, never the same one twice in a row
             clip = pool[pool_i % len(pool)]
-            offset = 5.0 * ((pool_i // len(pool)) % 2)  # second use starts later in the clip
+            offset = (0.0, 5.0, 10.0, 2.5)[(pool_i // len(pool)) % 4]  # second use starts later in the clip
             pool_i += 1
             topic_scenes += 1
         prev_pool = clip is not None and clip in pool
