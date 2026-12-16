@@ -47,7 +47,7 @@
     },
     {
       "narration": "We'll also bust one popular trick that you should never try with your phone.",
-      "visual_query": "kitchen freezer door open",
+      "visual_query": "freezer ice",
       "on_screen_text": ""
     },
     {
@@ -57,7 +57,7 @@
     },
     {
       "narration": "The battery in your phone is a lithium-ion battery. Inside, there are two sides.",
-      "visual_query": "lithium battery cells",
+      "visual_query": "",
       "on_screen_text": "Lithium-ion"
     },
     {
@@ -102,7 +102,7 @@
     },
     {
       "narration": "Before that, the main rechargeable batteries were lead batteries, like the one in a car, and nickel-cadmium. Not exactly pocket friendly.",
-      "visual_query": "old car battery engine",
+      "visual_query": "",
       "on_screen_text": "Lead and nickel"
     },
     {
@@ -127,7 +127,7 @@
     },
     {
       "narration": "Today the same basic design powers phones, laptops, and electric cars. And they all share the same weakness in the cold.",
-      "visual_query": "laptop phone desk",
+      "visual_query": "",
       "on_screen_text": ""
     },
     {
@@ -202,7 +202,7 @@
     },
     {
       "narration": "Say the battery has about three point seven volts available, and the phone needs at least three point four to stay on.",
-      "visual_query": "battery voltage meter",
+      "visual_query": "",
       "on_screen_text": "3.7 volts vs 3.4"
     },
     {
@@ -262,7 +262,7 @@
     },
     {
       "narration": "Apple says the same thing in its own support pages. Very cold conditions can temporarily shorten battery life, and the device might turn off.",
-      "visual_query": "person reading laptop screen",
+      "visual_query": "",
       "on_screen_text": "Temporary"
     },
     {
@@ -302,7 +302,7 @@
     },
     {
       "narration": "This is also why some phones quietly limit their peak performance as the battery ages. It's a way to avoid those sudden shutdowns.",
-      "visual_query": "smartphone settings battery health",
+      "visual_query": "",
       "on_screen_text": ""
     },
     {
@@ -317,12 +317,12 @@
     },
     {
       "narration": "Below that range, you lose battery life for a while. Above it, the damage can be permanent.",
-      "visual_query": "car dashboard sun",
+      "visual_query": "",
       "on_screen_text": ""
     },
     {
       "narration": "Heat speeds up the chemical side reactions that slowly wear a battery out. A phone left on a hot car dashboard ages faster than one left in the snow.",
-      "visual_query": "car parked hot summer",
+      "visual_query": "",
       "on_screen_text": "Heat ages batteries"
     },
     {
@@ -362,7 +362,7 @@
     },
     {
       "narration": "Which brings us to that trick I promised to bust. Some people say you can revive a tired battery by putting it in the freezer.",
-      "visual_query": "kitchen freezer frost",
+      "visual_query": "freezer ice",
       "on_screen_text": "The freezer myth"
     },
     {
@@ -372,7 +372,7 @@
     },
     {
       "narration": "But battery makers recommend storing batteries at room temperature. And slowing chemistry down is not the same as repairing a battery.",
-      "visual_query": "repair tools table",
+      "visual_query": "",
       "on_screen_text": "Cold doesn't repair"
     },
     {
@@ -397,17 +397,17 @@
     },
     {
       "narration": "The same physics explains why electric cars lose range in winter.",
-      "visual_query": "electric car snow",
+      "visual_query": "",
       "on_screen_text": "Same for cars"
     },
     {
       "narration": "Their huge battery packs face the same thick electrolyte and higher resistance. And on top of that, the car has to heat the cabin.",
-      "visual_query": "electric car charging winter",
+      "visual_query": "",
       "on_screen_text": ""
     },
     {
       "narration": "That's why many electric cars warm up their batteries before fast charging in the cold.",
-      "visual_query": "car charging station",
+      "visual_query": "",
       "on_screen_text": ""
     },
     {

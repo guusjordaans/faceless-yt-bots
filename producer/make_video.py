@@ -125,7 +125,9 @@ BLOCK = {"logo", "brand", "coca", "cola", "pepsi", "advertising", "advertisement
          "audi", "ferrari", "apple", "iphone", "samsung", "nike", "adidas", "mcdonald", "starbucks", "covid",
          "coronavirus", "pandemic", "mask", "military", "soldier", "army", "navy", "police", "war", "weapon",
          "gun", "protest", "politic", "flag", "church", "religion", "bikini", "lingerie", "greenscreen",
-         "chroma", "horror", "scary", "ghost", "halloween", "zombie", "creepy", "blood", "skull"}
+         "chroma", "horror", "scary", "ghost", "halloween", "zombie", "creepy", "blood", "skull",
+         "makita", "dewalt", "bosch", "spyder", "tesla", "chatgpt", "openai", "google", "facebook",
+         "instagram", "tiktok", "youtube", "amazon", "microsoft", "netflix"}
 BLOCK_PHRASES = ("green screen", "chroma key", "coca-cola", "logo")
 
 
