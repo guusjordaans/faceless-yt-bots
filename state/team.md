@@ -30,3 +30,7 @@ Alle bots behalve de uploader draaien samen in één sessie: de **teamdag** (dag
 
 ## Beschikbare momenten voor nieuwe bots
 Teamdag (dagelijks 21:13; op zondag na de manager) · uploadrun (4× per dag, met browser op de Mac).
+
+
+## Nieuw sinds 16-12: Bot 9 — Animator (`agents/09-animator.md`)
+Aangenomen door de manager op verzoek van Guus (doel: 9/10-kwaliteit). Maakt per video eigen getekende sleutelscènes in code (`producer/scenes/<onderwerp>.py`). Volgorde: scriptschrijver → controleur (script) → **animator** → maker → controleur (video, lat 8/10) → uploader.

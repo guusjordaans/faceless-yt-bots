@@ -10,6 +10,9 @@ A scene gets an `anim` object (written by the scriptwriter):
   {"layout": "burst", "icon": "bean", "to_icon": "popcorn", "label": "pop!"}       (swells, shakes, explodes, new icon)
   {"layout": "rise", "value": 85, "icon": "flame", "label": "180°C"}              (column fills up like a thermometer)
   {"layout": "backdrop"}   (only the moving background: used under big animated numbers)
+  {"layout": "custom", "module": "popcorn", "fn": "kernel_cross_section", "icon": "bean"}
+      hand-drawn scene by the animator bot (producer/scenes/<module>.py, see agents/09-animator.md);
+      "icon" is the fallback if the function fails.
 Icons are Lucide icons (ISC licence, producer/icons). motion: float | pulse | spin | shake | rise | grow | none.
 Colours: Ink #0B0F17, Panel #161D2B, Yellow #FFD23F, White #F5F7FA, Muted #8B95A8.
 """
@@ -355,6 +358,31 @@ def _lay_rise(self, c, a, t, dur):
                56 if not self.short else 46, alpha=ease_out((t - 1.0) / 0.4), box=True)
 
 
+def _lay_custom(self, c, a, t, dur):
+    """Hand-made scene by the animator bot: producer/scenes/<module>.py, function <fn>(c, p, t, dur, a)."""
+    try:
+        fn = _custom_fn(a["module"], a["fn"])
+        c.save()
+        fn(c, self, t, dur, a)
+        c.restore()
+    except Exception as e:  # never break a render: fall back to a hero with the given icon
+        if not getattr(self, "_warned", False):
+            print(f"  custom scene {a.get('module')}.{a.get('fn')} failed: {e!r} -> hero fallback")
+            self._warned = True
+        self.lay_hero(c, {"icon": a.get("icon", "circle-help"), "label": a.get("label", "")}, t, dur)
+
+
+@lru_cache(maxsize=64)
+def _custom_fn(module, fn):
+    import importlib.util
+    path = Path(__file__).parent / "scenes" / f"{module}.py"
+    spec = importlib.util.spec_from_file_location(f"scenes_{module}", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return getattr(mod, fn)
+
+
+Painter.lay_custom = _lay_custom
 Painter.lay_meter = _lay_meter
 Painter.lay_burst = _lay_burst
 Painter.lay_rise = _lay_rise
