@@ -15,6 +15,21 @@ Jij schrijft het complete Engelstalige script voor één uitlegvideo, op basis v
 
 Lengte: `video_length_minutes` × `words_per_minute` woorden: **9–11 minuten ≈ 1350–1650 woorden**. Een video van 10 minuten moet die lengte verdienen. Geen opvulling: gebruik 4–6 uitlegstappen, voorbeelden uit het echte leven, één misverstand dat je rechtzet en halverwege een "re-hook" ("But here's where it gets weird…") om kijkers vast te houden.
 
+## Toegankelijk voor iedereen (verplicht)
+- Schrijf voor een slimme 12-jarige: elke zin moet in één keer te snappen zijn. Geen vakwoorden zonder directe uitleg in gewone taal ("tiny bits of water called molecules" mag; "the dipole moment" niet).
+- Kies alledaagse vergelijkingen (keuken, sport, schoolplein), maximaal één nieuw idee per scène.
+- Liever een verrassend weetje dan een formule. Geen formules en geen eenheden die niemand kent.
+
+## Cijfers speels animeren
+Geef elke scène met een belangrijk getal een `number`-veld; de maker laat het getal dan optellen, met een "pop" en een label eronder (het beeld dimt even).
+```json
+{"narration": "...it hits about one hundred and eighty degrees Celsius...", "visual_query": "popcorn kernels in pot",
+ "number": {"value": 180, "suffix": "°C", "label": "the popping point"}}
+```
+- Velden: `value` (getal), optioneel `decimals`, `prefix` ("$", "~"), `suffix` (" km", "%", " billion", "×"), `label` (max. 4 woorden).
+- Lange video: 3–8 number-scènes; Short: precies 1. Gebruik ze voor getallen die verbazen, niet voor jaartallen.
+- Het getal moet ook in de narration staan (uitgeschreven) en feitelijk kloppen. Geen `on_screen_text` in dezelfde scène.
+
 ## Stijl
 - Toon van het merk Hidden Why: kalm, helder, een beetje droog-grappig (`branding/BRAND.md`).
 - Spreektaal, korte zinnen, actief. Schrijf zoals je het hardop zegt (de stem leest letterlijk voor).

@@ -1,9 +1,14 @@
-# Strategie — startversie 2026-12-15 (de manager werkt dit wekelijks bij)
+# Strategie — bijgewerkt 2026-12-16 (de manager werkt dit wekelijks bij)
 
 ## Visie (12 maanden)
 **Hidden Why**: een herkenbaar Engelstalig uitlegkanaal voor nieuwsgierige 16–35-jarigen: "korte vraag, verrassend antwoord, helder uitgelegd".
 
-## Launch (besloten door de manager, 15-12-2026)
+## Koerswijziging 16-12-2026 (opdracht van Guus)
+- **Makkelijke onderwerpen voor iedereen.** Alledaagse vragen die een 12-jarige en zijn oma allebei willen weten (popcorn, de lucht, de magnetron, schrikkeljaren). Geen vakjargon; als een woord uitleg nodig heeft, vervang het door gewone taal.
+- **Cijfers speels animeren.** Elk belangrijk getal krijgt een `number`-scène (optellende teller + pop + label). Minstens 3 en hoogstens 8 per lange video, 1 in de Short.
+- **Launch: donderdag 17 december, 17:00.** De eerste 4 video's (statische schokken, spiegels, zoute zee, batterij in de kou) blijven privé en worden niet gepubliceerd.
+
+## Launch (oud, vervangen door de koerswijziging hierboven)
 - Lancering zodra de eerste video de videocontrole doorstaat: doel woensdag 16 december om 18:47, uiterlijk vrijdag 18 december. Kwaliteit gaat voor de datum.
 - Launchweek: alleen pijler "Everyday mysteries" (de breedste doelgroep). De eerste 3 video's moeten sterke evergreen-vragen zijn met aantoonbare zoekvraag.
 - Na de launch wordt de voorsprong van 2 uploaddagen binnen een week opgebouwd: maximaal 3 scripts per teamdag tot alle 5 dagen gevuld zijn.
@@ -14,15 +19,15 @@
 - Over 12 maanden: voldoen aan de eisen van het YouTube Partner Program.
 
 ## Content-pijlers
-1. Everyday mysteries ("Why does…") — 40%
-2. How technology works — 30%
-3. Money and the economy, uitgelegd zonder advies — 30%
+1. Everyday mysteries ("Why does…") — 60%
+2. How everyday things work (magnetron, koelkast, rits) — 40%
+(Geld en economie is gepauzeerd: te lastig voor het brede publiek.)
 
 ## Series en formats
 Nog geen. De manager stelt na 4 weken data een eerste serie voor.
 
 ## Planning komende 4 weken
-Week 1–4: afwisselend de drie pijlers, en vooral evergreen-vragen met aantoonbare zoekvraag.
+Week 1–4: makkelijke alledaagse vragen uit pijler 1 en 2, en vooral evergreen-vragen met aantoonbare zoekvraag.
 
 ## Titel- en thumbnailregels
 - Titel als vraag of verrassende stelling, max. 60 tekens.
