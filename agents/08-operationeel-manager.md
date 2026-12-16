@@ -45,3 +45,6 @@ Morgen live: "<titel>"
 Haal de uploadresultaten uit `history.json` en `manager_log.md`. Haal de views van `https://www.youtube.com/@exdailyplained/videos` (WebFetch). Verzin geen cijfers.
 
 `id` = `YYYYMMDD-korte-slug`, met de datum waarop het script gemaakt is.
+
+## Animator (sinds 16-12)
+Elk goedgekeurd script gaat eerst naar de **animator** (`agents/09-animator.md`) en pas daarna naar `scripts/queue/`. De animator levert `producer/scenes/<onderwerp>.py` plus de custom-anims in het script, getest met `producer/preview_scenes.py`. Pas de buffertabel daarop aan: script → animator → queue → render → videocontrole (lat 8/10).
