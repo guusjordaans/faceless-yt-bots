@@ -80,7 +80,7 @@
     {
       "id": "20261218-why-sky-is-blue",
       "title": "Why Is the Sky Blue and Not Violet?",
-      "status": "scheduled",
+      "status": "uploaded",
       "scheduled_for": "2026-12-17",
       "pillar": "Everyday mysteries",
       "created": "2026-12-16",
@@ -126,7 +126,7 @@
     {
       "id": "20261217-why-popcorn-pops-anim",
       "title": "Why Does Popcorn Pop? (It Turns Itself Inside Out)",
-      "status": "video_approved",
+      "status": "scheduled",
       "scheduled_for": "2026-12-18",
       "pillar": "Everyday mysteries",
       "created": "2026-12-16",
@@ -135,7 +135,11 @@
       "note": "v2: 58 scènes zelf getekend door de animator",
       "release_tag": "video-20261217-why-popcorn-pops-anim",
       "rendered_at": "2026-12-16T21:57Z",
-      "video_check": "VIDEO_APPROVED 16-12 v2 anim, 7/10"
+      "video_check": "VIDEO_APPROVED 16-12 v2 anim, 7/10",
+      "publish_at": "2026-12-18T17:00:00+01:00",
+      "youtube_url": "https://youtu.be/g5Eb6KhEKoY",
+      "short_url": "https://youtube.com/shorts/LLEO017-luw",
+      "short_publish_at": "2026-12-18T17:00:00+01:00"
     }
   ],
   "_format": "Elke video: {id, title, topic, status: queued|rendered|uploaded|failed, created, uploaded_at, youtube_url, notes}"
