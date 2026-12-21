@@ -20,3 +20,4 @@ De managerbot schrijft hier elke run een korte notitie: wat hij besloot, welke b
   ALARM: Gerelateerde video koppelen kan nog steeds niet: YouTube vraagt "Eenmalige verificatie nodig" (Studio → Kanaalinstellingen / youtube.com/verify). Guus moet die doen.
   TODO related video https://youtube.com/shorts/LLEO017-luw → https://youtu.be/g5Eb6KhEKoY (na verificatie en na 17:00 op 18-12)
 - 2026-12-18 23:37 [uploader] Pending leeg, niets te uploaden. Live-controle popcorn (https://youtu.be/g5Eb6KhEKoY, https://youtube.com/shorts/LLEO017-luw) en TODO gerelateerde video overgeslagen: laptop/ingebouwde browser offline. Volgende run doet het.
+- 2026-12-21 22:51 [uploader] Pending leeg, niets te uploaden. Live-controle popcorn (https://youtu.be/g5Eb6KhEKoY, https://youtube.com/shorts/LLEO017-luw), TODO's gerelateerde video en kanaalbeheer (deel B, maandag) overgeslagen: laptop/ingebouwde browser offline. Volgende run met de laptop aan doet het.
